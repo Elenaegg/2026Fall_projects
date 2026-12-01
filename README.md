@@ -48,7 +48,7 @@ A failure means at least one study matching rule was unmet.
 Counts, amounts and timing are defined explicitly. Equal timestamps pass; strict precedence reversals fail.   
 Establishing actual payment errors or losses requires supporting documents. Both analyses are exploratory and were defined after prior inspection.
 
-**What the hypotheses check **
+**What the hypotheses check**
 
 The shared rules check effective receipts, counts, amounts and precedence. Effective counts subtract reversals from postings. A case fails once if any applicable rule is unmet. Closure uses last clearance for three-way items and last GR for consignment, with later-posting exclusions. Tied events count at closure, and later postings cannot erase an earlier timing failure.
 
