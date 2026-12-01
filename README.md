@@ -12,7 +12,7 @@
 
 [BPI dataset and citation](https://research.tue.nl/p/en/datasets/bpi-challenge-2019) · [Fluxicon event log](https://fluxicon.com/academic/material/)
 
-**From events to business processes **
+**From events to business processes**
 
 1. Check whether CSV conversion preserved the supplied XES.
 2. Group events by item, retaining counts, timestamps and source rows.
