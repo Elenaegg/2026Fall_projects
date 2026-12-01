@@ -4,9 +4,9 @@
 
 **The data**
 
-| Dataset  | Events  | Cases  | Activities  | Role                                                                                      |
-|---|---:|---:|------------:|-------------------------------------------------------------------------------------------|
-| BPI Challenge 2019 | 1,595,923 | 251,734 purchase-order items  |          42 | H1/H2 / Validation, category maps and both hypotheses                                     |
+| Dataset  | Events | Cases | Activities | Role                                                                                      |
+|---|---|---|------------|-------------------------------------------------------------------------------------------|
+| BPI Challenge 2019 | 1,595,923 | 251,734 purchase-order items |          42 | H1/H2 / Validation, category maps and both hypotheses                                     |
 | Fluxicon Purchasing  | 9,119 | 608 cases |          21 |  Purchasing flow and recorded activity coverage |
 
 
@@ -37,8 +37,6 @@
 
 **Findings**
 
-本节和下方假设汇总表都使用整体加权结果：先在每个采购类别里计算未通过率，再让两组使用相同的类别比例。分类结果另列在各假设的详细报告中。
-
 This section and the hypothesis summary below both use category-weighted overall rates. Rates are calculated within each purchasing category, then combined using the same category proportions for both groups. Category-specific rates are shown in the detailed reports.
 
 - **H1 — Order changes** Overall weighted rates are **6.59% with changes** and **3.19% without changes**. The category-specific directions differ. [H1 category results](cp3_revised/h1_analysis.md)
@@ -68,17 +66,14 @@ The shared rules check effective receipts, counts, amounts and precedence. Effec
 | 4507001475_00040 |  Replacement GR posted | **1 / 1** |
 | 4507024319_00140 |  Delivery indicator changed; no replacement GR recorded | **0 / 1** |
 
-第一笔次数恢复匹配，第二笔到清账仍有差异。这解释了为什么检查需要追踪冲销后的处理。第一笔在保守口径下的金额仍待核。两笔完整原始轨迹与行号在 [h2_case_evidence.csv](cp3_revised/results/h2_case_evidence.csv)。
-
 The first restored count matching; the second retained a count mismatch at clearance. The first item's monetary status remains unresolved under the conservative definition. The evidence file preserves both complete original traces and row numbers.
 
-仅盯冲销也会漏掉很多差异。在允许先收票类别中，无取消组仍有 4,168 个项目未通过。因此建议所有适用项目都做清账前匹配，冲销发生时提前检查。
 
 Cancellation-only review would miss many discrepancies: 4,168 failures in the invoice-before-GR-permitted category had no GR cancellation. Basic matching should cover every applicable item, with reversal prompting an earlier review.
 
-**Run the project / 如何运行**
+**Run the project**
 
-当前代码在本地运行。先准备 Python 环境，依赖版本记录在 requirements.txt。/ The code runs locally, using the dependencies pinned in requirements.txt.
+The code runs locally, using the dependencies pinned in requirements.txt.
 
 ~~~sh
 python3 -m venv .venv
@@ -89,17 +84,15 @@ Prepare BPI_2019.csv and BPI_Challenge_2019.xes separately. The CSV must use the
 
 **Configure the source paths on another computer.** These scripts currently contain local BPI paths:
 
-| File  | Setting                                   |
-|---|-------------------------------------------|
-| src/build_review_evidence.py | SOURCE，BPI 源目录 / Source directory     |
-| src/discover_processes.py | SOURCE，BPI CSV 文件 / Source CSV         |
-| cp3_revised/matching_rules.py | DEFAULT_SOURCE，BPI CSV 文件 / Source CSV |
-
-H1 可用 --source 指定 CSV。数据验证也接受 --source；其余程序按上表读取路径。流程图脚本目前使用 Mac 的 Arial Unicode 字体路径，其他系统需在 plot_graph() 中配置可用字体。
+| File  | Setting                        |
+|---|--------------------------------|
+| src/build_review_evidence.py | SOURCE，BPI Source directory   |
+| src/discover_processes.py | SOURCE，BPI Source CSV         |
+| cp3_revised/matching_rules.py | DEFAULT_SOURCE，BPI Source CSV |
 
 H1 accepts a CSV via --source; validation accepts a source directory. Other analysis scripts use the settings above. Discovery also uses a macOS Arial Unicode font path; configure an available font in plot_graph() on another system.
 
-从仓库根目录依次运行，第一条命令中的目录替换为你的 BPI 文件目录。/ Run from the repository root, replacing the source directory in the first command.
+Run from the repository root, replacing the source directory in the first command.
 
 ~~~sh
 .venv/bin/python src/validate_data.py --source /path/to/BPI_source --output data
