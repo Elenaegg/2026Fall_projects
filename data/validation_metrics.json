@@ -80,15 +80,6 @@
     "Change Rejection Indicator": 2,
     "Release Purchase Requisition": 467
   },
-  "checks": {
-    "duplicate_trace_ids": true,
-    "case_id_composition_errors": true,
-    "missing_csv_rows": true,
-    "extra_csv_rows": true,
-    "mismatched_rows": true,
-    "unmapped_xes_fields": true,
-    "case_event_conservation": true
-  },
   "mismatch_examples": [],
   "python_version": "3.9.6",
   "excluded_events": 0,

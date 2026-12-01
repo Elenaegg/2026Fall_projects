@@ -1,9 +1,7 @@
 {
   "counts": {
     "category_flag_inconsistent_cases": 0,
-    "user_NONE_events": 399090,
-    "duplicate_samples": 20,
-    "pre2018_samples": 20
+    "user_NONE_events": 399090
   },
   "event_years": {
     "2018": 1550468,
@@ -20,7 +18,15 @@
   "cases_missing_spend_area": 3289,
   "selected_case_reasons": {
     "2000000002_00001": "constant_amount_multiple_receipts",
-    "2000000030_00001": "changing_amount"
+    "2000000030_00001": "changing_amount",
+    "2000000084_00001": "pre2018_timestamp",
+    "2000000022_00001": "duplicate_event"
   },
-  "evidence_rows": 76
+  "evidence_rows": 179,
+  "evidence_rows_by_reason": {
+    "constant_amount_multiple_receipts": 18,
+    "duplicate_event": 131,
+    "changing_amount": 18,
+    "pre2018_timestamp": 12
+  }
 }

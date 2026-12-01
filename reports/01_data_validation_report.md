@@ -78,14 +78,14 @@ The monetary attribute is Cumulative net worth (EUR). **247,102 cases (about 98.
 
 **5.  Records selected for review**
 
-[review_event_evidence.csv](../data/review_event_evidence.csv) has 4 cases with selection reasons.
+[review_event_evidence.csv](../data/review_event_evidence.csv) contains all events from four representative cases
 
-| review_reason |   What it shows |
-|----|---|
-| constant_amount_multiple_receipts |  A full item with repeated GR and constant amounts |
-| changing_amount |   A full item with varying event amounts |
-| pre2018_timestamp | Individual pre-2018 events |
-| duplicate_event |  Exact repeated rows within items |
+| review_reason | What it shows                                                           |
+|----|-------------------------------------------------------------------------|
+| constant_amount_multiple_receipts | A full case with repeated GR and constant amounts                       |
+| changing_amount | A full case with varying event amounts                                  |
+| pre2018_timestamp | A full case containing pre-2018 events                                  |
+| duplicate_event | A full case containing exact repeats, including their first occurrences |
 
 
 **6. More detailed info for data itself**
