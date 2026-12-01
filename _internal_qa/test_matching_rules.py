@@ -1,0 +1,96 @@
+"""Regression checks for strict precedence, timestamp ties and repeated clearances."""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'cp3_revised'))
+from matching_rules import AFTER, BEFORE, CONSIGN, PO, GR, IR, CLEAR, CG, score
+
+
+def trace(steps: list[tuple[str, int]], category: str = BEFORE) -> list[dict[str, str]]:
+    """Create a small event trace for the matching-rule unit tests.
+    
+    Args:
+        steps: Activity/day-number pairs in the desired source row order.
+        category: Purchasing category applied to every generated row.
+    Returns:
+        Source-shaped events in January 2018 with identical amounts of 100.
+    """
+    return [{'case:Item Category': category, 'concept:name': activity,
+             'time:timestamp': f'2018-01-{day:02d}T00:00:00+00:00',
+             'Cumulative net worth (EUR)': '100'}
+            for activity, day in steps]
+
+
+class MatchingTests(unittest.TestCase):
+    # EN: Equal timestamps must not introduce an artificial business order.
+    # 中文：同刻活动无论源行顺序如何，都不能被当作倒序。
+    def test_equal_timestamps_pass_in_either_row_order(self) -> None:
+        """Check that simultaneous events pass regardless of source row order.
+        """
+        for activities in [(PO, GR, IR, CLEAR), (CLEAR, IR, GR, PO)]:
+            result = score(trace([(activity, 1) for activity in activities], AFTER))
+            self.assertEqual(result['selection'], 'included')
+            self.assertEqual(result['proxy_failure'], 0)
+
+    def test_later_clearance_does_not_erase_earlier_violation(self) -> None:
+        """Check that a later clearance preserves an earlier timing failure.
+        """
+        result = score(trace([(PO, 1), (IR, 2), (CLEAR, 3), (GR, 4), (CLEAR, 5)]))
+        self.assertEqual(result['count_failure'], 0)
+        self.assertEqual(result['timing_failed_rules'], 'T3_clear_before_gr')
+        self.assertEqual(result['proxy_failure'], 1)
+        self.assertEqual(result['guarded'], 'fail')
+
+    def test_early_invoice_depends_on_category(self) -> None:
+        """Check that invoice-first behavior uses the category-specific rule.
+        """
+        steps = [(PO, 1), (IR, 2), (GR, 3), (CLEAR, 4)]
+        self.assertEqual(score(trace(steps, BEFORE))['proxy_failure'], 0)
+        self.assertIn('T5_ir_before_gr', score(trace(steps, AFTER))['failed_rules'])
+
+    def test_receipts_before_po_are_flagged(self) -> None:
+        """Check that receipts before PO creation trigger T1 and T2.
+        """
+        result = score(trace([(GR, 1), (IR, 1), (PO, 2), (CLEAR, 3)]))
+        self.assertEqual(set(result['timing_failed_rules'].split('|')),
+                         {'T1_gr_before_po', 'T2_ir_before_po'})
+
+    def test_each_clearance_requires_both_first_receipts(self) -> None:
+        """Check that an early clearance triggers both missing-prerequisite timing rules.
+        """
+        result = score(trace([(PO, 1), (CLEAR, 2), (GR, 3), (IR, 4), (CLEAR, 5)]))
+        self.assertEqual(set(result['timing_failed_rules'].split('|')),
+                         {'T3_clear_before_gr', 'T4_clear_before_ir'})
+
+    def test_uncertain_closure_retains_observed_timing_failure(self) -> None:
+        """Check that an excluded trace retains its observed timing failure.
+        """
+        result = score(trace([(PO, 1), (IR, 2), (CLEAR, 3), (GR, 4)]))
+        self.assertEqual(result['selection'], 'posting_after_milestone')
+        self.assertEqual(result['timing_failure'], 1)
+
+    def test_missing_receipt_is_a_count_failure(self) -> None:
+        """Check that an absent receipt fails counts without inventing a timestamp.
+        """
+        result = score(trace([(PO, 1), (IR, 2), (CLEAR, 3)]))
+        self.assertEqual(result['timing_failure'], 0)
+        self.assertEqual(result['count_failure'], 1)
+
+    def test_consignment_only_checks_po_gr_order(self) -> None:
+        """Check the consignment-specific precedence rule.
+        """
+        result = score(trace([(GR, 1), (PO, 2), (GR, 3)], CONSIGN))
+        self.assertEqual(result['timing_failed_rules'], 'T1_gr_before_po')
+
+    def test_simultaneous_cancellation_is_evaluated_without_timing_failure(self) -> None:
+        """Check that a tied cancellation affects counts without failing timing.
+        """
+        result = score(trace([(PO, 1), (GR, 2), (IR, 2), (CG, 3), (CLEAR, 3)]))
+        self.assertEqual(result['selection'], 'included')
+        self.assertEqual(result['timing_failure'], 0)
+        self.assertEqual(result['count_failure'], 1)
+
+
+if __name__ == '__main__':
+    unittest.main()

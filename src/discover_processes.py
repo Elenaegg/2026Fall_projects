@@ -22,8 +22,7 @@ from validate_data import write_csv
 CATEGORIES = {'3-way match, invoice after GR': 'after_gr', '3-way match, invoice before GR': 'before_gr', '2-way match': 'two_way', 'Consignment': 'consignment'}
 SOURCE = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining/BPI_2019.csv')
 
-# EN: Weight each sequence by its case count. Each consecutive activity pair contributes one directed edge occurrence.
-# 中文：每种序列按项目数加权，每两个相邻活动贡献一次有方向的衔接。
+# Weight each sequence by its case count. Each consecutive activity pair contributes one directed edge occurrence.
 def graph_counts(variants: Counter) -> tuple[Counter, Counter, Counter, Counter]:
     """Count activities, adjacent pairs and endpoints from weighted sequences.
     
@@ -62,8 +61,7 @@ def plot_graph(category: str, nodes: Counter, edges: Counter, cases: int, folder
     Notes:
         The coverage label refers to edge occurrences, not complete cases.
     """
-    # EN: Display up to eight frequent activities and twelve frequent links between them to keep the map readable.
-    # 中文：为方便读图，展示最多八个高频活动，以及这些活动之间最多十二条高频衔接。
+    #Display frequent activities and  frequent links between them to keep the map readable.
     labels = [a for a, _ in nodes.most_common(8)]
     selected = [(a, b, n) for (a, b), n in edges.most_common() if a in labels and b in labels][:12]
     graph = nx.DiGraph()
@@ -74,8 +72,7 @@ def plot_graph(category: str, nodes: Counter, edges: Counter, cases: int, folder
     fig, ax = plt.subplots(figsize=(13, 8), facecolor='#f7f9fc')
     ax.set_facecolor('#f7f9fc')
     nx.draw_networkx_nodes(graph, pos, ax=ax, node_size=1700, node_color='#145a78', edgecolors='white', linewidths=2)
-    # EN: Use short labels in the graph and show the activity names in its legend.
-    # 中文：图中用短编号标记活动，在旁边的图例列出完整名称。
+    #  Use short labels in the graph and show the activity names in its legend.
     ids = {a: f'A{i+1}' for i, a in enumerate(labels)}
     nx.draw_networkx_labels(graph, pos, labels=ids, ax=ax, font_color='white', font_size=15)
     nx.draw_networkx_edges(graph, pos, ax=ax, arrowsize=20, node_size=1700, edge_color='#7d8f9e', connectionstyle='arc3,rad=0.14', width=1.7)
@@ -88,12 +85,12 @@ def plot_graph(category: str, nodes: Counter, edges: Counter, cases: int, folder
     ax.set_ylim(-1.45, 1.5)
     for i, a in enumerate(labels):
         ax.text(1.45, 1.15-i*.27, f'{ids[a]}  {a}\n       {nodes[a]:,} events', fontsize=9, va='top')
-    # EN: Measure coverage against all edge occurrences, including links omitted from the figure.
-    # 中文：用图中衔接的出现次数除以全部衔接出现次数，得到图的覆盖率。
+    # Measure coverage against all edge occurrences, including links omitted from the figure.
+
     shown = sum(n for _,_,n in selected)
     total = sum(edges.values())
-    fig.suptitle(f'{category}\nObserved directly-follows view / 观测直接相继关系', fontproperties=font, fontsize=19, x=.08, ha='left')
-    fig.text(.07,.045,f'{cases:,} cases retained / 保留全部Case · Top 8 activities, top 12 eligible edges / 展示高频节点与边\nEdge occurrence coverage / 边出现次数覆盖率: {shown/total:.1%}. Arrows show adjacency, not causality / 箭头不代表因果。', fontproperties=font,fontsize=11)
+    fig.suptitle(f'{category}\nObserved directly-follows view', fontproperties=font, fontsize=19, x=.08, ha='left')
+    fig.text(.07,.045,f'{cases:,} cases retained with Top 8 activities, top 12 eligible edges \nEdge occurrence coverage: {shown/total:.1%}.', fontproperties=font,fontsize=11)
     ax.axis('off')
     fig.subplots_adjust(top=.83,bottom=.14,left=.03,right=.98)
     slug = CATEGORIES[category]
@@ -116,8 +113,7 @@ def run() -> None:
     figs.mkdir(parents=True,exist_ok=True)
     variants = defaultdict(Counter)
     sample_ids = {}
-    # EN: Read complete items in source order, keeping one example case per sequence.
-    # 中文：按原始顺序读取完整项目，每种活动序列保留一个示例项目。
+    # Read complete items in source order, keeping one example case per sequence.
     with SOURCE.open(newline='') as source:
         for cid, group in groupby(csv.DictReader(source), key=lambda row: row['case:concept:name']):
             rows = list(group)
@@ -149,8 +145,7 @@ def run() -> None:
             edge_rows.append(dict(category=category, from_activity=first, to_activity=second,
                                   occurrences=count))
 
-        # EN: Check adjacency and endpoints against PM4Py before drawing the raw graph.
-        # 中文：绘图前用 PM4Py 核对各相邻活动以及轨迹起点和终点的次数。
+        #Check adjacency and endpoints against PM4Py before drawing the raw graph.
         checks[f'{category}:conservation'] = (sum(edges.values()) == events - cases
                                               and sum(starts.values()) == sum(ends.values()) == cases)
         activity_events = {a: Event({'concept:name': a}) for a in nodes}

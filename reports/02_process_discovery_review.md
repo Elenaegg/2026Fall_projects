@@ -22,7 +22,7 @@ The overview wording summarizes the observed paths. compare_processes.py compute
 |  Vendor creates or sends invoice |  209,946 (83.40%) | 413 (67.93%) |
 |  Clear or pay invoice |  183,677 (72.96%) | 413 (67.93%) |
 
-Coverage describes what is recorded [stage_coverage.csv](../results/reference/stage_coverage.csv). Here is field descriptions document for [Fluxicon dataset](../results/reference/reference_profile.json) .
+Coverage describes what is recorded [stage_coverage.csv](../results/reference/stage_coverage.csv). Here is [field descriptions](../results/reference/reference_profile.json), [activity rank](../results/reference/activity_profile.csv) and [variant summary](../results/reference/variant_summary.csv) for Fluxicon.
 
 **2. Four purchasing flows based on 4 item categories**
 
@@ -49,11 +49,11 @@ Map coverage is displayed edge occurrences divided by all edge occurrences.
 top1_case_share is the fraction of items following the leading complete sequence.   
 They describe different aspects of the process.
 
-** 3-way match,Invoice after GR**
+**3-way match,Invoice after GR**
 
 ![Invoice after GR](../visualizations/process_models/after_gr_dfg.png)
 
-** 3-way match, invoice before GR/Invoice before GR permitted**
+**3-way match, invoice before GR/Invoice before GR permitted**
 
 ![invoice before GR](../visualizations/process_models/before_gr_dfg.png)
 
@@ -72,6 +72,6 @@ They describe different aspects of the process.
 The full log includes 12,423 price-change, 21,449 quantity-change and 3,096 GR-cancellation events.   
 These motivate H1 and H2. The shared matching rules define the outcome before the groups are compared.
 
-[matching rules](../cp3_revised/matching_rules.md) · [ Category counts](../results/discovery/group_summary.csv) · [Variants](../results/discovery/variant_summary.csv) · [Edges](../results/discovery/dfg_edges.csv)
+[matching rules](../cp3_revised/matching_rules.md) · [BPI Category counts](../results/discovery/group_summary.csv) · [BPI Variants](../results/discovery/variant_summary.csv) · [BPI Edges](../results/discovery/dfg_edges.csv)
 
 [Discovery code](../src/discover_processes.py) · [Fluxicon processing code](../src/profile_reference.py) · [ Two dataset overview code](../src/compare_processes.py)

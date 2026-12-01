@@ -1,10 +1,6 @@
 {
   "source_url": "https://fluxicon.com/academic/material/files/PurchasingExample.csv.zip",
   "publisher": "Fluxicon",
-  "provenance": "Educational scenario, simplified from a real purchasing process; not a second unmodified corporate log",
-  "license": "CC BY-NC-SA 3.0 per publisher tutorial page",
-  "archive_sha256": "bcf4122e032b4731c0c0bb90b02a006667e2c26723316150fb47c0729d38a386",
-  "csv_sha256": "02f1a052e48487879eaed392973acc12c40097acbeb52f6273ba5c6fbaf0e0ae",
   "events": 9119,
   "cases": 608,
   "activities": 21,
