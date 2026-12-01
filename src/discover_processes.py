@@ -24,7 +24,22 @@ SOURCE = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining/BPI_2019.csv
 
 # EN: Weight each sequence by its case count. Each consecutive activity pair contributes one directed edge occurrence.
 # 中文：每种序列按项目数加权，每两个相邻活动贡献一次有方向的衔接。
-def graph_counts(variants):
+def graph_counts(variants: Counter) -> tuple[Counter, Counter, Counter, Counter]:
+    """Count activities, adjacent pairs and endpoints from weighted sequences.
+    
+    Args:
+        variants: Nonempty activity tuples mapped to their case frequencies.
+    Returns:
+        Four counters for activities, directed adjacent pairs, starts and ends.
+    
+    >>> nodes, edges, starts, ends = graph_counts(Counter({('A', 'B', 'A'): 2, ('A',): 3}))
+    >>> nodes['A'], nodes['B']
+    (7, 2)
+    >>> edges[('A', 'B')], edges[('B', 'A')], sum(edges.values())
+    (2, 2, 4)
+    >>> starts['A'], ends['A']
+    (5, 5)
+    """
     nodes, edges, starts, ends = Counter(), Counter(), Counter(), Counter()
     for seq, count in variants.items():
         nodes.update({a: n * count for a, n in Counter(seq).items()})
@@ -33,7 +48,20 @@ def graph_counts(variants):
         ends[seq[-1]] += count
     return nodes, edges, starts, ends
 
-def plot_graph(category, nodes, edges, cases, folder):
+def plot_graph(category: str, nodes: Counter, edges: Counter, cases: int, folder: Path) -> None:
+    """Draw a category's frequent activities and their frequent adjacent links.
+    
+    Args:
+        category: Source Item Category, present in CATEGORIES.
+        nodes: Activity occurrence counts.
+        edges: Adjacent-pair occurrence counts with a positive total.
+        cases: Number of items represented by the complete graph.
+        folder: Existing directory for the PNG and SVG files.
+    Returns:
+        None. Saves a map showing up to eight activities and twelve links.
+    Notes:
+        The coverage label refers to edge occurrences, not complete cases.
+    """
     # EN: Display up to eight frequent activities and twelve frequent links between them to keep the map readable.
     # 中文：为方便读图，展示最多八个高频活动，以及这些活动之间最多十二条高频衔接。
     labels = [a for a, _ in nodes.most_common(8)]
@@ -73,7 +101,16 @@ def plot_graph(category, nodes, edges, cases, folder):
     fig.savefig(folder / f'{slug}_dfg.png', dpi=150)
     plt.close(fig)
 
-def run():
+def run() -> None:
+    """Discover original BPI activity sequences and draw four category maps.
+    
+    Returns:
+        None. Writes category, variant and edge tables, four PNG/SVG maps,
+        run metadata and internal count checks.
+    Notes:
+        SOURCE must group each item's rows together in validated time order.
+        Timestamp ties retain source order. PM4Py independently checks counts.
+    """
     out, figs = ROOT/'results/discovery', ROOT/'visualizations/process_models'
     out.mkdir(parents=True,exist_ok=True)
     figs.mkdir(parents=True,exist_ok=True)

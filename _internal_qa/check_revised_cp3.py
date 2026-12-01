@@ -11,7 +11,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'cp3_revised/results'
 SOURCE = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining/BPI_2019.csv')
-cases = pd.read_csv(OUT / 'h1_cases.csv')
+cases = pd.read_csv(OUT / 'h1_cases.csv', low_memory=False)
 groups = pd.read_csv(OUT / 'h1_results.csv')
 selection = pd.read_csv(OUT / 'h1_selection.csv')
 estimates = json.loads((OUT / 'estimates.json').read_text())
@@ -21,10 +21,11 @@ assert cases.case_id.is_unique
 assert len(cases) == groups.cases.sum() == selection.query("selection == 'included'").cases.sum()
 assert selection.cases.sum() == estimates['source_cases'] == 251734
 assert cases.selection.eq('included').all()
-assert (cases.proxy_failure >= cases.count_failure).all()
-assert (groups.flagged == groups.count_fail + groups.amount_only_fail).all()
-other = pd.read_csv(OUT / 'h2_cases.csv').set_index('case_id')
-for column in ('gr_effective', 'ir_effective', 'proxy_failure', 'count_failure', 'close_utc', 'failed_rules'):
+assert (cases.proxy_failure >= cases.non_monetary_failure).all()
+assert (cases.non_monetary_failure == ((cases.count_failure == 1) | (cases.timing_failure == 1)).astype(int)).all()
+assert (groups.flagged == groups.non_monetary_fail + groups.amount_only_fail).all()
+other = pd.read_csv(OUT / 'h2_cases.csv', low_memory=False).set_index('case_id')
+for column in ('gr_effective', 'ir_effective', 'proxy_failure', 'count_failure', 'timing_failure', 'timing_failed_rules', 'non_monetary_failure', 'close_utc', 'failed_rules'):
     left = cases.set_index('case_id')[column].fillna('')
     right = other.loc[left.index, column].fillna('')
     assert left.eq(right).all(), column
@@ -39,7 +40,7 @@ for changed, field in [(0, 'unchanged_rate'), (1, 'changed_rate')]:
         rate += weight * cell.proxy_failure.mean()
     assert abs(rate - estimates['h1']['primary'][field]) < 1e-12
 
-targets = cases.groupby(['category', 'changed', 'proxy_failure']).head(1).set_index('case_id')
+targets = cases.groupby(['category', 'changed', 'proxy_failure', 'timing_failure']).head(1).set_index('case_id')
 events = defaultdict(list)
 with SOURCE.open(newline='') as stream:
     for number, row in enumerate(csv.DictReader(stream), 2):
@@ -55,7 +56,7 @@ for cid, case in targets.iterrows():
     close = max(time for _, activity, time, _ in timestamps if activity == 'Clear Invoice')
     po = min(time for _, activity, time, _ in timestamps if activity == 'Create Purchase Order Item')
     changes = [(time, number) for number, activity, time, _ in timestamps
-               if activity in ('Change Price', 'Change Quantity') and po <= time < close]
+               if activity in ('Change Price', 'Change Quantity') and po <= time <= close]
     assert bool(changes) == bool(case.changed)
     if changes:
         assert min(changes)[1] == case.change_row
@@ -71,6 +72,17 @@ for cid, case in targets.iterrows():
     net_ir = values['Record Invoice Receipt'] - values['Cancel Invoice Receipt']
     amount_failure = net_gr != net_ir or (
         ir > 0 and values['Create Purchase Order Item'] * ir != net_ir)
-    assert (gr, ir, int(count_failure), int(count_failure or amount_failure)) == (
+    first = {}
+    for _, activity, time, _ in timestamps:
+        first[activity] = min(first.get(activity, time), time)
+    pairs = [('Record Goods Receipt', 'Create Purchase Order Item'),
+             ('Record Invoice Receipt', 'Create Purchase Order Item'),
+             ('Clear Invoice', 'Record Goods Receipt'),
+             ('Clear Invoice', 'Record Invoice Receipt')]
+    if case.category == '3-way match, invoice after GR':
+        pairs.append(('Record Invoice Receipt', 'Record Goods Receipt'))
+    timing_failure = any(first[a] < first[b] for a, b in pairs if a in first and b in first)
+    assert int(timing_failure) == case.timing_failure
+    assert (gr, ir, int(count_failure), int(count_failure or timing_failure or amount_failure)) == (
         case.gr_effective, case.ir_effective, case.count_failure, case.proxy_failure)
 print(f'H1 checked: {len(cases)} items, {len(targets)} source traces, shared H1/H2 matching outcomes.')

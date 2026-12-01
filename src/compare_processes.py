@@ -30,7 +30,16 @@ STAGES = {
 
 
 def read_variants(dataset: str) -> Counter:
-    """Return counts of full observed sequences across all cases in one dataset."""
+    """Load a dataset's complete sequences and their case frequencies.
+    
+    Args:
+        dataset: BPI or FLUX, as defined by this module.
+    Returns:
+        A counter mapping activity tuples to their total case frequencies.
+    Notes:
+        Reads the existing variant table; matching BPI sequences from
+        different purchasing categories are combined for this overview.
+    """
     path = ROOT / "results/discovery/variant_summary.csv" if dataset == BPI else OUT / "variant_summary.csv"
     counts = Counter()
     with path.open(newline="") as stream:
@@ -40,7 +49,14 @@ def read_variants(dataset: str) -> Counter:
 
 
 def draw() -> None:
-    """Draw the typical observed routes with variants and optional steps identified."""
+    """Save the side-by-side purchasing overview.
+    
+    Returns:
+        None. Writes bpi_fluxicon_overview.png under visualizations/process_models.
+    Notes:
+        Labels are authored summaries of leading observed traces.
+        Optional events are listed separately from the displayed route.
+    """
     # EN: Show the order of selected milestones on the leading traces; footnotes describe other observed paths.
     # 中文：展示最常见轨迹的里程碑顺序，下面单列其他项目中可出现的活动。
     panels = [
@@ -75,7 +91,16 @@ def draw() -> None:
 
 
 def main() -> None:
-    """Write stage coverage with each dataset's own denominator and render the two paths."""
+    """Calculate mapped activity coverage and draw the two-log overview.
+    
+    Returns:
+        None. Writes stage_coverage.csv and the overview image.
+    Raises:
+        ValueError: If a mapped activity is absent from its source vocabulary.
+    Notes:
+        Each case counts once per mapped stage. Each dataset uses its own
+        denominator, and an unmapped stage is left blank.
+    """
     rows = []
     for i, dataset in enumerate((BPI, FLUX)):
         variants = read_variants(dataset)

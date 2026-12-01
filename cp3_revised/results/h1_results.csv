@@ -1,5 +1,5 @@
-category,changed,cases,flagged,rate,count_fail,amount_only_fail,guarded_unknown
-"3-way match, invoice after GR",0,7930,1558,0.19646910466582598,1420,138,421
-"3-way match, invoice after GR",1,1512,123,0.08134920634920635,117,6,1395
-"3-way match, invoice before GR",0,154208,3448,0.022359410666113303,3359,89,5176
-"3-way match, invoice before GR",1,17862,1158,0.06483036614040981,1136,22,16726
+category,changed,cases,flagged,rate,count_fail,timing_fail,non_monetary_fail,amount_only_fail,guarded_unknown
+"3-way match, invoice after GR",0,7931,1558,0.19644433236666248,1420,4,1420,138,422
+"3-way match, invoice after GR",1,1512,123,0.08134920634920635,117,0,117,6,1395
+"3-way match, invoice before GR",0,154230,3529,0.022881410879854763,3372,70,3440,89,5120
+"3-way match, invoice before GR",1,17868,1163,0.06508842623684799,1137,6,1141,22,16727

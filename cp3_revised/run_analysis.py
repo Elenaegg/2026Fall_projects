@@ -14,10 +14,20 @@ from scipy.stats import t
 from matching_rules import AFTER, BEFORE, DEFAULT_SOURCE, HERE, ROOT, PO, PRICE, QTY, score, digest
 
 
-# EN: Only changes between PO creation and observed closure define the exposure.
-# 中文：只用建单起至结案前发生的改价或改量划分项目，保留同刻不明的排除原因。
-def extract(source: Path) -> tuple:
-    """Read original traces and build raw and deduplicated H1 cohorts."""
+# EN: Changes from PO creation through observed closure define the exposure, including ties.
+# 中文：用建单起至结案时（含同刻）的改价或改量划分项目。
+def extract(source: Path) -> tuple[pd.DataFrame, pd.DataFrame, Counter, dict]:
+    """Build raw and exactly deduplicated H1 cohorts from source traces.
+    
+    Args:
+        source: XES-aligned BPI CSV in validated source order.
+    Returns:
+        Raw included cases, deduplicated cases, selection counts by category
+        and reason, and source totals.
+    Notes:
+        Uses the shared closure rules. Price/quantity changes from PO creation
+        through closure define exposure; tied changes are included.
+    """
     records, dedup_records = [], []
     selection = Counter()
     totals = Counter()
@@ -41,10 +51,7 @@ def extract(source: Path) -> tuple:
                      for row in rows if row['concept:name'] == PO)
             changes = [(datetime.fromisoformat(row['time:timestamp']), number, row['concept:name'])
                        for number, row in numbered if row['concept:name'] in (PRICE, QTY)]
-            prior = sorted(change for change in changes if po <= change[0] < close)
-            if not prior and any(change[0] == close for change in changes):
-                selection[category, 'change_tied_with_closure'] += 1
-                continue
+            prior = sorted(change for change in changes if po <= change[0] <= close)
             selection[category, 'included'] += 1
             base = dict(case_id=cid, document=rows[0]['case:Purchasing Document'], category=category,
                         source_first=numbered[0][0], source_last=numbered[-1][0],
@@ -66,7 +73,19 @@ def extract(source: Path) -> tuple:
 # EN: Give both groups the same category weights and account for items sharing a purchase order.
 # 中文：两组使用同一类别权重，区间计算考虑同一采购订单内多个行项目的关联。
 def estimate_h1(frame: pd.DataFrame, outcome: str) -> dict:
-    """Estimate a category-standardized rate difference with a document-cluster interval."""
+    """Compare change groups using identical purchasing-category weights.
+    
+    Args:
+        frame: Included cases with category, changed, document and outcome.
+        outcome: Binary failure column to compare.
+    Returns:
+        Group rates, case/order totals and a changed-minus-unchanged difference
+        with its 95% document-clustered interval. Differences use percentage
+        points; rates use fractions.
+    Notes:
+        Both change groups must be present in each category. Requires at
+        least two purchase documents for the interval.
+    """
     groups = frame.groupby(['category', 'changed'])[outcome].agg(['mean', 'size'])
     weights = frame.category.value_counts(normalize=True)
     rates = [sum(weight * groups.loc[(category, change), 'mean']
@@ -85,7 +104,17 @@ def estimate_h1(frame: pd.DataFrame, outcome: str) -> dict:
 
 
 def main() -> None:
-    """Check the input signature and write revised H1 cases, groups and estimates."""
+    """Run H1 from command-line source/output paths and save its results.
+    
+    Returns:
+        None. Writes h1_cases.csv, h1_results.csv, h1_selection.csv and
+        estimates.json to the requested output directory.
+    Raises:
+        ValueError: If the source signature differs from the CP1 manifest.
+    Notes:
+        Reports all rules, counts/timing without amounts, exact deduplication
+        and the exclusion of negative effective counts.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=DEFAULT_SOURCE)
     parser.add_argument('--out', type=Path, default=HERE / 'results')
@@ -103,11 +132,13 @@ def main() -> None:
         results.append(dict(category=category, changed=changed, cases=len(group),
                             flagged=int(group.proxy_failure.sum()), rate=group.proxy_failure.mean(),
                             count_fail=int(group.count_failure.sum()),
-                            amount_only_fail=int(((group.proxy_failure == 1) & (group.count_failure == 0)).sum()),
+                            timing_fail=int(group.timing_failure.sum()),
+                            non_monetary_fail=int(group.non_monetary_failure.sum()),
+                            amount_only_fail=int(((group.proxy_failure == 1) & (group.non_monetary_failure == 0)).sum()),
                             guarded_unknown=int((group.guarded == 'unknown').sum())))
     nonnegative = frame[(frame.gr_effective >= 0) & (frame.ir_effective >= 0)]
     estimates = dict(primary=estimate_h1(frame, 'proxy_failure'),
-                     count_only=estimate_h1(frame, 'count_failure'),
+                     without_amounts=estimate_h1(frame, 'non_monetary_failure'),
                      exact_dedup=estimate_h1(dedup, 'proxy_failure'),
                      nonnegative_counts=estimate_h1(nonnegative, 'proxy_failure'))
     args.out.mkdir(parents=True, exist_ok=True)
@@ -116,7 +147,7 @@ def main() -> None:
     pd.DataFrame(results).to_csv(args.out / 'h1_results.csv', index=False)
     pd.DataFrame([dict(category=c, selection=s, cases=n) for (c, s), n in selection.items()]).to_csv(
         args.out / 'h1_selection.csv', index=False)
-    metadata = dict(spec_sha256=digest(HERE / '01_specification.md'), source_sha256=signature,
+    metadata = dict(spec_sha256=digest(HERE / 'h1_analysis.md'), source_sha256=signature,
                     **totals, h1=estimates)
     (args.out / 'estimates.json').write_text(json.dumps(metadata, indent=2) + '\n')
     print(json.dumps(metadata, indent=2))

@@ -1,48 +1,48 @@
 {
-  "spec_sha256": "f61804c51816b0a3aee5e67a61a4a2527396bd64c828d3f273448a45f21b13db",
+  "spec_sha256": "3062fd922b86a875cb7e7fb460669fe9d03f30cb67c3f778a63243316d235480",
   "source_sha256": "290a51f97d1e4405d9bb9eeb7f4c1013cee8f304d16b57ffb7420e9f4b6e69f8",
   "source_cases": 251734,
   "source_events": 1595923,
   "h1": {
     "primary": {
       "outcome": "proxy_failure",
-      "cases": 181512,
-      "documents": 52195,
-      "unchanged_rate": 0.03141635307623102,
-      "changed_rate": 0.06568965307048306,
-      "difference_pp": 3.427329999425204,
-      "low_pp": 2.796687754560931,
-      "high_pp": 4.057972244289478
+      "cases": 181541,
+      "documents": 52202,
+      "unchanged_rate": 0.031909424758812824,
+      "changed_rate": 0.06593424369186367,
+      "difference_pp": 3.4024818933050844,
+      "low_pp": 2.770195413278707,
+      "high_pp": 4.034768373331462
     },
-    "count_only": {
-      "outcome": "count_failure",
-      "cases": 181512,
-      "documents": 52195,
-      "unchanged_rate": 0.0299639909599553,
-      "changed_rate": 0.06431563455764318,
-      "difference_pp": 3.435164359768788,
-      "low_pp": 2.807808576957376,
-      "high_pp": 4.062520142580199
+    "without_amounts": {
+      "outcome": "non_monetary_failure",
+      "cases": 181541,
+      "documents": 52202,
+      "unchanged_rate": 0.030457301950959716,
+      "changed_rate": 0.06456062491972392,
+      "difference_pp": 3.41033229687642,
+      "low_pp": 2.7813252941575968,
+      "high_pp": 4.039339299595243
     },
     "exact_dedup": {
       "outcome": "proxy_failure",
-      "cases": 181512,
-      "documents": 52195,
-      "unchanged_rate": 0.030453306699807198,
-      "changed_rate": 0.06136624296597504,
-      "difference_pp": 3.091293626616784,
-      "low_pp": 2.4966527268566026,
-      "high_pp": 3.685934526376965
+      "cases": 181541,
+      "documents": 52202,
+      "unchanged_rate": 0.030946507630424357,
+      "changed_rate": 0.061612339787869105,
+      "difference_pp": 3.066583215744475,
+      "low_pp": 2.4701576910541956,
+      "high_pp": 3.663008740434754
     },
     "nonnegative_counts": {
       "outcome": "proxy_failure",
-      "cases": 181125,
-      "documents": 52121,
-      "unchanged_rate": 0.029688763405569224,
-      "changed_rate": 0.06086984125929048,
-      "difference_pp": 3.1181077853721253,
-      "low_pp": 2.635348453523591,
-      "high_pp": 3.6008671172206603
+      "cases": 181154,
+      "documents": 52128,
+      "unchanged_rate": 0.030182949799827274,
+      "changed_rate": 0.061117330128700256,
+      "difference_pp": 3.093438032887298,
+      "low_pp": 2.608331555767516,
+      "high_pp": 3.5785445100070796
     }
   }
 }

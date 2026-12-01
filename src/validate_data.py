@@ -8,12 +8,31 @@ from collections import Counter
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
+from typing import Iterable, Mapping, Optional, Sequence
 import xml.etree.ElementTree as ET
 
 CORE = ['Create Purchase Order Item', 'Record Goods Receipt', 'Record Invoice Receipt', 'Clear Invoice']
 # EN: Convert timestamps to UTC so the same instant compares equal across time zones.
 # 中文：把时间换算为 UTC，确保跨时区记录的同一时刻能对上。
-def stamp(value):
+def stamp(value: str) -> datetime:
+    """Convert an ISO timestamp to a timezone-aware UTC datetime.
+    
+    Args:
+        value: Timestamp containing a UTC offset or a trailing Z.
+    Returns:
+        The same instant expressed in UTC.
+    Raises:
+        ValueError: If the text is invalid or has no timezone.
+    
+    >>> stamp('2018-01-01T00:00:00Z').isoformat()
+    '2018-01-01T00:00:00+00:00'
+    >>> stamp('2017-12-31T18:00:00-06:00') == stamp('2018-01-01T00:00:00Z')
+    True
+    >>> stamp('2018-01-01T00:00:00')
+    Traceback (most recent call last):
+        ...
+    ValueError: Timestamp lacks timezone
+    """
     result = datetime.fromisoformat(value.replace('Z', '+00:00'))
     if result.tzinfo is None:
         raise ValueError('Timestamp lacks timezone')
@@ -21,7 +40,28 @@ def stamp(value):
 
 # EN: Compare amounts as decimals and flags as booleans while keeping identifiers exact.
 # 中文：金额按十进制数比较，布尔标志忽略大小写，编号则按原文比较以保留前导零。
-def equivalent(key, left, right):
+def equivalent(key: str, left: str, right: str) -> bool:
+    """Compare two source values using the field's data type.
+    
+    Args:
+        key: Original XES/CSV field name.
+        left: Value from one source.
+        right: Value from the other source.
+    Returns:
+        Whether the values agree after field-specific normalization.
+        Identifiers and other text are compared exactly.
+    
+    >>> equivalent('Cumulative net worth (EUR)', '100', '100.0')
+    True
+    >>> equivalent('Cumulative net worth (EUR)', '100', '101')
+    False
+    >>> equivalent('case:Goods Receipt', 'true', 'True')
+    True
+    >>> equivalent('case:Item', '00001', '1')
+    False
+    >>> equivalent('time:timestamp', '2018-01-01T00:00:00Z', '2017-12-31T18:00:00-06:00')
+    True
+    """
     if key == 'time:timestamp':
         return stamp(left) == stamp(right)
     if key == 'Cumulative net worth (EUR)':
@@ -32,7 +72,16 @@ def equivalent(key, left, right):
 
 # EN: Write a header once, using the supplied columns or the first record's keys.
 # 中文：表头只写一次，列名取自指定字段或首条记录。
-def write_csv(path, records, fields=None):
+def write_csv(path: Path, records: Iterable[Mapping[str, object]], fields: Optional[Sequence[str]] = None) -> None:
+    """Write records to a UTF-8 CSV, including a header.
+    
+    Args:
+        path: Destination file in an existing directory.
+        records: Records to write; the input may be an iterator.
+        fields: Column order. If omitted, use the first record's keys.
+    Returns:
+        None. Creates or replaces the destination file.
+    """
     records = iter(records)
     first = next(records, None)
     with path.open('w', newline='', encoding='utf-8') as handle:
@@ -42,7 +91,19 @@ def write_csv(path, records, fields=None):
             writer.writerow(first)
         writer.writerows(records)
 
-def run(source, output):
+def run(source: Path, output: Path) -> None:
+    """Reconcile XES events with CSV rows and summarize each purchase item.
+    
+    Args:
+        source: Directory containing BPI_2019.csv and BPI_Challenge_2019.xes.
+        output: Directory for source signatures, fields, cases and metrics.
+    Returns:
+        None. Writes CSV/JSON outputs and prints reconciliation counts.
+    Raises:
+        SystemExit: If any final reconciliation check fails.
+    Notes:
+        Reads both sources in their existing event order and retains all events.
+    """
     output.mkdir(parents=True, exist_ok=True)
     # EN: Hash both source files so later analyses can identify the exact inputs.
     # 中文：记录 CSV 和 XES 的文件指纹，供后续分析核对输入版本。

@@ -8,7 +8,17 @@ from validate_data import stamp, write_csv
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining')
 
-def run():
+def run() -> None:
+    """Extract targeted source examples and whole-log quality counts.
+    
+    Returns:
+        None. Writes review_event_evidence.csv and review_diagnostics.json
+        under data, using case_summary.csv and the configured source CSV.
+    Notes:
+        Keeps two complete amount-pattern examples and up to 20 additional
+        rows for each of early timestamps and exact repeats. This selection
+        is for inspection and does not estimate population failure rates.
+    """
     # EN: Choose one whole item for each amount pattern so reviewers can inspect its full history.
     # 中文：两种金额情况各挑一个项目：多次收货但金额恒定，以及金额发生变化。保留这些项目的完整轨迹。
     selected = {}

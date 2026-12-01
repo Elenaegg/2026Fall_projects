@@ -11,7 +11,17 @@ from validate_data import write_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 
-def run():
+def run() -> None:
+    """Profile the Fluxicon purchasing archive and count observed sequences.
+    
+    Returns:
+        None. Writes reference_profile.json, activity_profile.csv and
+        variant_summary.csv under results/reference.
+    Notes:
+        Reads PurchasingExample.csv.zip from _internal_qa/papers.
+        Activities are sorted by completion time, using source rows for ties.
+        Also checks blank fields and completion times preceding start times.
+    """
     # EN: Read the Fluxicon purchasing example from its ZIP and decode the CSV header correctly.
     # 中文：从压缩包读取 Fluxicon 采购示例，解码时处理文件头，确保第一列名称正确。
     archive = ROOT / '_internal_qa/papers/PurchasingExample.csv.zip'

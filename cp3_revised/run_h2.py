@@ -16,16 +16,34 @@ OUT = HERE / 'results'
 
 # EN: Tabulate the two cancellation groups within each category, then give both the same category weights.
 # 中文：先在每个类别内分别统计有无取消的项目，再用相同的类别构成比较两组。
-def compare(data, scenario):
+def compare(data: pd.DataFrame, scenario: str) -> tuple[list[dict], list[dict]]:
+    """Summarize H2 groups and calculate category-weighted rate differences.
+    
+    Args:
+        data: Included item rows with cancellation, category, document and
+            the shared outcome columns.
+        scenario: Label identifying the raw or recalculated population.
+    Returns:
+        Group-count records and estimate records. Rate differences and
+        intervals are fractions. Monetary-unknown assignments also give
+        lower/upper bounds on the observed difference.
+    Raises:
+        ValueError: If a category lacks one of the two cancellation groups.
+    Notes:
+        Intervals group item contributions by purchase document. Estimates
+        require at least two documents.
+    """
     items = []
     estimates = []
     weights = data.category.value_counts(normalize=True)
     for (category, cancelled), cell in data.groupby(['category', 'cancelled']):
         items.append(dict(scenario=scenario, category=category, cancelled=int(cancelled),
                           cases=len(cell), count_fail=int(cell.count_failure.sum()),
+                          timing_fail=int(cell.timing_failure.sum()),
+                          non_monetary_fail=int(cell.non_monetary_failure.sum()),
                           proxy_fail=int(cell.proxy_failure.sum()), guarded_fail=int((cell.guarded == 'fail').sum()),
                           guarded_pass=int((cell.guarded == 'pass').sum()), unknown=int((cell.guarded == 'unknown').sum())))
-    for metric in ('count_failure', 'proxy_failure'):
+    for metric in ('non_monetary_failure', 'proxy_failure'):
         influence = pd.Series(0., index=data.index)
         rates = [0., 0.]
         lower = [0., 0.]
@@ -55,8 +73,19 @@ def compare(data, scenario):
     return items, estimates
 
 
-def example_events(case_id: str, first_row: int, rows: list, result: dict) -> list:
-    """Return each original event and the running receipt counts in a selected item."""
+def example_events(case_id: str, first_row: int, rows: list[dict[str, str]], result: dict) -> list[dict]:
+    """Attach source row numbers and running effective counts to a selected trace.
+    
+    Args:
+        case_id: Identifier of the selected purchase item.
+        first_row: First CSV row number, counting the header as row one.
+        rows: All source event rows in their existing order.
+        result: Shared matching outcome for that included item.
+    Returns:
+        Event records with timestamps, amounts and counts after each event.
+    Notes:
+        Asserts that final running counts equal the shared scoring result.
+    """
     # EN: Follow the balance after every posting, including the cancellation and any replacement.
     # 中文：按原始行逐步计算有效收货和收票次数，保留冲销及之后的重新登记。
     gr = ir = 0
@@ -72,7 +101,16 @@ def example_events(case_id: str, first_row: int, rows: list, result: dict) -> li
     return events
 
 
-def main():
+def main() -> None:
+    """Run H2 against the configured CSV and save groups, cases and examples.
+    
+    Returns:
+        None. Writes h2_cases.csv, h2_selection.csv, h2_results.csv,
+        h2_estimates.csv, h2_case_evidence.csv and h2_run.json.
+    Notes:
+        Checks the source signature, evaluates shared rules, and repeats
+        the comparison with deduplication and two alternative case filters.
+    """
     # EN: Confirm the current log matches the source used in CP1.
     # 中文：核对当前日志与 CP1 核验过的源文件是否一致。
     signature = digest(DEFAULT_SOURCE)
@@ -115,16 +153,17 @@ def main():
     # EN: Write one traceable record per source item, plus inclusion counts, group results and adjusted differences.
     # 中文：写出每个源项目的结果与行号，另存纳入排除数、分组结果和调整后率差。
     OUT.mkdir(exist_ok=True)
-    for col in ['cancelled','gr_effective','ir_effective','count_failure','proxy_failure']:
+    for col in ['cancelled','gr_effective','ir_effective','count_failure','timing_failure','non_monetary_failure','proxy_failure']:
         frame[col] = frame[col].astype('Int64')
     assert {event['case_id'] for event in examples} == example_ids
     pd.DataFrame(examples).to_csv(OUT / 'h2_case_evidence.csv', index=False)
     frame.to_csv(OUT / 'h2_cases.csv', index=False)
-    frame.groupby(['category','selection']).size().rename('cases').to_csv(OUT / 'h2_selection.csv')
+    frame.groupby(['category','selection']).agg(cases=('case_id', 'size'),
+        timing_fail=('timing_failure', 'sum')).to_csv(OUT / 'h2_selection.csv')
     pd.DataFrame(summary).to_csv(OUT / 'h2_results.csv', index=False)
     pd.DataFrame(intervals).to_csv(OUT / 'h2_estimates.csv', index=False)
     (OUT / 'h2_run.json').write_text(json.dumps(dict(source_sha256=signature,
-        spec_sha256=digest(HERE/'03_h2_specification.md'), events=start-2, cases=len(frame)), indent=2))
+        spec_sha256=digest(HERE/'h2_analysis.md'), events=start-2, cases=len(frame)), indent=2))
 
 
 if __name__ == '__main__':

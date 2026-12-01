@@ -85,6 +85,6 @@ Map coverage is displayed edge occurrences divided by all edge occurrences. top1
 
 The full log includes 12,423 price-change, 21,449 quantity-change and 3,096 GR-cancellation events. These motivate H1 and H2. The shared matching rules define the outcome before the groups are compared.
 
-[共同规则 / Shared rules](../cp3_revised/01_specification.md) · [类别汇总 / Category counts](../results/discovery/group_summary.csv) · [完整路径 / Variants](../results/discovery/variant_summary.csv) · [相邻活动 / Edges](../results/discovery/dfg_edges.csv)
+[共同规则 / Shared rules](../cp3_revised/matching_rules.md) · [类别汇总 / Category counts](../results/discovery/group_summary.csv) · [完整路径 / Variants](../results/discovery/variant_summary.csv) · [相邻活动 / Edges](../results/discovery/dfg_edges.csv)
 
 [流程发现代码 / Discovery code](../src/discover_processes.py) · [Fluxicon 处理 / Reference processing](../src/profile_reference.py) · [两份流程概览 / Overview code](../src/compare_processes.py)
