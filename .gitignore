@@ -1,0 +1,13 @@
+.venv/
+.idea/
+.DS_Store
+__pycache__/
+*.pyc
+.env
+_internal_qa/matplotlib/
+
+# Original datasets
+BPI*.csv
+*.xes
+*.xes.gz
+data/raw/

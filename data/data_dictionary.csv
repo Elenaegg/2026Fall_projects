@@ -1,0 +1,22 @@
+field,caution_zh,scope,storage_type,meaning_en,meaning_zh,caution_en
+User,NONE是占位值而非已知人员,event,string,Recorded actor,记录的执行者,NONE is a recorded placeholder rather than a known actor
+org:resource,不可直接假定为真人身份,event,string,Recorded resource,记录的资源,Do not assume human identity
+concept:name,重复本身不等于返工,event,string,Activity label,活动名称,Repetition alone is not rework
+Cumulative net worth (EUR),交易归属及取消语义尚未验证,event,decimal,Anonymized monetary attribute,匿名化金额属性,Transaction allocation and cancellation semantics remain unvalidated
+time:timestamp,相同时间不能确定先后且2018年前日期需审查,event,timezone-aware datetime,Recorded event time normalized to UTC for comparisons,事件时间比较时统一为UTC,Ties do not establish order and pre2018 dates require review
+case:Spend area text,保留空值,case,string,Spend area description,支出领域说明,Blanks retained
+case:Company,不是真实公司名称,case,string,Anonymized company identifier,匿名公司标识,Not a real company name
+case:Document Type,保留源类别,case,string,Purchasing document type,采购单据类型,Preserve source categories
+case:Sub spend area text,保留空值,case,string,Spend subarea description,支出子领域说明,Blanks retained
+case:Purchasing Document,一张单据可包含多个项目,case,string,Purchase document identifier,采购单据标识,Multiple items can belong to one document
+case:Purch. Doc. Category name,保留源标签,case,string,Purchase document category,采购单据类别,Preserve source labels
+case:Vendor,后续分析需使用有分母的比率,case,string,Anonymized vendor identifier,匿名供应商标识,Use rates with denominators in later analysis
+case:Item Type,不同于Item Category,case,string,Purchase item type,采购项目类型,Distinct from Item Category
+case:Item Category,规则必须按类别区分,case,string,Matching flow category,匹配流程类别,Rules must depend on category
+case:Spend classification text,保留空值,case,string,Spend classification description,支出分类说明,Blanks retained
+case:Source,不证明具体ERP产品,case,string,Anonymized source system identifier,匿名源系统标识,Not evidence of a specific ERP product
+case:Name,优先以Vendor标识分组,case,string,Anonymized vendor name,匿名供应商名称,Prefer Vendor as grouping identifier
+case:GR-Based Inv. Verif.,仅规范化true和false,case,boolean,Goods receipt based invoice verification flag,基于收货的发票校验标识,Normalize true and false only
+case:Item,保留前导零,case,string,Item identifier within document,单据内的项目标识,Preserve leading zeros
+case:concept:name,Case是采购项目而非整张采购订单,case,string,Purchase document plus item case identifier,采购单据加项目构成的Case标识,Case is a purchase item rather than whole purchase order
+case:Goods Receipt,结合项目类型和发票校验标识解释,case,boolean,Goods receipt requirement flag,收货要求标识,Interpret with item type and verification flag

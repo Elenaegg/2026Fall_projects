@@ -1,0 +1,9 @@
+{
+  "pm4py": "2.7.23.7",
+  "python": "3.9.6 (default, Apr 30 2025, 02:07:17) \n[Clang 17.0.0 (clang-1700.0.13.5)]",
+  "source_sha256": "290a51f97d1e4405d9bb9eeb7f4c1013cee8f304d16b57ffb7420e9f4b6e69f8",
+  "ordering": "UTC ascending; original source order for ties",
+  "random_seed": null,
+  "models": "observed directly-follows graph",
+  "baseline_case_filter": "none"
+}

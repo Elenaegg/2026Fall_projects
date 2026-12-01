@@ -1,0 +1,813 @@
+category,from_activity,to_activity,occurrences
+"3-way match, invoice after GR",Record Service Entry Sheet,Record Service Entry Sheet,139107
+"3-way match, invoice after GR",Record Goods Receipt,Record Goods Receipt,40624
+"3-way match, invoice after GR",Record Goods Receipt,Record Service Entry Sheet,23151
+"3-way match, invoice after GR",Record Service Entry Sheet,Record Goods Receipt,19183
+"3-way match, invoice after GR",Record Invoice Receipt,Clear Invoice,9427
+"3-way match, invoice after GR",Vendor creates invoice,Record Goods Receipt,6777
+"3-way match, invoice after GR",Create Purchase Order Item,Record Goods Receipt,6399
+"3-way match, invoice after GR",Vendor creates invoice,Record Invoice Receipt,5670
+"3-way match, invoice after GR",Record Goods Receipt,Record Invoice Receipt,5657
+"3-way match, invoice after GR",Create Purchase Order Item,Vendor creates invoice,4442
+"3-way match, invoice after GR",Record Invoice Receipt,Record Invoice Receipt,3579
+"3-way match, invoice after GR",Record Goods Receipt,Vendor creates invoice,3567
+"3-way match, invoice after GR",Record Service Entry Sheet,Vendor creates invoice,2823
+"3-way match, invoice after GR",Record Invoice Receipt,Remove Payment Block,2179
+"3-way match, invoice after GR",Create Purchase Order Item,Record Service Entry Sheet,2072
+"3-way match, invoice after GR",Record Service Entry Sheet,Record Invoice Receipt,2029
+"3-way match, invoice after GR",Remove Payment Block,Clear Invoice,1976
+"3-way match, invoice after GR",Create Purchase Requisition Item,Create Purchase Order Item,1220
+"3-way match, invoice after GR",Clear Invoice,Vendor creates invoice,1137
+"3-way match, invoice after GR",Clear Invoice,Record Invoice Receipt,1127
+"3-way match, invoice after GR",Vendor creates invoice,Vendor creates invoice,1111
+"3-way match, invoice after GR",Record Invoice Receipt,Vendor creates invoice,1087
+"3-way match, invoice after GR",SRM: Complete,SRM: Awaiting Approval,767
+"3-way match, invoice after GR",SRM: Awaiting Approval,SRM: Document Completed,765
+"3-way match, invoice after GR",SRM: Created,SRM: Complete,743
+"3-way match, invoice after GR",Vendor creates invoice,Clear Invoice,728
+"3-way match, invoice after GR",Create Purchase Order Item,Change Price,717
+"3-way match, invoice after GR",Record Invoice Receipt,Record Goods Receipt,707
+"3-way match, invoice after GR",Clear Invoice,Clear Invoice,701
+"3-way match, invoice after GR",Clear Invoice,Record Goods Receipt,666
+"3-way match, invoice after GR",Create Purchase Order Item,Change Quantity,570
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,SRM: Ordered,518
+"3-way match, invoice after GR",SRM: Document Completed,SRM: In Transfer to Execution Syst.,510
+"3-way match, invoice after GR",Change Price,Record Goods Receipt,505
+"3-way match, invoice after GR",Vendor creates invoice,Vendor creates debit memo,425
+"3-way match, invoice after GR",Change Price,Vendor creates invoice,408
+"3-way match, invoice after GR",Record Service Entry Sheet,Cancel Goods Receipt,382
+"3-way match, invoice after GR",Change Quantity,Record Goods Receipt,373
+"3-way match, invoice after GR",Cancel Invoice Receipt,Record Invoice Receipt,358
+"3-way match, invoice after GR",Record Service Entry Sheet,Clear Invoice,355
+"3-way match, invoice after GR",Vendor creates invoice,Record Service Entry Sheet,351
+"3-way match, invoice after GR",Clear Invoice,Cancel Invoice Receipt,334
+"3-way match, invoice after GR",SRM: Change was Transmitted,Create Purchase Order Item,316
+"3-way match, invoice after GR",Change Quantity,Vendor creates invoice,315
+"3-way match, invoice after GR",Cancel Goods Receipt,Record Goods Receipt,306
+"3-way match, invoice after GR",Vendor creates invoice,Create Purchase Order Item,305
+"3-way match, invoice after GR",Record Invoice Receipt,Cancel Invoice Receipt,303
+"3-way match, invoice after GR",Create Purchase Order Item,Delete Purchase Order Item,294
+"3-way match, invoice after GR",SRM: Ordered,SRM: Change was Transmitted,291
+"3-way match, invoice after GR",Cancel Invoice Receipt,Clear Invoice,287
+"3-way match, invoice after GR",Cancel Goods Receipt,Cancel Goods Receipt,252
+"3-way match, invoice after GR",Vendor creates debit memo,Vendor creates invoice,241
+"3-way match, invoice after GR",SRM: Document Completed,SRM: Ordered,232
+"3-way match, invoice after GR",Create Purchase Order Item,SRM: Change was Transmitted,228
+"3-way match, invoice after GR",Record Goods Receipt,Cancel Goods Receipt,213
+"3-way match, invoice after GR",SRM: Ordered,SRM: In Transfer to Execution Syst.,187
+"3-way match, invoice after GR",SRM: Ordered,Create Purchase Order Item,179
+"3-way match, invoice after GR",Vendor creates debit memo,Record Goods Receipt,173
+"3-way match, invoice after GR",Clear Invoice,Remove Payment Block,138
+"3-way match, invoice after GR",Vendor creates debit memo,Record Invoice Receipt,136
+"3-way match, invoice after GR",SRM: Change was Transmitted,Vendor creates invoice,135
+"3-way match, invoice after GR",Vendor creates invoice,Change Quantity,135
+"3-way match, invoice after GR",Clear Invoice,Record Service Entry Sheet,114
+"3-way match, invoice after GR",Record Goods Receipt,Change Quantity,113
+"3-way match, invoice after GR",SRM: Ordered,SRM: Deleted,107
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,Create Purchase Order Item,104
+"3-way match, invoice after GR",Remove Payment Block,Record Invoice Receipt,102
+"3-way match, invoice after GR",SRM: Deleted,Change Price,96
+"3-way match, invoice after GR",Vendor creates invoice,SRM: Created,92
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,SRM: Change was Transmitted,90
+"3-way match, invoice after GR",Record Invoice Receipt,Change Price,85
+"3-way match, invoice after GR",Change Quantity,Change Delivery Indicator,85
+"3-way match, invoice after GR",Change Quantity,Record Invoice Receipt,81
+"3-way match, invoice after GR",Record Service Entry Sheet,Change Price,81
+"3-way match, invoice after GR",Record Goods Receipt,Clear Invoice,80
+"3-way match, invoice after GR",Clear Invoice,SRM: In Transfer to Execution Syst.,77
+"3-way match, invoice after GR",Change Quantity,Change Quantity,72
+"3-way match, invoice after GR",Change Delivery Indicator,Record Invoice Receipt,71
+"3-way match, invoice after GR",Cancel Goods Receipt,Record Service Entry Sheet,71
+"3-way match, invoice after GR",Change Price,Record Invoice Receipt,70
+"3-way match, invoice after GR",Vendor creates invoice,Change Price,68
+"3-way match, invoice after GR",Create Purchase Order Item,Vendor creates debit memo,63
+"3-way match, invoice after GR",Cancel Goods Receipt,Vendor creates invoice,63
+"3-way match, invoice after GR",Clear Invoice,Change Price,63
+"3-way match, invoice after GR",Vendor creates invoice,Cancel Invoice Receipt,60
+"3-way match, invoice after GR",Record Invoice Receipt,Set Payment Block,59
+"3-way match, invoice after GR",Record Invoice Receipt,Record Service Entry Sheet,57
+"3-way match, invoice after GR",Record Goods Receipt,Vendor creates debit memo,56
+"3-way match, invoice after GR",Vendor creates invoice,Cancel Goods Receipt,55
+"3-way match, invoice after GR",Record Goods Receipt,Change Price,55
+"3-way match, invoice after GR",Remove Payment Block,Vendor creates invoice,54
+"3-way match, invoice after GR",Create Purchase Order Item,Receive Order Confirmation,51
+"3-way match, invoice after GR",Receive Order Confirmation,Vendor creates invoice,50
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,SRM: Deleted,49
+"3-way match, invoice after GR",Change Price,Clear Invoice,48
+"3-way match, invoice after GR",Record Invoice Receipt,Change Quantity,48
+"3-way match, invoice after GR",SRM: Change was Transmitted,Record Goods Receipt,47
+"3-way match, invoice after GR",Cancel Goods Receipt,Record Invoice Receipt,46
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,SRM: Transfer Failed (E.Sys.),45
+"3-way match, invoice after GR",SRM: Change was Transmitted,SRM: In Transfer to Execution Syst.,44
+"3-way match, invoice after GR",Record Service Entry Sheet,Vendor creates debit memo,43
+"3-way match, invoice after GR",Vendor creates invoice,Remove Payment Block,38
+"3-way match, invoice after GR",Remove Payment Block,Record Goods Receipt,37
+"3-way match, invoice after GR",Vendor creates debit memo,Cancel Invoice Receipt,37
+"3-way match, invoice after GR",Vendor creates debit memo,Clear Invoice,36
+"3-way match, invoice after GR",Record Goods Receipt,Change Delivery Indicator,35
+"3-way match, invoice after GR",Change Price,Remove Payment Block,35
+"3-way match, invoice after GR",Change Delivery Indicator,Record Goods Receipt,33
+"3-way match, invoice after GR",Create Purchase Order Item,Change Approval for Purchase Order,32
+"3-way match, invoice after GR",Cancel Invoice Receipt,Cancel Invoice Receipt,32
+"3-way match, invoice after GR",Cancel Invoice Receipt,Remove Payment Block,28
+"3-way match, invoice after GR",Remove Payment Block,Cancel Invoice Receipt,28
+"3-way match, invoice after GR",Change Quantity,Change Price,27
+"3-way match, invoice after GR",Change Approval for Purchase Order,Vendor creates invoice,26
+"3-way match, invoice after GR",Change Price,Change Quantity,26
+"3-way match, invoice after GR",Clear Invoice,SRM: Created,24
+"3-way match, invoice after GR",Change Price,Record Service Entry Sheet,24
+"3-way match, invoice after GR",Record Invoice Receipt,Vendor creates debit memo,24
+"3-way match, invoice after GR",Change Delivery Indicator,Clear Invoice,23
+"3-way match, invoice after GR",Record Goods Receipt,Remove Payment Block,23
+"3-way match, invoice after GR",Record Invoice Receipt,SRM: Created,22
+"3-way match, invoice after GR",Vendor creates invoice,SRM: In Transfer to Execution Syst.,22
+"3-way match, invoice after GR",Create Purchase Order Item,Change Delivery Indicator,21
+"3-way match, invoice after GR",Record Service Entry Sheet,Cancel Invoice Receipt,20
+"3-way match, invoice after GR",Clear Invoice,Vendor creates debit memo,19
+"3-way match, invoice after GR",Create Purchase Order Item,SRM: Created,18
+"3-way match, invoice after GR",Create Purchase Order Item,Cancel Goods Receipt,18
+"3-way match, invoice after GR",Create Purchase Order Item,SRM: In Transfer to Execution Syst.,18
+"3-way match, invoice after GR",Change Delivery Indicator,Vendor creates invoice,17
+"3-way match, invoice after GR",Cancel Invoice Receipt,Vendor creates invoice,15
+"3-way match, invoice after GR",SRM: Deleted,Record Goods Receipt,15
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,Record Goods Receipt,15
+"3-way match, invoice after GR",Vendor creates invoice,Change Delivery Indicator,14
+"3-way match, invoice after GR",Change Delivery Indicator,Change Delivery Indicator,14
+"3-way match, invoice after GR",Record Service Entry Sheet,Remove Payment Block,13
+"3-way match, invoice after GR",Vendor creates debit memo,Remove Payment Block,13
+"3-way match, invoice after GR",Change Storage Location,Record Goods Receipt,13
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,Change Delivery Indicator,12
+"3-way match, invoice after GR",SRM: Change was Transmitted,SRM: Created,12
+"3-way match, invoice after GR",Cancel Invoice Receipt,Record Goods Receipt,12
+"3-way match, invoice after GR",Vendor creates debit memo,Create Purchase Order Item,12
+"3-way match, invoice after GR",Change Price,Change Price,12
+"3-way match, invoice after GR",Cancel Goods Receipt,Vendor creates debit memo,12
+"3-way match, invoice after GR",Record Service Entry Sheet,SRM: Created,11
+"3-way match, invoice after GR",Clear Invoice,Cancel Goods Receipt,11
+"3-way match, invoice after GR",Remove Payment Block,Remove Payment Block,11
+"3-way match, invoice after GR",Cancel Goods Receipt,Delete Purchase Order Item,11
+"3-way match, invoice after GR",Create Purchase Order Item,Change Storage Location,11
+"3-way match, invoice after GR",Cancel Subsequent Invoice,Clear Invoice,10
+"3-way match, invoice after GR",Change Price,Vendor creates debit memo,10
+"3-way match, invoice after GR",Delete Purchase Order Item,Change Price,10
+"3-way match, invoice after GR",SRM: Document Completed,Create Purchase Order Item,10
+"3-way match, invoice after GR",SRM: Deleted,Delete Purchase Order Item,9
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,SRM: In Transfer to Execution Syst.,9
+"3-way match, invoice after GR",Cancel Goods Receipt,Clear Invoice,9
+"3-way match, invoice after GR",Record Invoice Receipt,Cancel Goods Receipt,8
+"3-way match, invoice after GR",Clear Invoice,Cancel Subsequent Invoice,8
+"3-way match, invoice after GR",Record Invoice Receipt,Change Delivery Indicator,8
+"3-way match, invoice after GR",Clear Invoice,Change Quantity,8
+"3-way match, invoice after GR",SRM: Change was Transmitted,Record Service Entry Sheet,7
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,Change Price,7
+"3-way match, invoice after GR",Vendor creates debit memo,Record Service Entry Sheet,7
+"3-way match, invoice after GR",Remove Payment Block,Record Service Entry Sheet,7
+"3-way match, invoice after GR",Change Price,Delete Purchase Order Item,7
+"3-way match, invoice after GR",Delete Purchase Order Item,Reactivate Purchase Order Item,7
+"3-way match, invoice after GR",Record Invoice Receipt,SRM: In Transfer to Execution Syst.,6
+"3-way match, invoice after GR",SRM: Document Completed,Vendor creates invoice,6
+"3-way match, invoice after GR",SRM: Change was Transmitted,SRM: Ordered,6
+"3-way match, invoice after GR",Vendor creates debit memo,SRM: Created,6
+"3-way match, invoice after GR",SRM: Deleted,SRM: In Transfer to Execution Syst.,6
+"3-way match, invoice after GR",Change Delivery Indicator,Change Quantity,6
+"3-way match, invoice after GR",Cancel Goods Receipt,Cancel Invoice Receipt,6
+"3-way match, invoice after GR",Delete Purchase Order Item,Change Approval for Purchase Order,6
+"3-way match, invoice after GR",SRM: Created,Record Goods Receipt,5
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,SRM: Created,5
+"3-way match, invoice after GR",SRM: Created,SRM: Incomplete,5
+"3-way match, invoice after GR",SRM: Incomplete,SRM: Held,5
+"3-way match, invoice after GR",SRM: Held,SRM: Complete,5
+"3-way match, invoice after GR",Remove Payment Block,Vendor creates debit memo,5
+"3-way match, invoice after GR",Change Quantity,Clear Invoice,5
+"3-way match, invoice after GR",Vendor creates debit memo,Cancel Subsequent Invoice,5
+"3-way match, invoice after GR",Change Quantity,Delete Purchase Order Item,5
+"3-way match, invoice after GR",Remove Payment Block,Change Delivery Indicator,5
+"3-way match, invoice after GR",SRM: Change was Transmitted,Vendor creates debit memo,5
+"3-way match, invoice after GR",SRM: Created,SRM: Created,5
+"3-way match, invoice after GR",Record Service Entry Sheet,SRM: Complete,4
+"3-way match, invoice after GR",SRM: Document Completed,Record Invoice Receipt,4
+"3-way match, invoice after GR",SRM: Deleted,Record Invoice Receipt,4
+"3-way match, invoice after GR",SRM: Deleted,Change Delivery Indicator,4
+"3-way match, invoice after GR",Change Price,SRM: Created,4
+"3-way match, invoice after GR",Vendor creates debit memo,Vendor creates debit memo,4
+"3-way match, invoice after GR",Remove Payment Block,Change Quantity,4
+"3-way match, invoice after GR",Record Invoice Receipt,Cancel Subsequent Invoice,4
+"3-way match, invoice after GR",Change Quantity,Remove Payment Block,4
+"3-way match, invoice after GR",Cancel Subsequent Invoice,Remove Payment Block,4
+"3-way match, invoice after GR",Vendor creates debit memo,Change Quantity,4
+"3-way match, invoice after GR",Create Purchase Order Item,SRM: Ordered,4
+"3-way match, invoice after GR",Record Goods Receipt,SRM: Complete,4
+"3-way match, invoice after GR",Reactivate Purchase Order Item,Record Goods Receipt,4
+"3-way match, invoice after GR",Change Approval for Purchase Order,Record Goods Receipt,4
+"3-way match, invoice after GR",Change Approval for Purchase Order,Change Quantity,4
+"3-way match, invoice after GR",SRM: Deleted,SRM: Complete,4
+"3-way match, invoice after GR",SRM: Deleted,Vendor creates invoice,3
+"3-way match, invoice after GR",SRM: Deleted,Clear Invoice,3
+"3-way match, invoice after GR",Vendor creates debit memo,Cancel Goods Receipt,3
+"3-way match, invoice after GR",Change Quantity,Vendor creates debit memo,3
+"3-way match, invoice after GR",Clear Invoice,Change Delivery Indicator,3
+"3-way match, invoice after GR",Cancel Invoice Receipt,Vendor creates debit memo,3
+"3-way match, invoice after GR",SRM: Created,Record Service Entry Sheet,3
+"3-way match, invoice after GR",Remove Payment Block,Change Price,3
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,SRM: Transaction Completed,2
+"3-way match, invoice after GR",SRM: Document Completed,Clear Invoice,2
+"3-way match, invoice after GR",Clear Invoice,SRM: Ordered,2
+"3-way match, invoice after GR",Record Invoice Receipt,SRM: Ordered,2
+"3-way match, invoice after GR",SRM: Created,Clear Invoice,2
+"3-way match, invoice after GR",Clear Invoice,SRM: Complete,2
+"3-way match, invoice after GR",Set Payment Block,Clear Invoice,2
+"3-way match, invoice after GR",Vendor creates invoice,Cancel Subsequent Invoice,2
+"3-way match, invoice after GR",Cancel Subsequent Invoice,Vendor creates invoice,2
+"3-way match, invoice after GR",Cancel Invoice Receipt,Change Price,2
+"3-way match, invoice after GR",Remove Payment Block,Cancel Subsequent Invoice,2
+"3-way match, invoice after GR",Cancel Subsequent Invoice,Cancel Invoice Receipt,2
+"3-way match, invoice after GR",Cancel Invoice Receipt,Cancel Goods Receipt,2
+"3-way match, invoice after GR",Record Invoice Receipt,Record Subsequent Invoice,2
+"3-way match, invoice after GR",Record Subsequent Invoice,Remove Payment Block,2
+"3-way match, invoice after GR",Change Delivery Indicator,Remove Payment Block,2
+"3-way match, invoice after GR",Vendor creates debit memo,Change Price,2
+"3-way match, invoice after GR",Record Goods Receipt,SRM: Created,2
+"3-way match, invoice after GR",Change Delivery Indicator,Change Final Invoice Indicator,2
+"3-way match, invoice after GR",SRM: Created,Cancel Goods Receipt,2
+"3-way match, invoice after GR",Cancel Goods Receipt,SRM: Complete,2
+"3-way match, invoice after GR",Change Price,SRM: In Transfer to Execution Syst.,2
+"3-way match, invoice after GR",Change Price,SRM: Transaction Completed,2
+"3-way match, invoice after GR",SRM: Ordered,SRM: Document Completed,2
+"3-way match, invoice after GR",SRM: Document Completed,SRM: Change was Transmitted,2
+"3-way match, invoice after GR",SRM: Deleted,Record Service Entry Sheet,2
+"3-way match, invoice after GR",Delete Purchase Order Item,SRM: Transaction Completed,2
+"3-way match, invoice after GR",Record Service Entry Sheet,SRM: In Transfer to Execution Syst.,1
+"3-way match, invoice after GR",Record Service Entry Sheet,SRM: Ordered,1
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,Record Service Entry Sheet,1
+"3-way match, invoice after GR",Delete Purchase Order Item,SRM: In Transfer to Execution Syst.,1
+"3-way match, invoice after GR",SRM: Transaction Completed,SRM: In Transfer to Execution Syst.,1
+"3-way match, invoice after GR",SRM: Transfer Failed (E.Sys.),Vendor creates invoice,1
+"3-way match, invoice after GR",SRM: Deleted,SRM: Created,1
+"3-way match, invoice after GR",Change Delivery Indicator,SRM: Created,1
+"3-way match, invoice after GR",Change Delivery Indicator,Change Price,1
+"3-way match, invoice after GR",Change Price,Change Final Invoice Indicator,1
+"3-way match, invoice after GR",Create Purchase Order Item,SRM: Transaction Completed,1
+"3-way match, invoice after GR",Clear Invoice,Set Payment Block,1
+"3-way match, invoice after GR",Receive Order Confirmation,Change Price,1
+"3-way match, invoice after GR",Change Price,Cancel Goods Receipt,1
+"3-way match, invoice after GR",Change Quantity,Change Approval for Purchase Order,1
+"3-way match, invoice after GR",Cancel Subsequent Invoice,Record Invoice Receipt,1
+"3-way match, invoice after GR",Change Delivery Indicator,Delete Purchase Order Item,1
+"3-way match, invoice after GR",Vendor creates invoice,Record Subsequent Invoice,1
+"3-way match, invoice after GR",Record Subsequent Invoice,Record Goods Receipt,1
+"3-way match, invoice after GR",Cancel Invoice Receipt,Cancel Subsequent Invoice,1
+"3-way match, invoice after GR",Record Service Entry Sheet,Cancel Subsequent Invoice,1
+"3-way match, invoice after GR",Cancel Subsequent Invoice,Record Goods Receipt,1
+"3-way match, invoice after GR",Change Price,Change Delivery Indicator,1
+"3-way match, invoice after GR",Cancel Invoice Receipt,Record Service Entry Sheet,1
+"3-way match, invoice after GR",Change Final Invoice Indicator,SRM: In Transfer to Execution Syst.,1
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,Record Invoice Receipt,1
+"3-way match, invoice after GR",SRM: Created,Create Purchase Order Item,1
+"3-way match, invoice after GR",Create Purchase Order Item,SRM: Complete,1
+"3-way match, invoice after GR",SRM: Document Completed,Cancel Goods Receipt,1
+"3-way match, invoice after GR",Cancel Goods Receipt,SRM: Ordered,1
+"3-way match, invoice after GR",SRM: Transaction Completed,Change Delivery Indicator,1
+"3-way match, invoice after GR",SRM: Change was Transmitted,SRM: Complete,1
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,Cancel Goods Receipt,1
+"3-way match, invoice after GR",Remove Payment Block,Set Payment Block,1
+"3-way match, invoice after GR",Record Goods Receipt,Cancel Invoice Receipt,1
+"3-way match, invoice after GR",Clear Invoice,Record Subsequent Invoice,1
+"3-way match, invoice after GR",Delete Purchase Order Item,Change Rejection Indicator,1
+"3-way match, invoice after GR",Change Rejection Indicator,Change Rejection Indicator,1
+"3-way match, invoice after GR",Change Rejection Indicator,Reactivate Purchase Order Item,1
+"3-way match, invoice after GR",Record Subsequent Invoice,Clear Invoice,1
+"3-way match, invoice after GR",Vendor creates invoice,Delete Purchase Order Item,1
+"3-way match, invoice after GR",Delete Purchase Order Item,Change Quantity,1
+"3-way match, invoice after GR",Change Quantity,Reactivate Purchase Order Item,1
+"3-way match, invoice after GR",Reactivate Purchase Order Item,Vendor creates invoice,1
+"3-way match, invoice after GR",Reactivate Purchase Order Item,Change Delivery Indicator,1
+"3-way match, invoice after GR",Reactivate Purchase Order Item,Delete Purchase Order Item,1
+"3-way match, invoice after GR",Clear Invoice,Delete Purchase Order Item,1
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,Vendor creates invoice,1
+"3-way match, invoice after GR",Change Final Invoice Indicator,Record Invoice Receipt,1
+"3-way match, invoice after GR",SRM: Created,SRM: In Transfer to Execution Syst.,1
+"3-way match, invoice after GR",SRM: In Transfer to Execution Syst.,SRM: Complete,1
+"3-way match, invoice after GR",SRM: Ordered,Vendor creates invoice,1
+"3-way match, invoice after GR",Vendor creates invoice,Change Storage Location,1
+"3-way match, invoice after GR",Set Payment Block,Remove Payment Block,1
+"3-way match, invoice after GR",Create Purchase Order Item,Release Purchase Order,1
+"3-way match, invoice after GR",Release Purchase Order,Change Approval for Purchase Order,1
+"3-way match, invoice after GR",Change Price,Cancel Invoice Receipt,1
+"3-way match, invoice after GR",Change Delivery Indicator,Cancel Invoice Receipt,1
+"3-way match, invoice after GR",Reactivate Purchase Order Item,Change Quantity,1
+"3-way match, invoice after GR",SRM: Awaiting Approval,SRM: Ordered,1
+"3-way match, invoice after GR",SRM: Awaiting Approval,SRM: In Transfer to Execution Syst.,1
+"3-way match, invoice after GR",Cancel Goods Receipt,Change Delivery Indicator,1
+"3-way match, invoice after GR",Create Purchase Order Item,Change payment term,1
+"3-way match, invoice after GR",Change payment term,Change Storage Location,1
+"3-way match, invoice after GR",Vendor creates invoice,Create Purchase Requisition Item,1
+"3-way match, invoice after GR",Cancel Goods Receipt,Change Price,1
+"3-way match, invoice before GR",Record Invoice Receipt,Clear Invoice,125258
+"3-way match, invoice before GR",Record Goods Receipt,Record Invoice Receipt,106525
+"3-way match, invoice before GR",Vendor creates invoice,Record Goods Receipt,103438
+"3-way match, invoice before GR",Create Purchase Order Item,Vendor creates invoice,98700
+"3-way match, invoice before GR",Vendor creates invoice,Record Invoice Receipt,89499
+"3-way match, invoice before GR",Record Goods Receipt,Vendor creates invoice,77049
+"3-way match, invoice before GR",Create Purchase Order Item,Record Goods Receipt,58869
+"3-way match, invoice before GR",Remove Payment Block,Clear Invoice,47448
+"3-way match, invoice before GR",Create Purchase Requisition Item,Create Purchase Order Item,42115
+"3-way match, invoice before GR",Record Invoice Receipt,Remove Payment Block,35441
+"3-way match, invoice before GR",Create Purchase Order Item,Receive Order Confirmation,30068
+"3-way match, invoice before GR",Receive Order Confirmation,Record Goods Receipt,19761
+"3-way match, invoice before GR",Record Goods Receipt,Remove Payment Block,15347
+"3-way match, invoice before GR",Record Invoice Receipt,Record Goods Receipt,14873
+"3-way match, invoice before GR",Record Goods Receipt,Record Goods Receipt,11979
+"3-way match, invoice before GR",Create Purchase Order Item,Change Quantity,10335
+"3-way match, invoice before GR",Receive Order Confirmation,Vendor creates invoice,9140
+"3-way match, invoice before GR",Change Quantity,Record Goods Receipt,7952
+"3-way match, invoice before GR",Create Purchase Order Item,Delete Purchase Order Item,6247
+"3-way match, invoice before GR",Change Quantity,Vendor creates invoice,5679
+"3-way match, invoice before GR",Create Purchase Order Item,Change Price,5678
+"3-way match, invoice before GR",Record Invoice Receipt,Record Invoice Receipt,3204
+"3-way match, invoice before GR",Change Price,Vendor creates invoice,2988
+"3-way match, invoice before GR",Record Invoice Receipt,Vendor creates invoice,2941
+"3-way match, invoice before GR",Clear Invoice,Record Invoice Receipt,2823
+"3-way match, invoice before GR",Cancel Invoice Receipt,Clear Invoice,2705
+"3-way match, invoice before GR",Vendor creates invoice,Create Purchase Order Item,2587
+"3-way match, invoice before GR",Change Price,Record Goods Receipt,2578
+"3-way match, invoice before GR",Clear Invoice,Clear Invoice,2512
+"3-way match, invoice before GR",Vendor creates invoice,Change Quantity,2410
+"3-way match, invoice before GR",Record Invoice Receipt,Cancel Invoice Receipt,2386
+"3-way match, invoice before GR",Vendor creates invoice,Vendor creates debit memo,2284
+"3-way match, invoice before GR",Change Quantity,Change Quantity,2065
+"3-way match, invoice before GR",Create Purchase Order Item,Change Approval for Purchase Order,2046
+"3-way match, invoice before GR",Record Invoice Receipt,Change Price,1788
+"3-way match, invoice before GR",Clear Invoice,Cancel Invoice Receipt,1777
+"3-way match, invoice before GR",Change Price,Remove Payment Block,1686
+"3-way match, invoice before GR",Vendor creates debit memo,Vendor creates invoice,1681
+"3-way match, invoice before GR",Create Purchase Order Item,Record Invoice Receipt,1635
+"3-way match, invoice before GR",Cancel Invoice Receipt,Record Invoice Receipt,1596
+"3-way match, invoice before GR",Release Purchase Order,Change Approval for Purchase Order,1488
+"3-way match, invoice before GR",Receive Order Confirmation,Delete Purchase Order Item,1190
+"3-way match, invoice before GR",Vendor creates debit memo,Record Invoice Receipt,1181
+"3-way match, invoice before GR",Record Goods Receipt,Change Quantity,1107
+"3-way match, invoice before GR",Change Price,Change Quantity,1077
+"3-way match, invoice before GR",Create Purchase Order Item,Vendor creates debit memo,989
+"3-way match, invoice before GR",Vendor creates debit memo,Record Goods Receipt,971
+"3-way match, invoice before GR",Vendor creates debit memo,Cancel Invoice Receipt,959
+"3-way match, invoice before GR",Create Purchase Order Item,Cancel Goods Receipt,907
+"3-way match, invoice before GR",Change Quantity,Change Delivery Indicator,876
+"3-way match, invoice before GR",SRM: Complete,SRM: Awaiting Approval,861
+"3-way match, invoice before GR",SRM: Awaiting Approval,SRM: Document Completed,861
+"3-way match, invoice before GR",SRM: Created,SRM: Complete,856
+"3-way match, invoice before GR",Change Price,Record Invoice Receipt,833
+"3-way match, invoice before GR",Vendor creates invoice,Change Price,787
+"3-way match, invoice before GR",Create Purchase Order Item,Release Purchase Order,745
+"3-way match, invoice before GR",Change Approval for Purchase Order,Receive Order Confirmation,715
+"3-way match, invoice before GR",Vendor creates invoice,Clear Invoice,710
+"3-way match, invoice before GR",Record Goods Receipt,Change Price,706
+"3-way match, invoice before GR",Vendor creates invoice,Vendor creates invoice,677
+"3-way match, invoice before GR",Change Price,Change Price,659
+"3-way match, invoice before GR",Change Approval for Purchase Order,Vendor creates invoice,650
+"3-way match, invoice before GR",Record Goods Receipt,Cancel Goods Receipt,641
+"3-way match, invoice before GR",Change Approval for Purchase Order,Release Purchase Order,637
+"3-way match, invoice before GR",Change Delivery Indicator,Record Invoice Receipt,634
+"3-way match, invoice before GR",Clear Invoice,Remove Payment Block,628
+"3-way match, invoice before GR",SRM: Document Completed,SRM: In Transfer to Execution Syst.,621
+"3-way match, invoice before GR",Record Invoice Receipt,Change Quantity,614
+"3-way match, invoice before GR",SRM: In Transfer to Execution Syst.,SRM: Ordered,600
+"3-way match, invoice before GR",Cancel Invoice Receipt,Remove Payment Block,583
+"3-way match, invoice before GR",Record Goods Receipt,Vendor creates debit memo,580
+"3-way match, invoice before GR",Change Quantity,Record Invoice Receipt,578
+"3-way match, invoice before GR",Record Goods Receipt,Change Delivery Indicator,520
+"3-way match, invoice before GR",Record Invoice Receipt,Vendor creates debit memo,520
+"3-way match, invoice before GR",SRM: Change was Transmitted,Create Purchase Order Item,505
+"3-way match, invoice before GR",Change Delivery Indicator,Record Goods Receipt,501
+"3-way match, invoice before GR",Cancel Goods Receipt,Vendor creates debit memo,501
+"3-way match, invoice before GR",SRM: Ordered,SRM: Change was Transmitted,484
+"3-way match, invoice before GR",Cancel Goods Receipt,Record Goods Receipt,481
+"3-way match, invoice before GR",Change Quantity,Change Price,481
+"3-way match, invoice before GR",Record Goods Receipt,Clear Invoice,476
+"3-way match, invoice before GR",Create Purchase Requisition Item,Release Purchase Requisition,457
+"3-way match, invoice before GR",Release Purchase Requisition,Create Purchase Order Item,457
+"3-way match, invoice before GR",Receive Order Confirmation,Change Quantity,433
+"3-way match, invoice before GR",Change Approval for Purchase Order,Change Price,425
+"3-way match, invoice before GR",Remove Payment Block,Record Goods Receipt,395
+"3-way match, invoice before GR",Record Goods Receipt,Cancel Invoice Receipt,355
+"3-way match, invoice before GR",Remove Payment Block,Record Invoice Receipt,340
+"3-way match, invoice before GR",Create Purchase Order Item,Change Delivery Indicator,336
+"3-way match, invoice before GR",Change Approval for Purchase Order,Change Quantity,315
+"3-way match, invoice before GR",Remove Payment Block,Cancel Invoice Receipt,312
+"3-way match, invoice before GR",Cancel Goods Receipt,Cancel Invoice Receipt,294
+"3-way match, invoice before GR",Delete Purchase Order Item,Change Approval for Purchase Order,291
+"3-way match, invoice before GR",Record Invoice Receipt,Change Delivery Indicator,262
+"3-way match, invoice before GR",Remove Payment Block,Vendor creates invoice,258
+"3-way match, invoice before GR",Delete Purchase Order Item,Reactivate Purchase Order Item,254
+"3-way match, invoice before GR",Create Purchase Order Item,Block Purchase Order Item,252
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Record Goods Receipt,250
+"3-way match, invoice before GR",Change Approval for Purchase Order,Record Goods Receipt,247
+"3-way match, invoice before GR",Change Delivery Indicator,Clear Invoice,242
+"3-way match, invoice before GR",Change Price,Clear Invoice,235
+"3-way match, invoice before GR",Change Quantity,Receive Order Confirmation,224
+"3-way match, invoice before GR",Vendor creates debit memo,Cancel Subsequent Invoice,223
+"3-way match, invoice before GR",Create Purchase Order Item,Change Storage Location,222
+"3-way match, invoice before GR",SRM: Document Completed,SRM: Ordered,221
+"3-way match, invoice before GR",Receive Order Confirmation,Change Price,220
+"3-way match, invoice before GR",Vendor creates invoice,Change Delivery Indicator,218
+"3-way match, invoice before GR",Cancel Subsequent Invoice,Clear Invoice,216
+"3-way match, invoice before GR",Create Purchase Order Item,SRM: Change was Transmitted,212
+"3-way match, invoice before GR",Change Delivery Indicator,Vendor creates invoice,204
+"3-way match, invoice before GR",Cancel Subsequent Invoice,Remove Payment Block,202
+"3-way match, invoice before GR",Change Quantity,Delete Purchase Order Item,198
+"3-way match, invoice before GR",SRM: Ordered,Create Purchase Order Item,185
+"3-way match, invoice before GR",Remove Payment Block,Remove Payment Block,183
+"3-way match, invoice before GR",Change Approval for Purchase Order,Change Approval for Purchase Order,181
+"3-way match, invoice before GR",Vendor creates invoice,Remove Payment Block,179
+"3-way match, invoice before GR",Receive Order Confirmation,Update Order Confirmation,174
+"3-way match, invoice before GR",SRM: Ordered,SRM: In Transfer to Execution Syst.,167
+"3-way match, invoice before GR",Change Storage Location,Record Goods Receipt,167
+"3-way match, invoice before GR",SRM: Change was Transmitted,Vendor creates invoice,160
+"3-way match, invoice before GR",Clear Invoice,Vendor creates invoice,157
+"3-way match, invoice before GR",Vendor creates debit memo,Clear Invoice,154
+"3-way match, invoice before GR",Change Quantity,Clear Invoice,152
+"3-way match, invoice before GR",Change Delivery Indicator,Vendor creates debit memo,151
+"3-way match, invoice before GR",Change Price,Receive Order Confirmation,138
+"3-way match, invoice before GR",Change Quantity,Change Approval for Purchase Order,136
+"3-way match, invoice before GR",Block Purchase Order Item,Delete Purchase Order Item,132
+"3-way match, invoice before GR",SRM: In Transfer to Execution Syst.,SRM: Change was Transmitted,130
+"3-way match, invoice before GR",Vendor creates debit memo,Remove Payment Block,127
+"3-way match, invoice before GR",SRM: In Transfer to Execution Syst.,Create Purchase Order Item,124
+"3-way match, invoice before GR",Change Delivery Indicator,Change Delivery Indicator,123
+"3-way match, invoice before GR",Remove Payment Block,Change Price,117
+"3-way match, invoice before GR",Block Purchase Order Item,Reactivate Purchase Order Item,117
+"3-way match, invoice before GR",Change Delivery Indicator,Change Quantity,113
+"3-way match, invoice before GR",Remove Payment Block,Change Quantity,113
+"3-way match, invoice before GR",Vendor creates debit memo,Create Purchase Order Item,110
+"3-way match, invoice before GR",Change Approval for Purchase Order,Block Purchase Order Item,107
+"3-way match, invoice before GR",Clear Invoice,Vendor creates debit memo,103
+"3-way match, invoice before GR",Change Price,Delete Purchase Order Item,102
+"3-way match, invoice before GR",Change Delivery Indicator,Remove Payment Block,102
+"3-way match, invoice before GR",Clear Invoice,Change Quantity,102
+"3-way match, invoice before GR",Receive Order Confirmation,Record Invoice Receipt,100
+"3-way match, invoice before GR",Remove Payment Block,Vendor creates debit memo,100
+"3-way match, invoice before GR",Update Order Confirmation,Record Goods Receipt,98
+"3-way match, invoice before GR",Change Approval for Purchase Order,Clear Invoice,98
+"3-way match, invoice before GR",Record Subsequent Invoice,Clear Invoice,96
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Change Quantity,94
+"3-way match, invoice before GR",Clear Invoice,Record Goods Receipt,93
+"3-way match, invoice before GR",Record Invoice Receipt,Cancel Subsequent Invoice,93
+"3-way match, invoice before GR",Change Quantity,Remove Payment Block,88
+"3-way match, invoice before GR",Remove Payment Block,Change Delivery Indicator,86
+"3-way match, invoice before GR",Cancel Goods Receipt,Change Quantity,83
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Vendor creates invoice,82
+"3-way match, invoice before GR",Cancel Goods Receipt,Vendor creates invoice,82
+"3-way match, invoice before GR",Clear Invoice,Cancel Subsequent Invoice,81
+"3-way match, invoice before GR",Change Quantity,Vendor creates debit memo,81
+"3-way match, invoice before GR",Change Approval for Purchase Order,Record Invoice Receipt,81
+"3-way match, invoice before GR",Change Price,Cancel Goods Receipt,78
+"3-way match, invoice before GR",Vendor creates invoice,Receive Order Confirmation,76
+"3-way match, invoice before GR",Change Quantity,Reactivate Purchase Order Item,76
+"3-way match, invoice before GR",Update Order Confirmation,Vendor creates invoice,74
+"3-way match, invoice before GR",Block Purchase Order Item,Change Quantity,72
+"3-way match, invoice before GR",Change Price,Vendor creates debit memo,71
+"3-way match, invoice before GR",Change Storage Location,Vendor creates invoice,70
+"3-way match, invoice before GR",Change Price,Change Approval for Purchase Order,68
+"3-way match, invoice before GR",Cancel Goods Receipt,Change Delivery Indicator,65
+"3-way match, invoice before GR",SRM: Change was Transmitted,Record Goods Receipt,63
+"3-way match, invoice before GR",Vendor creates invoice,Reactivate Purchase Order Item,63
+"3-way match, invoice before GR",Vendor creates invoice,Create Purchase Requisition Item,61
+"3-way match, invoice before GR",Clear Invoice,Change Price,57
+"3-way match, invoice before GR",Change Approval for Purchase Order,Create Purchase Order Item,57
+"3-way match, invoice before GR",Record Invoice Receipt,Cancel Goods Receipt,55
+"3-way match, invoice before GR",Vendor creates invoice,Block Purchase Order Item,54
+"3-way match, invoice before GR",Clear Invoice,Record Subsequent Invoice,54
+"3-way match, invoice before GR",SRM: Change was Transmitted,SRM: In Transfer to Execution Syst.,51
+"3-way match, invoice before GR",Change Approval for Purchase Order,Delete Purchase Order Item,51
+"3-way match, invoice before GR",Change Price,Cancel Invoice Receipt,50
+"3-way match, invoice before GR",Cancel Goods Receipt,Record Invoice Receipt,49
+"3-way match, invoice before GR",Cancel Goods Receipt,Delete Purchase Order Item,48
+"3-way match, invoice before GR",Release Purchase Order,Change Price,48
+"3-way match, invoice before GR",Vendor creates debit memo,Change Quantity,47
+"3-way match, invoice before GR",Delete Purchase Order Item,Vendor creates invoice,46
+"3-way match, invoice before GR",Delete Purchase Order Item,Change Quantity,45
+"3-way match, invoice before GR",Remove Payment Block,Cancel Subsequent Invoice,45
+"3-way match, invoice before GR",Remove Payment Block,Cancel Goods Receipt,44
+"3-way match, invoice before GR",Vendor creates invoice,Cancel Goods Receipt,43
+"3-way match, invoice before GR",Vendor creates invoice,Cancel Invoice Receipt,42
+"3-way match, invoice before GR",Release Purchase Order,Change Quantity,41
+"3-way match, invoice before GR",Record Subsequent Invoice,Remove Payment Block,41
+"3-way match, invoice before GR",Change Delivery Indicator,Cancel Invoice Receipt,40
+"3-way match, invoice before GR",Set Payment Block,Clear Invoice,40
+"3-way match, invoice before GR",Cancel Goods Receipt,Change Price,40
+"3-way match, invoice before GR",Record Invoice Receipt,Release Purchase Order,40
+"3-way match, invoice before GR",Vendor creates invoice,SRM: Created,39
+"3-way match, invoice before GR",Vendor creates invoice,Change Approval for Purchase Order,39
+"3-way match, invoice before GR",Change Storage Location,Change Storage Location,39
+"3-way match, invoice before GR",Vendor creates debit memo,Cancel Goods Receipt,38
+"3-way match, invoice before GR",Record Invoice Receipt,Record Subsequent Invoice,37
+"3-way match, invoice before GR",Record Invoice Receipt,Set Payment Block,37
+"3-way match, invoice before GR",Record Invoice Receipt,Change Approval for Purchase Order,36
+"3-way match, invoice before GR",Vendor creates debit memo,Change Price,35
+"3-way match, invoice before GR",Clear Invoice,Cancel Goods Receipt,34
+"3-way match, invoice before GR",Record Invoice Receipt,Block Purchase Order Item,34
+"3-way match, invoice before GR",Record Goods Receipt,Change Approval for Purchase Order,33
+"3-way match, invoice before GR",Cancel Goods Receipt,Cancel Goods Receipt,33
+"3-way match, invoice before GR",Change Quantity,Release Purchase Order,33
+"3-way match, invoice before GR",SRM: Change was Transmitted,SRM: Ordered,31
+"3-way match, invoice before GR",Remove Payment Block,Release Purchase Order,31
+"3-way match, invoice before GR",Clear Invoice,Change Delivery Indicator,30
+"3-way match, invoice before GR",Vendor creates invoice,Change Storage Location,30
+"3-way match, invoice before GR",Change Price,Release Purchase Order,30
+"3-way match, invoice before GR",Change Price,Change Storage Location,30
+"3-way match, invoice before GR",Change Price,Change Currency,29
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Delete Purchase Order Item,29
+"3-way match, invoice before GR",Record Goods Receipt,Release Purchase Order,29
+"3-way match, invoice before GR",Vendor creates invoice,Record Subsequent Invoice,28
+"3-way match, invoice before GR",Cancel Invoice Receipt,Cancel Invoice Receipt,28
+"3-way match, invoice before GR",Record Goods Receipt,Receive Order Confirmation,27
+"3-way match, invoice before GR",Change Storage Location,Change Quantity,27
+"3-way match, invoice before GR",Cancel Invoice Receipt,Vendor creates debit memo,26
+"3-way match, invoice before GR",Change Quantity,Cancel Goods Receipt,26
+"3-way match, invoice before GR",SRM: Ordered,SRM: Deleted,25
+"3-way match, invoice before GR",Receive Order Confirmation,Vendor creates debit memo,24
+"3-way match, invoice before GR",Clear Invoice,Delete Purchase Order Item,24
+"3-way match, invoice before GR",Create Purchase Order Item,SRM: In Transfer to Execution Syst.,24
+"3-way match, invoice before GR",Delete Purchase Order Item,Change Price,23
+"3-way match, invoice before GR",Block Purchase Order Item,Vendor creates invoice,23
+"3-way match, invoice before GR",Change Quantity,Block Purchase Order Item,23
+"3-way match, invoice before GR",Vendor creates invoice,Release Purchase Order,22
+"3-way match, invoice before GR",Record Invoice Receipt,Change Storage Location,21
+"3-way match, invoice before GR",Change Currency,Vendor creates invoice,21
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Record Invoice Receipt,20
+"3-way match, invoice before GR",Change Storage Location,Change Price,18
+"3-way match, invoice before GR",Change Price,Change Delivery Indicator,17
+"3-way match, invoice before GR",Cancel Goods Receipt,Remove Payment Block,17
+"3-way match, invoice before GR",Vendor creates invoice,Update Order Confirmation,16
+"3-way match, invoice before GR",Delete Purchase Order Item,Release Purchase Order,16
+"3-way match, invoice before GR",Update Order Confirmation,Change Quantity,16
+"3-way match, invoice before GR",Change Delivery Indicator,Delete Purchase Order Item,16
+"3-way match, invoice before GR",Record Goods Receipt,Block Purchase Order Item,15
+"3-way match, invoice before GR",Cancel Goods Receipt,Clear Invoice,15
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Change Price,15
+"3-way match, invoice before GR",SRM: Document Completed,Create Purchase Order Item,15
+"3-way match, invoice before GR",SRM: Deleted,Change Price,14
+"3-way match, invoice before GR",Update Order Confirmation,Update Order Confirmation,14
+"3-way match, invoice before GR",Change Delivery Indicator,Change Price,13
+"3-way match, invoice before GR",Remove Payment Block,Set Payment Block,13
+"3-way match, invoice before GR",Cancel Invoice Receipt,Change Delivery Indicator,13
+"3-way match, invoice before GR",Change Quantity,Change Storage Location,13
+"3-way match, invoice before GR",Vendor creates debit memo,Change Delivery Indicator,13
+"3-way match, invoice before GR",Change Storage Location,Delete Purchase Order Item,13
+"3-way match, invoice before GR",Change Quantity,Update Order Confirmation,13
+"3-way match, invoice before GR",Create Purchase Order Item,SRM: Created,12
+"3-way match, invoice before GR",Change Quantity,Cancel Invoice Receipt,12
+"3-way match, invoice before GR",Vendor creates invoice,Delete Purchase Order Item,12
+"3-way match, invoice before GR",Update Order Confirmation,Delete Purchase Order Item,12
+"3-way match, invoice before GR",Record Invoice Receipt,Receive Order Confirmation,11
+"3-way match, invoice before GR",Cancel Invoice Receipt,Record Subsequent Invoice,11
+"3-way match, invoice before GR",Cancel Invoice Receipt,Vendor creates invoice,10
+"3-way match, invoice before GR",Change Approval for Purchase Order,Change Storage Location,10
+"3-way match, invoice before GR",Release Purchase Order,Vendor creates invoice,10
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Block Purchase Order Item,9
+"3-way match, invoice before GR",Vendor creates debit memo,Vendor creates debit memo,9
+"3-way match, invoice before GR",Delete Purchase Order Item,Clear Invoice,9
+"3-way match, invoice before GR",Release Purchase Order,Delete Purchase Order Item,9
+"3-way match, invoice before GR",Set Payment Block,Remove Payment Block,9
+"3-way match, invoice before GR",Change Price,Block Purchase Order Item,9
+"3-way match, invoice before GR",Create Purchase Order Item,SRM: Ordered,8
+"3-way match, invoice before GR",Cancel Subsequent Invoice,Record Subsequent Invoice,8
+"3-way match, invoice before GR",Cancel Subsequent Invoice,Record Invoice Receipt,8
+"3-way match, invoice before GR",Cancel Invoice Receipt,Cancel Goods Receipt,8
+"3-way match, invoice before GR",Release Purchase Order,Create Purchase Order Item,8
+"3-way match, invoice before GR",Remove Payment Block,Record Subsequent Invoice,8
+"3-way match, invoice before GR",Change Storage Location,Cancel Goods Receipt,8
+"3-way match, invoice before GR",Change Delivery Indicator,Cancel Goods Receipt,8
+"3-way match, invoice before GR",Receive Order Confirmation,Change Delivery Indicator,8
+"3-way match, invoice before GR",SRM: Change was Transmitted,Record Invoice Receipt,8
+"3-way match, invoice before GR",SRM: In Transfer to Execution Syst.,SRM: Deleted,7
+"3-way match, invoice before GR",Update Order Confirmation,Record Invoice Receipt,7
+"3-way match, invoice before GR",Change Price,Record Subsequent Invoice,7
+"3-way match, invoice before GR",Record Goods Receipt,Change Storage Location,7
+"3-way match, invoice before GR",Change Approval for Purchase Order,Reactivate Purchase Order Item,7
+"3-way match, invoice before GR",Change Storage Location,Clear Invoice,7
+"3-way match, invoice before GR",SRM: In Transfer to Execution Syst.,SRM: In Transfer to Execution Syst.,6
+"3-way match, invoice before GR",SRM: Deleted,Delete Purchase Order Item,6
+"3-way match, invoice before GR",Record Invoice Receipt,SRM: Created,6
+"3-way match, invoice before GR",Cancel Invoice Receipt,Delete Purchase Order Item,6
+"3-way match, invoice before GR",Change Storage Location,Record Invoice Receipt,6
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Receive Order Confirmation,6
+"3-way match, invoice before GR",Record Invoice Receipt,Update Order Confirmation,6
+"3-way match, invoice before GR",Delete Purchase Order Item,Change Delivery Indicator,6
+"3-way match, invoice before GR",Record Subsequent Invoice,Cancel Subsequent Invoice,6
+"3-way match, invoice before GR",Change Delivery Indicator,Block Purchase Order Item,6
+"3-way match, invoice before GR",Vendor creates debit memo,Reactivate Purchase Order Item,5
+"3-way match, invoice before GR",Cancel Subsequent Invoice,Vendor creates debit memo,5
+"3-way match, invoice before GR",Change Storage Location,Receive Order Confirmation,5
+"3-way match, invoice before GR",Record Goods Receipt,Cancel Subsequent Invoice,5
+"3-way match, invoice before GR",Update Order Confirmation,Clear Invoice,5
+"3-way match, invoice before GR",Record Goods Receipt,Update Order Confirmation,5
+"3-way match, invoice before GR",SRM: Deleted,Record Goods Receipt,5
+"3-way match, invoice before GR",Cancel Goods Receipt,SRM: Created,4
+"3-way match, invoice before GR",SRM: Deleted,Change Final Invoice Indicator,4
+"3-way match, invoice before GR",Change Final Invoice Indicator,Clear Invoice,4
+"3-way match, invoice before GR",Receive Order Confirmation,Change Storage Location,4
+"3-way match, invoice before GR",Record Subsequent Invoice,Record Subsequent Invoice,4
+"3-way match, invoice before GR",Record Goods Receipt,Delete Purchase Order Item,4
+"3-way match, invoice before GR",Delete Purchase Order Item,Remove Payment Block,4
+"3-way match, invoice before GR",Change Price,Cancel Subsequent Invoice,4
+"3-way match, invoice before GR",Vendor creates debit memo,Record Subsequent Invoice,4
+"3-way match, invoice before GR",SRM: In Transfer to Execution Syst.,Record Goods Receipt,4
+"3-way match, invoice before GR",Change Approval for Purchase Order,Vendor creates debit memo,4
+"3-way match, invoice before GR",Remove Payment Block,Delete Purchase Order Item,4
+"3-way match, invoice before GR",Change Price,Update Order Confirmation,4
+"3-way match, invoice before GR",Vendor creates debit memo,Create Purchase Requisition Item,4
+"3-way match, invoice before GR",SRM: Document Completed,SRM: Change was Transmitted,3
+"3-way match, invoice before GR",Vendor creates invoice,SRM: In Transfer to Execution Syst.,3
+"3-way match, invoice before GR",Receive Order Confirmation,Clear Invoice,3
+"3-way match, invoice before GR",Record Subsequent Invoice,Vendor creates invoice,3
+"3-way match, invoice before GR",Create Purchase Order Item,Change Currency,3
+"3-way match, invoice before GR",Cancel Goods Receipt,Change Storage Location,3
+"3-way match, invoice before GR",Cancel Invoice Receipt,Change Price,3
+"3-way match, invoice before GR",Release Purchase Order,Clear Invoice,3
+"3-way match, invoice before GR",Clear Invoice,Change Approval for Purchase Order,3
+"3-way match, invoice before GR",Change Approval for Purchase Order,Cancel Goods Receipt,3
+"3-way match, invoice before GR",Cancel Invoice Receipt,Record Goods Receipt,3
+"3-way match, invoice before GR",Change Approval for Purchase Order,Remove Payment Block,3
+"3-way match, invoice before GR",Change Delivery Indicator,Change Final Invoice Indicator,3
+"3-way match, invoice before GR",Update Order Confirmation,Change Price,3
+"3-way match, invoice before GR",Cancel Subsequent Invoice,Record Goods Receipt,3
+"3-way match, invoice before GR",Clear Invoice,Block Purchase Order Item,3
+"3-way match, invoice before GR",Remove Payment Block,Change Approval for Purchase Order,3
+"3-way match, invoice before GR",Record Invoice Receipt,Delete Purchase Order Item,3
+"3-way match, invoice before GR",Cancel Invoice Receipt,Change Quantity,3
+"3-way match, invoice before GR",Change payment term,Record Goods Receipt,3
+"3-way match, invoice before GR",Record Invoice Receipt,SRM: In Transfer to Execution Syst.,3
+"3-way match, invoice before GR",Clear Invoice,SRM: In Transfer to Execution Syst.,2
+"3-way match, invoice before GR",Change Approval for Purchase Order,Cancel Invoice Receipt,2
+"3-way match, invoice before GR",Update Order Confirmation,Receive Order Confirmation,2
+"3-way match, invoice before GR",Block Purchase Order Item,Clear Invoice,2
+"3-way match, invoice before GR",Change Currency,Create Purchase Order Item,2
+"3-way match, invoice before GR",Change Currency,Change Price,2
+"3-way match, invoice before GR",Change Storage Location,Change Delivery Indicator,2
+"3-way match, invoice before GR",Cancel Subsequent Invoice,Change Price,2
+"3-way match, invoice before GR",Change Currency,Delete Purchase Order Item,2
+"3-way match, invoice before GR",Record Subsequent Invoice,Cancel Invoice Receipt,2
+"3-way match, invoice before GR",Cancel Invoice Receipt,Cancel Subsequent Invoice,2
+"3-way match, invoice before GR",Cancel Goods Receipt,Release Purchase Order,2
+"3-way match, invoice before GR",Cancel Subsequent Invoice,Cancel Subsequent Invoice,2
+"3-way match, invoice before GR",Vendor creates invoice,Cancel Subsequent Invoice,2
+"3-way match, invoice before GR",Change Delivery Indicator,Cancel Subsequent Invoice,2
+"3-way match, invoice before GR",Record Subsequent Invoice,Change Price,2
+"3-way match, invoice before GR",Change Currency,Record Goods Receipt,2
+"3-way match, invoice before GR",Change Delivery Indicator,Record Subsequent Invoice,2
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Cancel Goods Receipt,2
+"3-way match, invoice before GR",Change Quantity,Cancel Subsequent Invoice,2
+"3-way match, invoice before GR",Create Purchase Order Item,Change payment term,2
+"3-way match, invoice before GR",Clear Invoice,Change Storage Location,2
+"3-way match, invoice before GR",Clear Invoice,Set Payment Block,2
+"3-way match, invoice before GR",Change Currency,Vendor creates debit memo,2
+"3-way match, invoice before GR",Change Price,Change payment term,2
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Change Delivery Indicator,2
+"3-way match, invoice before GR",Delete Purchase Order Item,SRM: Transaction Completed,1
+"3-way match, invoice before GR",SRM: Change was Transmitted,Vendor creates debit memo,1
+"3-way match, invoice before GR",SRM: Document Completed,SRM: Created,1
+"3-way match, invoice before GR",SRM: Created,SRM: Ordered,1
+"3-way match, invoice before GR",Change Price,SRM: Complete,1
+"3-way match, invoice before GR",Vendor creates debit memo,SRM: Created,1
+"3-way match, invoice before GR",SRM: Deleted,Change Quantity,1
+"3-way match, invoice before GR",Change Delivery Indicator,Release Purchase Order,1
+"3-way match, invoice before GR",Change Currency,Change Quantity,1
+"3-way match, invoice before GR",Set Payment Block,Cancel Invoice Receipt,1
+"3-way match, invoice before GR",Block Purchase Order Item,Vendor creates debit memo,1
+"3-way match, invoice before GR",Cancel Subsequent Invoice,Cancel Invoice Receipt,1
+"3-way match, invoice before GR",Release Purchase Order,Remove Payment Block,1
+"3-way match, invoice before GR",Change Delivery Indicator,Change Storage Location,1
+"3-way match, invoice before GR",SRM: Created,Record Invoice Receipt,1
+"3-way match, invoice before GR",Record Invoice Receipt,SRM: Complete,1
+"3-way match, invoice before GR",SRM: Deleted,SRM: In Transfer to Execution Syst.,1
+"3-way match, invoice before GR",SRM: In Transfer to Execution Syst.,Change Price,1
+"3-way match, invoice before GR",SRM: Change was Transmitted,SRM: Created,1
+"3-way match, invoice before GR",Change Currency,Change payment term,1
+"3-way match, invoice before GR",Change payment term,Change Price,1
+"3-way match, invoice before GR",Set Payment Block,Cancel Subsequent Invoice,1
+"3-way match, invoice before GR",Cancel Goods Receipt,Change Approval for Purchase Order,1
+"3-way match, invoice before GR",Remove Payment Block,Receive Order Confirmation,1
+"3-way match, invoice before GR",Delete Purchase Order Item,Delete Purchase Order Item,1
+"3-way match, invoice before GR",Change Storage Location,Block Purchase Order Item,1
+"3-way match, invoice before GR",Change Storage Location,Release Purchase Order,1
+"3-way match, invoice before GR",Change Delivery Indicator,Reactivate Purchase Order Item,1
+"3-way match, invoice before GR",Update Order Confirmation,Vendor creates debit memo,1
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Change Storage Location,1
+"3-way match, invoice before GR",Vendor creates debit memo,Delete Purchase Order Item,1
+"3-way match, invoice before GR",SRM: Created,SRM: Incomplete,1
+"3-way match, invoice before GR",SRM: Incomplete,SRM: Held,1
+"3-way match, invoice before GR",SRM: Held,SRM: Complete,1
+"3-way match, invoice before GR",SRM: Created,Record Goods Receipt,1
+"3-way match, invoice before GR",Record Goods Receipt,SRM: Complete,1
+"3-way match, invoice before GR",SRM: Created,SRM: Created,1
+"3-way match, invoice before GR",SRM: Deleted,Change Delivery Indicator,1
+"3-way match, invoice before GR",Change Final Invoice Indicator,SRM: Complete,1
+"3-way match, invoice before GR",Remove Payment Block,Update Order Confirmation,1
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Clear Invoice,1
+"3-way match, invoice before GR",Set Payment Block,Change Price,1
+"3-way match, invoice before GR",Change Storage Location,Remove Payment Block,1
+"3-way match, invoice before GR",Create Purchase Order Item,Update Order Confirmation,1
+"3-way match, invoice before GR",SRM: In Transfer to Execution Syst.,Delete Purchase Order Item,1
+"3-way match, invoice before GR",SRM: In Transfer to Execution Syst.,Remove Payment Block,1
+"3-way match, invoice before GR",Cancel Goods Receipt,Block Purchase Order Item,1
+"3-way match, invoice before GR",Reactivate Purchase Order Item,Remove Payment Block,1
+"3-way match, invoice before GR",Remove Payment Block,Change Storage Location,1
+"3-way match, invoice before GR",Create Purchase Order Item,Change Final Invoice Indicator,1
+"3-way match, invoice before GR",Change Final Invoice Indicator,Record Goods Receipt,1
+"3-way match, invoice before GR",Receive Order Confirmation,Change Approval for Purchase Order,1
+"3-way match, invoice before GR",Delete Purchase Order Item,Vendor creates debit memo,1
+2-way match,Change Approval for Purchase Order,Change Approval for Purchase Order,1407
+2-way match,Create Purchase Order Item,Change Approval for Purchase Order,982
+2-way match,Change Approval for Purchase Order,Record Invoice Receipt,595
+2-way match,Vendor creates invoice,Create Purchase Order Item,426
+2-way match,Change Approval for Purchase Order,Create Purchase Order Item,325
+2-way match,Record Invoice Receipt,Clear Invoice,270
+2-way match,Change Approval for Purchase Order,Vendor creates invoice,208
+2-way match,Vendor creates invoice,Change Approval for Purchase Order,183
+2-way match,Clear Invoice,Change Approval for Purchase Order,126
+2-way match,Record Invoice Receipt,Change Approval for Purchase Order,79
+2-way match,Vendor creates invoice,Record Invoice Receipt,49
+2-way match,Create Purchase Order Item,Record Invoice Receipt,38
+2-way match,Record Invoice Receipt,Vendor creates invoice,26
+2-way match,Change Approval for Purchase Order,Clear Invoice,22
+2-way match,Cancel Invoice Receipt,Clear Invoice,10
+2-way match,Record Invoice Receipt,Cancel Invoice Receipt,8
+2-way match,Clear Invoice,Record Invoice Receipt,8
+2-way match,Create Purchase Order Item,Vendor creates invoice,8
+2-way match,Change Approval for Purchase Order,Change Price,8
+2-way match,Set Payment Block,Change Approval for Purchase Order,8
+2-way match,Record Invoice Receipt,Set Payment Block,7
+2-way match,Vendor creates invoice,Vendor creates debit memo,6
+2-way match,Delete Purchase Order Item,Change Approval for Purchase Order,6
+2-way match,Change Price,Record Invoice Receipt,5
+2-way match,Clear Invoice,Vendor creates invoice,5
+2-way match,Change Price,Change Approval for Purchase Order,5
+2-way match,Vendor creates invoice,Clear Invoice,5
+2-way match,Vendor creates debit memo,Vendor creates invoice,4
+2-way match,Vendor creates debit memo,Create Purchase Order Item,4
+2-way match,Create Purchase Order Item,Delete Purchase Order Item,4
+2-way match,Vendor creates invoice,Set Payment Block,4
+2-way match,Vendor creates invoice,Cancel Invoice Receipt,2
+2-way match,Clear Invoice,Delete Purchase Order Item,2
+2-way match,Change Approval for Purchase Order,Delete Purchase Order Item,2
+2-way match,Create Purchase Order Item,Change Price,2
+2-way match,Record Invoice Receipt,Change Price,1
+2-way match,Change Approval for Purchase Order,Vendor creates debit memo,1
+2-way match,Record Invoice Receipt,Remove Payment Block,1
+2-way match,Remove Payment Block,Change Approval for Purchase Order,1
+2-way match,Change Price,Delete Purchase Order Item,1
+Consignment,Create Purchase Order Item,Record Goods Receipt,11938
+Consignment,Create Purchase Requisition Item,Create Purchase Order Item,2790
+Consignment,Record Goods Receipt,Record Goods Receipt,1674
+Consignment,Change Quantity,Record Goods Receipt,881
+Consignment,Create Purchase Order Item,Change Quantity,855
+Consignment,Create Purchase Order Item,Receive Order Confirmation,718
+Consignment,Receive Order Confirmation,Record Goods Receipt,637
+Consignment,Create Purchase Order Item,Delete Purchase Order Item,345
+Consignment,Record Goods Receipt,Change Quantity,252
+Consignment,Record Goods Receipt,Cancel Goods Receipt,209
+Consignment,Record Goods Receipt,Change Delivery Indicator,178
+Consignment,Change Delivery Indicator,Record Goods Receipt,172
+Consignment,Change Quantity,Change Delivery Indicator,169
+Consignment,Change Quantity,Change Quantity,153
+Consignment,Cancel Goods Receipt,Record Goods Receipt,109
+Consignment,Create Purchase Order Item,Change Delivery Indicator,89
+Consignment,Change Delivery Indicator,Change Delivery Indicator,40
+Consignment,Receive Order Confirmation,Delete Purchase Order Item,39
+Consignment,Receive Order Confirmation,Change Quantity,39
+Consignment,Create Purchase Order Item,Change Price,36
+Consignment,Change Quantity,Delete Purchase Order Item,26
+Consignment,Cancel Goods Receipt,Change Delivery Indicator,22
+Consignment,Change Delivery Indicator,Change Quantity,22
+Consignment,Change Price,Record Goods Receipt,19
+Consignment,Create Purchase Order Item,Change Storage Location,17
+Consignment,Change Storage Location,Record Goods Receipt,15
+Consignment,Change Quantity,Receive Order Confirmation,12
+Consignment,Record Goods Receipt,Receive Order Confirmation,11
+Consignment,Delete Purchase Order Item,Reactivate Purchase Order Item,11
+Consignment,Delete Purchase Order Item,Change Quantity,10
+Consignment,Create Purchase Requisition Item,Release Purchase Requisition,10
+Consignment,Release Purchase Requisition,Create Purchase Order Item,10
+Consignment,Cancel Goods Receipt,Change Quantity,9
+Consignment,Receive Order Confirmation,Update Order Confirmation,8
+Consignment,Change Price,Change Delivery Indicator,8
+Consignment,Update Order Confirmation,Record Goods Receipt,7
+Consignment,Cancel Goods Receipt,Delete Purchase Order Item,6
+Consignment,Reactivate Purchase Order Item,Record Goods Receipt,6
+Consignment,Cancel Goods Receipt,Cancel Goods Receipt,6
+Consignment,Record Goods Receipt,Delete Purchase Order Item,4
+Consignment,Cancel Goods Receipt,Change Price,4
+Consignment,Reactivate Purchase Order Item,Delete Purchase Order Item,3
+Consignment,Change Price,Change Quantity,3
+Consignment,Change Quantity,Change Price,2
+Consignment,Change Delivery Indicator,Cancel Goods Receipt,2
+Consignment,Receive Order Confirmation,Cancel Goods Receipt,1
+Consignment,Create Purchase Order Item,Change Currency,1
+Consignment,Change Currency,Change payment term,1
+Consignment,Change payment term,Record Goods Receipt,1
+Consignment,Record Goods Receipt,Update Order Confirmation,1
+Consignment,Change Quantity,Cancel Goods Receipt,1
+Consignment,Change Storage Location,Change Storage Location,1
+Consignment,Update Order Confirmation,Delete Purchase Order Item,1
+Consignment,Update Order Confirmation,Update Order Confirmation,1
+Consignment,Change Storage Location,Delete Purchase Order Item,1

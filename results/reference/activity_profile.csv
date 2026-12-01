@@ -1,0 +1,22 @@
+activity,events
+Analyze Request for Quotation,1107
+Create Purchase Requisition,608
+Amend Request for Quotation,563
+Create Request for Quotation,544
+Release Purchase Order,439
+Send Request for Quotation to Supplier,413
+Create Quotation comparison Map,413
+Analyze Quotation Comparison Map,413
+Choose best option,413
+Settle Conditions With Supplier,413
+Create Purchase Order,413
+Confirm Purchase Order,413
+Deliver Goods Services,413
+Approve Purchase Order for payment,413
+Send Invoice,413
+Authorize Supplier's Invoice payment,413
+Pay Invoice,413
+Release Supplier's Invoice,403
+Analyze Purchase Requisition,382
+Settle Dispute With Supplier,106
+Amend Purchase Requisition,11

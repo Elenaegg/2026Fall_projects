@@ -1,0 +1,19 @@
+dataset,stage,source_activities,all_cases,cases_with_event,fraction
+BPI 2019,Requisition creation,Create Purchase Requisition Item,251734,46592,0.18508425560313665
+BPI 2019,Quotation and selection,,251734,,
+BPI 2019,Purchase order creation,Create Purchase Order Item,251734,251734,1.0
+BPI 2019,Goods or services,Record Goods Receipt,251734,234479,0.9314554251710139
+BPI 2019,Invoice issued or sent,Vendor creates invoice,251734,209946,0.8339993802982514
+BPI 2019,Internal invoice receipt,Record Invoice Receipt,251734,211379,0.8396918970023914
+BPI 2019,Settlement milestone,Clear Invoice,251734,183677,0.7296471672479681
+BPI 2019,Goods receipt cancellation,Cancel Goods Receipt,251734,2470,0.009811944353960928
+BPI 2019,Supplier dispute,,251734,,
+Fluxicon,Requisition creation,Create Purchase Requisition,608,608,1.0
+Fluxicon,Quotation and selection,Create Request for Quotation | Analyze Request for Quotation | Amend Request for Quotation | Send Request for Quotation to Supplier | Create Quotation comparison Map | Analyze Quotation Comparison Map | Choose best option | Settle Conditions With Supplier,608,544,0.8947368421052632
+Fluxicon,Purchase order creation,Create Purchase Order,608,413,0.6792763157894737
+Fluxicon,Goods or services,Deliver Goods Services,608,413,0.6792763157894737
+Fluxicon,Invoice issued or sent,Send Invoice,608,413,0.6792763157894737
+Fluxicon,Internal invoice receipt,,608,,
+Fluxicon,Settlement milestone,Pay Invoice,608,413,0.6792763157894737
+Fluxicon,Goods receipt cancellation,,608,,
+Fluxicon,Supplier dispute,Settle Dispute With Supplier,608,103,0.16940789473684212

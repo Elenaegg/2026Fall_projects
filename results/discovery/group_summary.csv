@@ -1,0 +1,5 @@
+category,cases,events,variants,top1_case_share
+"3-way match, invoice after GR",15182,319233,4228,0.15327361348965882
+"3-way match, invoice before GR",221010,1234708,7832,0.21699923080403602
+2-way match,1044,5898,148,0.2164750957854406
+Consignment,14498,36084,281,0.6053248723961926

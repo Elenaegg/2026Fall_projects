@@ -1,0 +1,25 @@
+scenario,category,cancelled,cases,count_fail,proxy_fail,guarded_fail,guarded_pass,unknown
+raw,"3-way match, invoice after GR",0,9276,1413,1554,1540,5962,1774
+raw,"3-way match, invoice after GR",1,166,124,127,124,0,42
+raw,"3-way match, invoice before GR",0,171142,3971,4082,4059,145585,21498
+raw,"3-way match, invoice before GR",1,928,524,524,524,0,404
+raw,Consignment,0,13256,0,0,0,11321,1935
+raw,Consignment,1,114,1,1,1,0,113
+exact_dedup,"3-way match, invoice after GR",0,9276,1206,1579,1520,5962,1794
+exact_dedup,"3-way match, invoice after GR",1,166,120,129,120,0,46
+exact_dedup,"3-way match, invoice before GR",0,171142,3703,3814,3791,145769,21582
+exact_dedup,"3-way match, invoice before GR",1,928,528,528,528,0,400
+exact_dedup,Consignment,0,13256,0,0,0,11321,1935
+exact_dedup,Consignment,1,114,1,1,1,0,113
+paper_count_filter,"3-way match, invoice after GR",0,8029,166,307,293,5962,1774
+paper_count_filter,"3-way match, invoice after GR",1,46,4,7,4,0,42
+paper_count_filter,"3-way match, invoice before GR",0,167243,72,183,160,145585,21498
+paper_count_filter,"3-way match, invoice before GR",1,805,401,401,401,0,404
+paper_count_filter,Consignment,0,13256,0,0,0,11321,1935
+paper_count_filter,Consignment,1,114,1,1,1,0,113
+nonnegative_counts,"3-way match, invoice after GR",0,9276,1413,1554,1540,5962,1774
+nonnegative_counts,"3-way match, invoice after GR",1,165,123,126,123,0,42
+nonnegative_counts,"3-way match, invoice before GR",0,171132,3961,4072,4049,145585,21498
+nonnegative_counts,"3-way match, invoice before GR",1,552,148,148,148,0,404
+nonnegative_counts,Consignment,0,13256,0,0,0,11321,1935
+nonnegative_counts,Consignment,1,114,1,1,1,0,113

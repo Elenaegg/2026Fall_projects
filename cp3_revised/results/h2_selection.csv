@@ -1,0 +1,14 @@
+category,selection,cases
+2-way match,out_of_scope,1044
+"3-way match, invoice after GR",ambiguous_terminal_tie,1
+"3-way match, invoice after GR",included,9442
+"3-way match, invoice after GR",missing_milestone,5506
+"3-way match, invoice after GR",posting_after_milestone,233
+"3-way match, invoice before GR",ambiguous_terminal_tie,28
+"3-way match, invoice before GR",included,172070
+"3-way match, invoice before GR",missing_milestone,47312
+"3-way match, invoice before GR",posting_after_milestone,1600
+Consignment,ambiguous_terminal_tie,6
+Consignment,included,13370
+Consignment,missing_milestone,1032
+Consignment,posting_after_milestone,90

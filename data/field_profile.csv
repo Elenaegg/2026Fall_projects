@@ -1,0 +1,22 @@
+field,scope,blank_events,distinct_values_including_blank
+User,event,0,628
+org:resource,event,0,628
+concept:name,event,0,42
+Cumulative net worth (EUR),event,0,25221
+time:timestamp,event,0,167432
+case:Spend area text,case,16294,21
+case:Company,case,0,4
+case:Document Type,case,0,3
+case:Sub spend area text,case,16294,136
+case:Purchasing Document,case,0,76349
+case:Purch. Doc. Category name,case,0,1
+case:Vendor,case,0,1975
+case:Item Type,case,0,6
+case:Item Category,case,0,4
+case:Spend classification text,case,16294,4
+case:Source,case,0,1
+case:Name,case,0,1899
+case:GR-Based Inv. Verif.,case,0,2
+case:Item,case,0,490
+case:concept:name,case,0,251734
+case:Goods Receipt,case,0,2

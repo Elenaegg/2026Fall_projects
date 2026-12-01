@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "category_flag_inconsistent_cases": 0,
+    "user_NONE_events": 399090,
+    "duplicate_samples": 20,
+    "pre2018_samples": 20
+  },
+  "event_years": {
+    "2018": 1550468,
+    "2019": 45135,
+    "2017": 223,
+    "2001": 22,
+    "2016": 6,
+    "2015": 3,
+    "1948": 10,
+    "2020": 2,
+    "1993": 9,
+    "2008": 45
+  },
+  "cases_missing_spend_area": 3289,
+  "selected_case_reasons": {
+    "2000000002_00001": "constant_amount_multiple_receipts",
+    "2000000030_00001": "changing_amount"
+  },
+  "evidence_rows": 76
+}

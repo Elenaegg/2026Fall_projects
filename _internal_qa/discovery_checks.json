@@ -1,0 +1,12 @@
+{
+  "3-way match, invoice after GR:conservation": true,
+  "3-way match, invoice after GR:pm4py_independent_counts": true,
+  "3-way match, invoice before GR:conservation": true,
+  "3-way match, invoice before GR:pm4py_independent_counts": true,
+  "2-way match:conservation": true,
+  "2-way match:pm4py_independent_counts": true,
+  "Consignment:conservation": true,
+  "Consignment:pm4py_independent_counts": true,
+  "all_cases_retained": true,
+  "all_events_retained": true
+}
