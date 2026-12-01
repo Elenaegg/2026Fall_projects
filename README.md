@@ -171,6 +171,6 @@ Unit tests check timestamps, amounts, identifiers, adjacency counts and preceden
 
 Ties leave event order uncertain, repeated rows affect counts, closure is inferred from visible milestones, and amounts lack old/new versions and complete document links. The results help identify records requiring explanation and motivate checks. Confirming transaction errors requires underlying documents. Timing flags on uncertain-closure traces remain in the H2 full-source table for separate review.
 
-[BPI 数据核对报告 / Validation](reports/01_data_validation_report.md) · [共同规则与假设定义 / Rules](cp3_revised/matching_rules.md) · [数据字典 / Dictionary](data/data_dictionary.csv)
+[BPI 数据概览 / Data overview](reports/01_data_validation_report.md) · [共同规则与假设定义 / Rules](cp3_revised/matching_rules.md) · [数据字典 / Dictionary](data/data_dictionary.csv)
 
 匹配方法参考 Meyer zu Wickern 等人的 Analysis and prediction of purchasing compliance using process mining 第 2.2 节；具体操作化和假定见共同规则文档。/ Matching checks were adapted from that paper's §2.2, with the implementation choices documented in the shared rules.

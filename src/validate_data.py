@@ -12,8 +12,7 @@ from typing import Iterable, Mapping, Optional, Sequence
 import xml.etree.ElementTree as ET
 
 CORE = ['Create Purchase Order Item', 'Record Goods Receipt', 'Record Invoice Receipt', 'Clear Invoice']
-# EN: Convert timestamps to UTC so the same instant compares equal across time zones.
-# 中文：把时间换算为 UTC，确保跨时区记录的同一时刻能对上。
+# Convert timestamps to UTC so the same instant compares equal across time zones.
 def stamp(value: str) -> datetime:
     """Convert an ISO timestamp to a timezone-aware UTC datetime.
     
@@ -38,8 +37,7 @@ def stamp(value: str) -> datetime:
         raise ValueError('Timestamp lacks timezone')
     return result.astimezone(timezone.utc)
 
-# EN: Compare amounts as decimals and flags as booleans while keeping identifiers exact.
-# 中文：金额按十进制数比较，布尔标志忽略大小写，编号则按原文比较以保留前导零。
+# Compare amounts as decimals and flags as booleans while keeping identifiers exact.
 def equivalent(key: str, left: str, right: str) -> bool:
     """Compare two source values using the field's data type.
     
@@ -70,8 +68,8 @@ def equivalent(key: str, left: str, right: str) -> bool:
         return left.lower() == right.lower()
     return left == right
 
-# EN: Write a header once, using the supplied columns or the first record's keys.
-# 中文：表头只写一次，列名取自指定字段或首条记录。
+# Write a header once, using the supplied columns or the first record's keys.
+
 def write_csv(path: Path, records: Iterable[Mapping[str, object]], fields: Optional[Sequence[str]] = None) -> None:
     """Write records to a UTF-8 CSV, including a header.
     
@@ -105,8 +103,7 @@ def run(source: Path, output: Path) -> None:
         Reads both sources in their existing event order and retains all events.
     """
     output.mkdir(parents=True, exist_ok=True)
-    # EN: Hash both source files so later analyses can identify the exact inputs.
-    # 中文：记录 CSV 和 XES 的文件指纹，供后续分析核对输入版本。
+    #  Hash both source files so later analyses can identify the exact inputs.
     inventory = []
     for path in (source / 'BPI_2019.csv', source / 'BPI_Challenge_2019.xes'):
         if path.is_file():
@@ -125,15 +122,13 @@ def run(source: Path, output: Path) -> None:
         reader = csv.DictReader(handle)
         fields = reader.fieldnames
         uniques = {f: set() for f in fields}
-        # EN: Read one purchase-item trace at a time and align its events with consecutive CSV rows.
-        # 中文：每次读取一个采购行项目的 XES 轨迹，并与连续的 CSV 行逐条对照。
+        #  Read one purchase-item trace at a time and align its events with consecutive CSV rows.
         parser = ET.iterparse(source / 'BPI_Challenge_2019.xes', events=('start', 'end'))
         _, root = next(parser)
         for event, node in parser:
             if event != 'end' or node.tag != 'trace':
                 continue
-            # EN: Check that each case ID is unique and equals the document number plus the item number.
-            # 中文：检查项目编号是否唯一，以及它是否由采购订单号和行号组成。
+            # Check that each case ID is unique and equals the document number plus the item number
             attrs = {'case:' + child.attrib['key']: child.attrib.get('value', '') for child in node if child.tag != 'event'}
             cid = attrs['case:concept:name']
             metrics['duplicate_trace_ids'] += cid in seen_cases
@@ -150,8 +145,7 @@ def run(source: Path, output: Path) -> None:
             for child in node:
                 if child.tag != 'event':
                     continue
-                # EN: Combine item and event fields, then compare them with the next CSV row.
-                # 中文：把项目字段和事件字段合成一行，与 CSV 的下一行逐字段核对。
+                #Combine item and event fields, then compare them with the next CSV row.
                 record = {**attrs, **{a.attrib['key']: a.attrib.get('value', '') for a in child}}
                 row = next(reader, None)
                 metrics['events'] += 1
@@ -168,8 +162,7 @@ def run(source: Path, output: Path) -> None:
                         value = row.get(k, '')
                         missing[k] += value == ''
                         uniques[k].add(value)
-                # EN: Track activity counts, first timestamps and distinct amounts within this item.
-                # 中文：在当前项目内统计活动次数、首次出现时间和不同金额。
+                # Track activity counts, first timestamps and distinct amounts within this item.
                 act = record['concept:name']
                 when = stamp(record['time:timestamp'])
                 first[act] = min(when, first.get(act, when))
@@ -184,8 +177,7 @@ def run(source: Path, output: Path) -> None:
                 earliest = when if earliest is None else min(earliest, when)
                 latest = when if latest is None else max(latest, when)
                 timestamps[when] += 1
-                # EN: Count each full event row seen again within this item, keeping the first occurrence out of the duplicate count.
-                # 中文：同一项目内，所有字段都相同且再次出现才计为重复，首次出现不计入重复数。
+                #  Count each full event row seen again within this item, keeping the first occurrence out of the duplicate count.
                 fingerprint = tuple(sorted(record.items()))
                 metrics['exact_duplicate_event_rows_excess'] += fingerprint in fingerprints
                 fingerprints.add(fingerprint)
@@ -196,8 +188,8 @@ def run(source: Path, output: Path) -> None:
             metrics['cases_with_constant_amount'] += len(values) == 1
             metrics['cases_with_clear_invoice'] += counts['Clear Invoice'] > 0
             metrics['cases_with_all_four_core_events'] += all(counts[a] > 0 for a in CORE)
-            # EN: Keep one summary per item with its source row range and first milestone times.
-            # 中文：每个项目保存一行，列出原 CSV 行号范围及各核心活动首次发生的时间。
+            # Keep one summary per item with its source row range and first milestone times.
+
             summary = {'case_id': cid, 'item_category': category, 'item_type': attrs['case:Item Type'], 'company': attrs['case:Company'], 'vendor': attrs['case:Vendor'], 'event_count': sum(counts.values()), 'csv_first_row': start_row, 'csv_last_row': metrics['events'] + 1, 'amount_distinct_count': len(values), 'pre2018_event_count': case_bad_time, 'has_timestamp_ties': any(v > 1 for v in timestamps.values()), 'has_clear_invoice': counts['Clear Invoice'] > 0}
             summary.update({a + '_count': counts[a] for a in CORE})
             summary.update({a + '_first_utc': first[a].isoformat() if a in first else '' for a in CORE})
