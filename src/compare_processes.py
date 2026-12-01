@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/reference"
 BPI = "BPI 2019"
 FLUX = "Fluxicon"
-# EN: Each stage counts an item once if any listed event occurs, regardless of repetitions.
-# 中文：一个 Case 只要出现列出的任一活动就计入该环节一次。
+# Each stage counts an item once if any listed event occurs, regardless of repetitions.
+
 STAGES = {
     "Requisition creation": (["Create Purchase Requisition Item"], ["Create Purchase Requisition"]),
     "Quotation and selection": ([], ["Create Request for Quotation", "Analyze Request for Quotation",
@@ -57,8 +57,7 @@ def draw() -> None:
         Labels are authored summaries of leading observed traces.
         Optional events are listed separately from the displayed route.
     """
-    # EN: Show the order of selected milestones on the leading traces; footnotes describe other observed paths.
-    # 中文：展示最常见轨迹的里程碑顺序，下面单列其他项目中可出现的活动。
+    # Show the order of selected milestones on the leading traces; footnotes describe other observed paths.
     panels = [
         ("BPI 2019", "Leading trace in both three-way categories", "#145979",
          ["Create purchase order item", "Vendor creates invoice", "Record goods receipt",
