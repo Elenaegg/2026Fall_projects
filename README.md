@@ -41,37 +41,32 @@
 
 This section and the hypothesis summary below both use category-weighted overall rates. Rates are calculated within each purchasing category, then combined using the same category proportions for both groups. Category-specific rates are shown in the detailed reports.
 
-- **H1 — Order changes / 订单变更。** 整体加权后，有变更组未通过率为 **6.59%**，无变更组为 **3.19%**。分采购类别看，允许先收票类别的有变更组更高，收货后收票类别则更低，因此须同时查看分类结果。Overall weighted rates are **6.59% with changes** and **3.19% without changes**. The category-specific directions differ. [查看 H1 分类结果 / H1 category results](cp3_revised/h1_analysis.md)
-- **H2 — GR cancellation / 收货冲销。** 整体加权后，有取消组未通过率为 **53.62%**，无取消组为 **2.96%**。差异主要出现在两类三方匹配。收货冲销值得触发重新匹配。Overall weighted rates are **53.62% with GR cancellation** and **2.96% without it**. Differences are mainly in the three-way categories. [查看 H2 分类结果 / H2 category results](cp3_revised/h2_analysis.md)
-- **Business recommendation / 控制建议。** 收货冲销时提前重查，清账前核对所有适用项目，仍有差异的再回查凭证。Recheck after reversals, apply basic matching before clearance and investigate unresolved differences.
+- **H1 — Order changes** Overall weighted rates are **6.59% with changes** and **3.19% without changes**. The category-specific directions differ. [H1 category results](cp3_revised/h1_analysis.md)
+- **H2 — GR cancellation** Overall weighted rates are **53.62% with GR cancellation** and **2.96% without it**. Differences are mainly in the three-way categories. [H2 category results](cp3_revised/h2_analysis.md)
+- **Business recommendation** Recheck after reversals, apply basic matching before clearance and investigate unresolved differences.
 
-“未通过”表示未满足本研究按采购类别定义的日志匹配规则。次数、金额和事件顺序均有明确口径。同刻通过，只有明确倒序才触发时间规则。确认实际错付或经济损失还需要业务凭证。两项分析属于查看过数据后定义的探索性研究。
 
-A failure means at least one study matching rule was unmet. Counts, amounts and timing are defined explicitly. Equal timestamps pass; strict precedence reversals fail. Establishing actual payment errors or losses requires supporting documents. Both analyses are exploratory and were defined after prior inspection.
+A failure means at least one study matching rule was unmet.   
+Counts, amounts and timing are defined explicitly. Equal timestamps pass; strict precedence reversals fail.   
+Establishing actual payment errors or losses requires supporting documents. Both analyses are exploratory and were defined after prior inspection.
 
-**What the hypotheses check / 两个假设查什么**
-
-先按 [共同 Matching Rules](cp3_revised/matching_rules.md) 核对有效收货、有效收票、次数、金额及时间顺序。有效次数是登记次数减对应冲销次数。每个项目至少一条规则失败就计一次。三方匹配以末次清账近似结案，寄售以末次收货近似结案，排除之后又有相关过账的项目。同刻记录计入结案状态。每次清账的前置记录都要检查，后续补录或再次清账仍保留先前倒序。
+**What the hypotheses check **
 
 The shared rules check effective receipts, counts, amounts and precedence. Effective counts subtract reversals from postings. A case fails once if any applicable rule is unmet. Closure uses last clearance for three-way items and last GR for consignment, with later-posting exclusions. Tied events count at closure, and later postings cannot erase an earlier timing failure.
 
-| Hypothesis / 假设 | Question / 比较问题 | Sample / 样本 | Overall weighted finding / 整体加权结果 |
+| Hypothesis | Question  | Sample  | Overall weighted finding  |
 |---|---|---|---|
-| H1 | 改价或改量的项目是否更容易最终失配？ / Do changed items fail more often? | 181,541 个三方匹配项目 / Three-way items | 同类别权重下 6.59% 对 3.19%，但两类别方向相反 / 6.59% vs 3.19% after category weighting, with opposite category directions |
-| H2 | 有收货冲销的项目是否更容易最终失配？ / Do cancelled items fail more often? | 194,917 个三方匹配或寄售项目 / Three-way and consignment items | 同类别权重下 53.62% 对 2.96%；差异主要在三方匹配 / 53.62% vs 2.96% after category weighting, mainly in three-way items |
+| H1 | Do changed items fail more often? | 181,541 Three-way items |  6.59% vs 3.19% after category weighting, with opposite category directions |
+| H2 |  Do cancelled items fail more often? | 194,917  Three-way and consignment items | 53.62% vs 2.96% after category weighting, mainly in three-way items |
 
-H2 中，剔除“冲销次数超过对应登记次数”的 387 个项目后，调整后率差从 50.66 降到 24.47 个百分点。方向持续存在，幅度明显受到这些记录影响。金额算法仍无法替代逐笔凭证核对。
+[ H1 results](cp3_revised/h1_analysis.md) · [H2 analysis and cases](cp3_revised/h2_analysis.md)
 
-In H2, excluding 387 excess-reversal items reduced the adjusted difference from 50.66 to 24.47 percentage points. The direction persisted, while record features materially affected its size. Monetary checks still require document verification for business conclusions.
+**Two real case examples**
 
-[H1 详细结果 / H1 results](cp3_revised/h1_analysis.md) · [H2 分析与案例 / H2 analysis and cases](cp3_revised/h2_analysis.md)
-
-**Two real items / 两笔真实案例**
-
-| Case | 冲销后的处理 / After cancellation | 清账时有效收货／收票 / Effective GR / IR at clearance |
+| Case |  After cancellation | Effective GR / IR at clearance |
 |---|---|---:|
-| 4507001475_00040 | 后来重新登记收货 / Replacement GR posted | **1 / 1** |
-| 4507024319_00140 | 更改交付标志，未再登记收货 / Delivery indicator changed; no replacement GR recorded | **0 / 1** |
+| 4507001475_00040 |  Replacement GR posted | **1 / 1** |
+| 4507024319_00140 |  Delivery indicator changed; no replacement GR recorded | **0 / 1** |
 
 第一笔次数恢复匹配，第二笔到清账仍有差异。这解释了为什么检查需要追踪冲销后的处理。第一笔在保守口径下的金额仍待核。两笔完整原始轨迹与行号在 [h2_case_evidence.csv](cp3_revised/results/h2_case_evidence.csv)。
 
