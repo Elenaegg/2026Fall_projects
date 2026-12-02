@@ -14,8 +14,8 @@ from matching_rules import CG, CI, CLEAR, DEFAULT_SOURCE, GR, HERE, IR, score, d
 OUT = HERE / 'results'
 
 
-# EN: Tabulate the two cancellation groups within each category, then give both the same category weights.
-# 中文：先在每个类别内分别统计有无取消的项目，再用相同的类别构成比较两组。
+# Tabulate the two cancellation groups within each category, then give both the same category weights.
+# 先在每个类别内分别统计有无取消的项目，再用相同的类别构成比较两组。
 def compare(data: pd.DataFrame, scenario: str) -> tuple[list[dict], list[dict]]:
     """Summarize H2 groups and calculate category-weighted rate differences.
     
@@ -55,13 +55,13 @@ def compare(data: pd.DataFrame, scenario: str) -> tuple[list[dict], list[dict]]:
                     raise ValueError('No common support for category ' + category)
                 rate = cell[metric].mean()
                 rates[cancelled] += weight * rate
-                # EN: Bound each group's failure rate by assigning all unresolved items to pass or to fail.
-                # 中文：分别把待定项目全部算通过或全部算失败，得到每组未通过率的上下界。
+                #  Bound each group's failure rate by assigning all unresolved items to pass or to fail.
+                # 分别把待定项目全部算通过或全部算失败，得到每组未通过率的上下界。
                 lower[cancelled] += weight * (cell.guarded == 'fail').mean()
                 upper[cancelled] += weight * (cell.guarded != 'pass').mean()
                 influence.loc[cell.index] = (2 * cancelled - 1) * weight * (cell[metric]-rate) / len(cell)
-        # EN: Form the interval for the rate difference by clustering items within the same purchase order.
-        # 中文：按采购订单聚类，估计两个组未通过率之差的区间。
+        # form the interval for the rate difference by clustering items within the same purchase order.
+        # 按采购订单聚类，估计两个组未通过率之差的区间。
         clusters = influence.groupby(data.document).sum()
         n = len(clusters)
         margin = t.ppf(.975, n-1) * np.sqrt(n / (n-1) * clusters.pow(2).sum())
@@ -86,8 +86,8 @@ def example_events(case_id: str, first_row: int, rows: list[dict[str, str]], res
     Notes:
         Asserts that final running counts equal the shared scoring result.
     """
-    # EN: Follow the balance after every posting, including the cancellation and any replacement.
-    # 中文：按原始行逐步计算有效收货和收票次数，保留冲销及之后的重新登记。
+    #  Follow the balance after every posting, including the cancellation and any replacement.
+    # 按原始行逐步计算有效收货和收票次数，保留冲销及之后的重新登记。
     gr = ir = 0
     events = []
     for number, row in enumerate(rows, first_row):
@@ -111,8 +111,8 @@ def main() -> None:
         Checks the source signature, evaluates shared rules, and repeats
         the comparison with deduplication and two alternative case filters.
     """
-    # EN: Confirm the current log matches the source used in CP1.
-    # 中文：核对当前日志与 CP1 核验过的源文件是否一致。
+    #  Confirm the current log matches the source used in CP1.
+    # 核对当前日志与 CP1 核验过的源文件是否一致。
     signature = digest(DEFAULT_SOURCE)
     manifest = pd.read_csv(HERE.parent / 'data/source_manifest.csv').set_index('file')
     assert signature == manifest.loc[DEFAULT_SOURCE.name, 'sha256']
@@ -129,8 +129,8 @@ def main() -> None:
             items.append({**base, **result})
             if cid in example_ids:
                 examples.extend(example_events(cid, start, rows, result))
-            # EN: Score an alternative trace after keeping just the first occurrence of each exact row in this item.
-            # 中文：另取去重轨迹复算：同一项目内全字段相同的行仅保留首次出现。
+            #  Score an alternative trace after keeping just the first occurrence of each exact row in this item.
+            # 另取去重轨迹复算：同一项目内全字段相同的行仅保留首次出现。
             seen = {}
             for row in rows:
                 seen.setdefault(tuple(row.values()), row)
@@ -142,16 +142,16 @@ def main() -> None:
     assert frame.case_id.is_unique and (len(frame), start-2) == (251734, 1595923)
     included = frame[frame.selection == 'included']
     summary, intervals = [], []
-    # EN: Compare the raw result with exact deduplication, the paper's completion filter and exclusion of negative effective counts.
-    # 中文：用全字段去重、论文结案条件、剔除负有效次数三种口径分别与原始结果对照。
+    #  Compare the raw result with exact deduplication, the paper's completion filter and exclusion of negative effective counts.
+    # 用全字段去重、论文结案条件、剔除负有效次数三种口径分别与原始结果对照。
     for name, data in [('raw', included), ('exact_dedup', pd.DataFrame(dedup)),
                        ('paper_count_filter', included[included.paper_complete == True]),
                        ('nonnegative_counts', included[(included.gr_effective >= 0) & (included.ir_effective >= 0)])]:
         cells, stats = compare(data, name)
         summary.extend(cells)
         intervals.extend(stats)
-    # EN: Write one traceable record per source item, plus inclusion counts, group results and adjusted differences.
-    # 中文：写出每个源项目的结果与行号，另存纳入排除数、分组结果和调整后率差。
+    #  Write one traceable record per source item, plus inclusion counts, group results and adjusted differences.
+    # 写出每个源项目的结果与行号，另存纳入排除数、分组结果和调整后率差。
     OUT.mkdir(exist_ok=True)
     for col in ['cancelled','gr_effective','ir_effective','count_failure','timing_failure','non_monetary_failure','proxy_failure']:
         frame[col] = frame[col].astype('Int64')

@@ -23,8 +23,8 @@ def trace(steps: list[tuple[str, int]], category: str = BEFORE) -> list[dict[str
 
 
 class MatchingTests(unittest.TestCase):
-    # EN: Equal timestamps must not introduce an artificial business order.
-    # 中文：同刻活动无论源行顺序如何，都不能被当作倒序。
+    #  Equal timestamps must not introduce an artificial business order.
+    # 同刻活动无论源行顺序如何，都不能被当作倒序。
     def test_equal_timestamps_pass_in_either_row_order(self) -> None:
         """Check that simultaneous events pass regardless of source row order.
         """

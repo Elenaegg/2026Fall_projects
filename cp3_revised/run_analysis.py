@@ -14,8 +14,8 @@ from scipy.stats import t
 from matching_rules import AFTER, BEFORE, DEFAULT_SOURCE, HERE, ROOT, PO, PRICE, QTY, score, digest
 
 
-# EN: Changes from PO creation through observed closure define the exposure, including ties.
-# 中文：用建单起至结案时（含同刻）的改价或改量划分项目。
+#  Changes from PO creation through observed closure define the exposure, including ties.
+# 用建单起至结案时（含同刻）的改价或改量划分项目。
 def extract(source: Path) -> tuple[pd.DataFrame, pd.DataFrame, Counter, dict]:
     """Build raw and exactly deduplicated H1 cohorts from source traces.
     
@@ -59,8 +59,8 @@ def extract(source: Path) -> tuple[pd.DataFrame, pd.DataFrame, Counter, dict]:
                         quantity_changed=int(any(c[2] == QTY for c in prior)),
                         change_row=prior[0][1] if prior else None)
             records.append({**base, **result})
-            # EN: Reapply the same matching rules after keeping one copy of each exact event row.
-            # 中文：同一项目内完全相同的事件只留首次出现，再执行同一套匹配规则。
+            #  Reapply the same matching rules after keeping one copy of each exact event row.
+            # 同一项目内完全相同的事件只留首次出现，再执行同一套匹配规则。
             unique = {}
             for row in rows:
                 unique.setdefault(tuple(row.values()), row)
@@ -70,8 +70,8 @@ def extract(source: Path) -> tuple[pd.DataFrame, pd.DataFrame, Counter, dict]:
     return pd.DataFrame(records), pd.DataFrame(dedup_records), selection, dict(totals)
 
 
-# EN: Give both groups the same category weights and account for items sharing a purchase order.
-# 中文：两组使用同一类别权重，区间计算考虑同一采购订单内多个行项目的关联。
+#  Give both groups the same category weights and account for items sharing a purchase order.
+# 两组使用同一类别权重，区间计算考虑同一采购订单内多个行项目的关联。
 def estimate_h1(frame: pd.DataFrame, outcome: str) -> dict:
     """Compare change groups using identical purchasing-category weights.
     
@@ -125,8 +125,8 @@ def main() -> None:
         raise ValueError('Source checksum differs from CP1')
     frame, dedup, selection, totals = extract(args.source)
     assert frame.case_id.is_unique and sum(selection.values()) == totals['source_cases']
-    # EN: One case counts once even if several rules failed. Keep count-only failures visible.
-    # 中文：一个项目失败多条也只计一次，并单列仅凭次数即可确定的未通过数。
+    # One case counts once even if several rules failed. Keep count-only failures visible.
+    # 一个项目失败多条也只计一次，并单列仅凭次数即可确定的未通过数。
     results = []
     for (category, changed), group in frame.groupby(['category', 'changed']):
         results.append(dict(category=category, changed=changed, cases=len(group),

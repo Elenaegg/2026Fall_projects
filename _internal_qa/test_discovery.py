@@ -7,8 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src'))
 from discover_processes import graph_counts
 
 class DiscoveryTests(unittest.TestCase):
-    # EN: Check node, edge and endpoint totals against two sequences with known frequencies.
-    # 中文：用两条频率已知的序列核对活动、相邻衔接和起止次数。
+    #  Check node, edge and endpoint totals against two sequences with known frequencies.
+    # 用两条频率已知的序列核对活动、相邻衔接和起止次数。
     def test_weighted_edges_and_boundaries(self) -> None:
         """Check weighted activity, adjacency and endpoint totals.
         """

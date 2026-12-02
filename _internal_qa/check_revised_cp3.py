@@ -15,8 +15,8 @@ cases = pd.read_csv(OUT / 'h1_cases.csv', low_memory=False)
 groups = pd.read_csv(OUT / 'h1_results.csv')
 selection = pd.read_csv(OUT / 'h1_selection.csv')
 estimates = json.loads((OUT / 'estimates.json').read_text())
-# EN: Reconcile every group and the shared H1/H2 outcomes before checking individual source traces.
-# 中文：先核对分组分母与 H1/H2 共用的结果，再回查原始轨迹。
+# Reconcile every group and the shared H1/H2 outcomes before checking individual source traces.
+# 先核对分组分母与 H1/H2 共用的结果，再回查原始轨迹。
 assert cases.case_id.is_unique
 assert len(cases) == groups.cases.sum() == selection.query("selection == 'included'").cases.sum()
 assert selection.cases.sum() == estimates['source_cases'] == 251734
@@ -46,8 +46,8 @@ with SOURCE.open(newline='') as stream:
     for number, row in enumerate(csv.DictReader(stream), 2):
         if row['case:concept:name'] in targets.index:
             events[row['case:concept:name']].append((number, row))
-# EN: Recompute counts and monetary equalities directly from source values for each example.
-# 中文：逐案例直接从源事件重算次数与金额等式，验证分组和失败标记。
+# Recompute counts and monetary equalities directly from source values for each example.
+# 逐案例直接从源事件重算次数与金额等式，验证分组和失败标记。
 for cid, case in targets.iterrows():
     rows = events[cid]
     assert (rows[0][0], rows[-1][0]) == (case.source_first, case.source_last)
