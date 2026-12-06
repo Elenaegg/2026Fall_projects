@@ -6,6 +6,7 @@ import os
 import sys
 from collections import Counter, defaultdict
 from itertools import groupby
+from math import hypot, sqrt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +15,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.font_manager import FontProperties
+from matplotlib.patches import FancyArrowPatch
+from matplotlib.path import Path as CurvePath
 import networkx as nx
 import pm4py
 from pm4py.objects.log.obj import Event, Trace, EventLog
@@ -71,20 +74,42 @@ def plot_graph(category: str, nodes: Counter, edges: Counter, cases: int, folder
     font = FontProperties(fname='/System/Library/Fonts/Supplemental/Arial Unicode.ttf')
     fig, ax = plt.subplots(figsize=(13, 8), facecolor='#f7f9fc')
     ax.set_facecolor('#f7f9fc')
+    # EN: Leave room outside the circular layout for loops and their counts.
+    # 中文：在圆形布局外留出空间，显示完整的自循环及其次数。
+    ax.set_xlim(-1.65, 3.1)
+    ax.set_ylim(-1.85, 1.85)
+    fig.subplots_adjust(top=.83, bottom=.14, left=.03, right=.98)
     nx.draw_networkx_nodes(graph, pos, ax=ax, node_size=1700, node_color='#145a78', edgecolors='white', linewidths=2)
     #  Use short labels in the graph and show the activity names in its legend.
     ids = {a: f'A{i+1}' for i, a in enumerate(labels)}
     nx.draw_networkx_labels(graph, pos, labels=ids, ax=ax, font_color='white', font_size=15)
-    nx.draw_networkx_edges(graph, pos, ax=ax, arrowsize=20, node_size=1700, edge_color='#7d8f9e', connectionstyle='arc3,rad=0.14', width=1.7)
+    nx.draw_networkx_edges(graph, pos, ax=ax, edgelist=[(a, b) for a, b, _ in selected if a != b], arrowsize=20, node_size=1700, edge_color='#7d8f9e', connectionstyle='arc3,rad=0.14', width=1.7)
     nx.draw_networkx_edge_labels(graph, pos, ax=ax, edge_labels={(a,b): f'{n:,}' for a,b,n in selected if a != b}, font_size=8, rotate=False, label_pos=.35)
     for a, b, n in selected:
         if a == b:
+            # EN: Draw a large outward loop in screen units so its arrowhead stays outside the node.
+            # 中文：按显示尺寸绘制向外展开的大自循环，让箭头头部露在节点外。
             x, y = pos[a]
-            ax.text(x, y + (.30 if y > .3 else -.30), f'loop: {n:,}', ha='center', fontsize=9)
-    ax.set_xlim(-1.55, 2.8)
-    ax.set_ylim(-1.45, 1.5)
+            length = hypot(x, y)
+            dx, dy = x / length, y / length
+            cx, cy = ax.transData.transform((x, y))
+            radius = (sqrt(1700) / 2 + 2) * fig.dpi / 72
+            vertices = [ax.transData.inverted().transform(
+                (cx + radius * (along * dx - across * dy),
+                 cy + radius * (along * dy + across * dx)))
+                for along, across in ((.7, .85), (4, 2.5), (4, -2.5), (.7, -.85))]
+            curve = CurvePath(vertices, [CurvePath.MOVETO, CurvePath.CURVE4,
+                                         CurvePath.CURVE4, CurvePath.CURVE4])
+            ax.add_patch(FancyArrowPatch(path=curve, arrowstyle='-|>', mutation_scale=24,
+                                        linewidth=2.5, color='#145a78', zorder=3))
+            label_x, label_y = ax.transData.inverted().transform(
+                (cx + radius * 3.8 * dx, cy + radius * 3.8 * dy))
+            alignment = 'left' if dx > .5 else 'right' if dx < -.5 else 'center'
+            ax.text(label_x, label_y, f'loop: {n:,}', ha=alignment, va='center',
+                    fontsize=9, color='#145a78',
+                    bbox=dict(facecolor='#f7f9fc', edgecolor='none', pad=2), zorder=4)
     for i, a in enumerate(labels):
-        ax.text(1.45, 1.15-i*.27, f'{ids[a]}  {a}\n       {nodes[a]:,} events', fontsize=9, va='top')
+        ax.text(1.85, 1.35-i*.33, f'{ids[a]}  {a}\n       {nodes[a]:,} events', fontsize=9, va='top')
     # Measure coverage against all edge occurrences, including links omitted from the figure.
 
     shown = sum(n for _,_,n in selected)
@@ -92,7 +117,6 @@ def plot_graph(category: str, nodes: Counter, edges: Counter, cases: int, folder
     fig.suptitle(f'{category}\nObserved directly-follows view', fontproperties=font, fontsize=19, x=.08, ha='left')
     fig.text(.07,.045,f'{cases:,} cases retained with Top 8 activities, top 12 eligible edges \nEdge occurrence coverage: {shown/total:.1%}.', fontproperties=font,fontsize=11)
     ax.axis('off')
-    fig.subplots_adjust(top=.83,bottom=.14,left=.03,right=.98)
     slug = CATEGORIES[category]
     fig.savefig(folder / f'{slug}_dfg.svg')
     fig.savefig(folder / f'{slug}_dfg.png', dpi=150)

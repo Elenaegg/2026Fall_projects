@@ -1,9 +1,0 @@
-category,selection,cases
-"3-way match, invoice before GR",included,172098
-"3-way match, invoice after GR",included,9443
-"3-way match, invoice after GR",missing_milestone,5506
-"3-way match, invoice after GR",posting_after_milestone,233
-"3-way match, invoice before GR",missing_milestone,47312
-"3-way match, invoice before GR",posting_after_milestone,1600
-Consignment,out_of_scope,14498
-2-way match,out_of_scope,1044

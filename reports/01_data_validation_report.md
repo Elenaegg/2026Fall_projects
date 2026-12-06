@@ -69,10 +69,18 @@ Recorded event dates range from **1948-01-26 to 2020-04-09 UTC**, with most even
 | 2019                       | **45,135** |
 | 2020                       | **2** |
 
-318 条早期事件涉及 **264 个 Case**，包括 1948、1993、2001 等年份的记录。后续开展年度比较或计算业务时长时，需要明确日期范围并查看这些项目。当前 H1、H2 按完整轨迹检查匹配，没有额外年份筛选。
+The 318 pre-2018 events belong to **264 cases**. Some recorded years are 1948, 1993 and 2001. The original data and overview retain these records.
 
-The 318 pre-2018 events belong to **264 cases**. Annual comparisons or duration calculations need an explicit date scope and review of these cases.   
-Current H1 and H2 check full traces without an additional year filter.
+A closer look at the unusually early dates:
+
+| Recorded year | Events | What the records contain |
+|---|---:|---|
+| 1948 | 10, across 5 cases in PO 4507004931 | Five Vendor creates invoice and five Vendor creates debit memo records, all dated Jan 26, 1948. The same cases have PO creation, receipts and clearance in 2018. |
+| 1993 | 9, across 9 cases in PO 4507014062 | Nine Vendor creates invoice records dated May 18, 1993. Their PO creation, receipts and clearance are in 2018. |
+
+These dates are inconsistent with the surrounding purchasing histories. The log does not identify whether they came from data entry, extraction or another processing step. All these cases are excluded from H1/H2 by the whole-case year condition.
+
+For H1 and H2, a case must satisfy **both** the whole-case year condition and the closure condition. Every original event must be in 2018 or 2019 UTC; cases with any event outside those years are excluded in full. The remaining cases must also meet the [closure rules](../hypotheses/matching_rules.md). H1 includes **181,311** cases and H2 **194,686**. The four process maps continue to use the complete original log.
 
 The monetary attribute is Cumulative net worth (EUR). **247,102 cases (about 98.16%)** carry one distinct amount across their events, while **4,632** carry multiple values. There are **40,270 zero-amount events** and no negative-amount events. One amount can accompany multiple records, and price-change events have no separate old/new prices.
 
@@ -102,4 +110,4 @@ The monetary attribute is Cumulative net worth (EUR). **247,102 cases (about 98.
 | [source_manifest.csv](../data/source_manifest.csv) |  Source CSV/XES names, sizes and signatures.                                               |
 
 
-Continue with the [process maps](02_process_discovery_review.md), followed by the shared [matching rules](../cp3_revised/matching_rules.md).
+Continue with the [process maps](02_process_discovery_review.md), followed by the shared [matching rules](../hypotheses/matching_rules.md).

@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'cp3_revised'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'hypotheses'))
 from matching_rules import AFTER, BEFORE, CONSIGN, PO, GR, IR, CLEAR, CG, score
 
 
@@ -23,8 +23,22 @@ def trace(steps: list[tuple[str, int]], category: str = BEFORE) -> list[dict[str
 
 
 class MatchingTests(unittest.TestCase):
+    def test_year_scope_requires_every_event_and_observable_closure(self) -> None:
+        """Check whole-case year boundaries independently of closure and matching."""
+        rows = trace([(PO, 1), (GR, 2), (IR, 3), (CLEAR, 4)])
+        rows[-1]['time:timestamp'] = '2019-12-31T23:59:59+00:00'
+        self.assertEqual(score(rows)['selection'], 'included')
+        #  A later non-posting activity still belongs to the original case.
+        for timestamp in ('2017-12-31T23:59:59+00:00', '2020-01-01T00:00:00+00:00'):
+            extra = {**rows[0], 'concept:name': 'Change Delivery Indicator',
+                     'time:timestamp': timestamp}
+            self.assertEqual(score(rows + [extra])['selection'], 'outside_year_range')
+        self.assertEqual(score(rows[:-1])['selection'], 'missing_milestone')
+        self.assertEqual(score(trace([(PO, 1), (IR, 2), (CLEAR, 3)]))['selection'], 'included')
+        offset = {**rows[-1], 'time:timestamp': '2020-01-01T00:30:00+01:00'}
+        self.assertEqual(score(rows[:-1] + [offset])['selection'], 'included')
+
     #  Equal timestamps must not introduce an artificial business order.
-    # 同刻活动无论源行顺序如何，都不能被当作倒序。
     def test_equal_timestamps_pass_in_either_row_order(self) -> None:
         """Check that simultaneous events pass regardless of source row order.
         """

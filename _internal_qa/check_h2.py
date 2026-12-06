@@ -1,13 +1,14 @@
 """Reconcile H2 denominators and independently inspect selected source traces."""
 import csv
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
+from itertools import groupby
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'cp3_revised/results'
+OUT = ROOT / 'hypotheses/results'
 source = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining/BPI_2019.csv')
 #  Check that one row per source item accounts for the entire CSV without gaps.
 
@@ -29,16 +30,36 @@ for (category, flag), group in selected.groupby(['category', 'cancelled']):
     row = cells[(cells.category == category) & (cells.cancelled == flag)].iloc[0]
     assert (len(group), group.proxy_failure.sum()) == (row.cases, row.proxy_fail)
 # Select up to two items per category, exposure and conservative outcome for source review.
-# 按类别、有无取消及保守口径结果划组，每组最多抽两个项目回看源日志。
 examples = selected.groupby(['category', 'cancelled', 'guarded', 'timing_failure']).head(2).set_index('case_id')
 traces = defaultdict(list)
-with source.open() as stream:
-    for number, record in enumerate(csv.DictReader(stream), 2):
-        cid = record['case:concept:name']
+indexed = cases.set_index('case_id')
+postings = {'Record Goods Receipt', 'Record Invoice Receipt', 'Cancel Goods Receipt',
+            'Cancel Invoice Receipt', 'Record Subsequent Invoice', 'Cancel Subsequent Invoice',
+            'Delete Purchase Order Item', 'Reactivate Purchase Order Item'}
+with source.open(newline='', encoding='utf-8') as stream:
+    for cid, group in groupby(enumerate(csv.DictReader(stream), 2),
+                              key=lambda pair: pair[1]['case:concept:name']):
+        records = list(group)
+        trace = [(number, record['concept:name'],
+                  datetime.fromisoformat(record['time:timestamp']).astimezone(timezone.utc))
+                 for number, record in records]
+        saved = indexed.loc[cid]
+        assert (trace[0][0], trace[-1][0]) == (saved.first_row, saved.last_row)
+        # Independently check both inclusion conditions against every original case.
+        if saved.category == '2-way match':
+            expected = 'out_of_scope'
+        elif any(time.year not in (2018, 2019) for _, _, time in trace):
+            expected = 'outside_year_range'
+        else:
+            terminal = 'Record Goods Receipt' if saved.category == 'Consignment' else 'Clear Invoice'
+            end = max((time for _, act, time in trace if act == terminal), default=None)
+            expected = ('missing_milestone' if end is None else
+                        'posting_after_milestone' if any(act in postings and time > end
+                                                         for _, act, time in trace) else 'included')
+        assert saved.selection == expected, cid
         if cid in examples.index:
-            traces[cid].append((number, record['concept:name'], datetime.fromisoformat(record['time:timestamp'])))
+            traces[cid] = trace
 # Reconstruct closure time, prior cancellation and net receipt counts from those original events.
-# 从抽中项目的原始事件重建结案时间、结案前取消标记以及有效收货收票次数。
 for cid, row in examples.iterrows():
     trace = traces[cid]
     terminal = 'Record Goods Receipt' if row.category == 'Consignment' else 'Clear Invoice'

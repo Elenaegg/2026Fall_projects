@@ -9,21 +9,18 @@ from validate_data import equivalent, stamp
 
 class ValidationTests(unittest.TestCase):
     #  Check that two clock readings with different UTC offsets identify the same instant.
-    #检查时区偏移不同、实际时刻相同的两条记录能否匹配。
     def test_time_zone_equivalence(self) -> None:
         """Check that different UTC offsets can identify the same instant.
         """
         self.assertTrue(equivalent('time:timestamp', '2018-01-01T00:00:00Z', '2017-12-31 18:00:00-06:00'))
 
     #Treat leading zeros as part of an item number.
-    # 检查项目编号的前导零是否得到保留。
     def test_identifier_leading_zero_is_significant(self) -> None:
         """Check that item identifiers retain their leading zeros.
         """
         self.assertFalse(equivalent('case:Item', '00001', '1'))
 
     #  Accept formatting differences while detecting genuinely different amounts.
-    # 检查金额格式不同但数值相同的情况，同时确认真实金额差能被发现。
     def test_decimal_equivalence_and_difference(self) -> None:
         """Check equal numeric formats and genuinely different amounts.
         """
@@ -31,7 +28,6 @@ class ValidationTests(unittest.TestCase):
         self.assertFalse(equivalent('Cumulative net worth (EUR)', '0.10', '0.11'))
 
     # Reject timestamps without a time zone to avoid guessing their order across zones.
-    # 检查缺少时区的时间戳是否被拒绝，以免猜测跨时区顺序。
     def test_missing_time_zone_rejected(self) -> None:
         """Check that a timezone-free timestamp is rejected.
         """

@@ -2,7 +2,7 @@
 
 
 Grouping each case's activity sequence shows which routes are common.   
-This report introduces the BPI and Fluxicon paths, then shows the four BPI category maps.
+This report introduces the BPI and Fluxicon paths, then shows the four BPI category maps. These maps use the full original log. The whole-case 2018–2019 and closure restrictions apply to H1/H2 only.
 
 **1. The two dataset observed flows**
 
@@ -72,6 +72,6 @@ They describe different aspects of the process.
 The full log includes 12,423 price-change, 21,449 quantity-change and 3,096 GR-cancellation events.   
 These motivate H1 and H2. The shared matching rules define the outcome before the groups are compared.
 
-[matching rules](../cp3_revised/matching_rules.md) · [BPI Category counts](../results/discovery/group_summary.csv) · [BPI Variants](../results/discovery/variant_summary.csv) · [BPI Edges](../results/discovery/dfg_edges.csv)
+[matching rules](../hypotheses/matching_rules.md) · [BPI Category counts](../results/discovery/group_summary.csv) · [BPI Variants](../results/discovery/variant_summary.csv) · [BPI Edges](../results/discovery/dfg_edges.csv)
 
 [Discovery code](../src/discover_processes.py) · [Fluxicon processing code](../src/profile_reference.py) · [ Two dataset overview code](../src/compare_processes.py)
