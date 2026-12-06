@@ -1,0 +1,13 @@
+{
+  "source_sha256": "290a51f97d1e4405d9bb9eeb7f4c1013cee8f304d16b57ffb7420e9f4b6e69f8",
+  "spec_sha256": "cd39ed28a416ce4b4469c1403420e9a218ad15a0193594082835c89c9b65c583",
+  "analysis_years": [
+    2018,
+    2019
+  ],
+  "year_filter": "all_original_events",
+  "closure_required": true,
+  "events": 1595923,
+  "cases": 251734,
+  "included_cases": 194686
+}

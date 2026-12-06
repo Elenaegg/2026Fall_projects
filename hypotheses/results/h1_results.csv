@@ -1,0 +1,5 @@
+category,changed,cases,flagged,rate,count_fail,timing_fail,non_monetary_fail,amount_only_fail,guarded_unknown
+"3-way match, invoice after GR",0,7902,1552,0.19640597317134903,1415,4,1415,137,412
+"3-way match, invoice after GR",1,1500,118,0.07866666666666666,112,0,112,6,1388
+"3-way match, invoice before GR",0,154061,3525,0.022880547315673662,3369,69,3436,89,5107
+"3-way match, invoice before GR",1,17848,1162,0.06510533393097266,1136,6,1140,22,16708
