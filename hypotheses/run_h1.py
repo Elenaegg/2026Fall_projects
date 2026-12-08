@@ -13,7 +13,6 @@ from matching_rules import AFTER, BEFORE, ANALYSIS_YEARS, DEFAULT_SOURCE, HERE, 
 
 
 #  Changes from PO creation through observed closure define the exposure, including ties.
-# 用建单起至结案时（含同刻）的改价或改量划分项目。
 def extract(source: Path) -> tuple[pd.DataFrame, Counter, dict]:
     """Build the included H1 cohort from source traces.
     
