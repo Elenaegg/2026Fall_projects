@@ -1,6 +1,6 @@
 # H2: GR cancellation and matching
 
-**Conclusion: the results support H2.** Items with a GR cancellation have higher final failure rates in both three-way categories. Consignment has only one failure and needs to be read separately. The year restriction leaves this pattern unchanged.
+**Conclusion: the results support H2.** Items with a GR cancellation have higher final failure rates in both three-way categories. Consignment has only one failure and needs to be read separately.
 
 **1. Question and groups**
 
@@ -29,17 +29,17 @@ The sample contains **194,686 items from 58,259 purchase orders**. Selection cou
 
 | Item Category | No GR cancellation: failed / cases | GR cancellation: failed / cases |
 |---|---:|---:|
-| Invoice after GR | **16.74%** (1,547 / 9,242) | **76.88%** (123 / 160) |
-| Invoice before GR permitted | **2.43%** (4,163 / 170,985) | **56.71%** (524 / 924) |
+| Invoice after GR | **15.22%** (1,407 / 9,242) | **75.00%** (120 / 160) |
+| Invoice before GR permitted | **2.37%** (4,052 / 170,985) | **56.71%** (524 / 924) |
 | Consignment | **0.00%** (0 / 13,255) | **0.83%** (1 / 120) |
 
-Across the groups, **648 / 1,204 cancelled items (53.82%)** fail, compared with **5,710 / 193,482 items without cancellation (2.95%)**. These are unweighted totals.
+Across the groups, **645 / 1,204 cancelled items (53.57%)** fail, compared with **5,459 / 193,482 items without cancellation (2.82%)**. These are unweighted totals.
 
-To compare groups with the same category mix, apply the included sample's category proportions to both groups. The weighted failure rates are **53.85% with cancellation** and **2.96% without cancellation**: a difference of **50.89 percentage points**, with a purchase-order-grouped 95% interval of **44.12–57.65 points**.
+To compare groups with the same category mix, apply the included sample's category proportions to both groups. The weighted failure rates are **53.75% with cancellation** and **2.83% without cancellation**: a difference of **50.93 percentage points**, with a purchase-order-grouped 95% interval of **44.16–57.70 points**.
 
 **4. What is checked?**
 
-The shared rules check effective receipt counts, amounts and timing. Equal timestamps pass. Only strict reversals fail. Any applicable failure counts the item once, even when several checks fail.
+The shared rules check effective receipt counts and timing. Equal timestamps pass. Only strict reversals fail. Any applicable failure counts the item once, even when several checks fail.
 
 Of the included items, **79 have timing failures**: 70 clear before first GR and 9 before first internal invoice receipt. All are in the no-GR-cancellation group. Another **32** items have timing failures but later related postings, so they are excluded from the closed-case comparison. The full-source H2 table preserves these reasons and those on date-excluded traces.
 
@@ -60,10 +60,10 @@ The first restores count matching and passes the study's final checks. The secon
 
 | Method | Included cases | Weighted difference, percentage points |
 |---|---:|---:|
-| Counts and timing | 194,686 | +50.93 |
-| Exact duplicate rows kept once | 194,686 | +51.46 |
-| Additional paper completion-count conditions | 189,302 | +44.83 |
-| Exclude excess reversals | 194,299 | +24.66 |
+| Main analysis | 194,686 | +50.93 |
+| Exact duplicate rows kept once | 194,686 | +51.44 |
+| Additional paper completion-count conditions | 189,302 | +44.68 |
+| Exclude excess reversals | 194,299 | +24.70 |
 
 There are **387** items with more reversals than corresponding postings; **377** are in the cancellation group. Excluding these reduces the difference, while the cancellation group still has the higher rate.
 
@@ -71,9 +71,9 @@ The paper's additional count conditions require effective IR ≥ GR for invoice-
 
 **7. Business conclusion and files**
 
-After a GR cancellation, check whether a replacement receipt or corresponding invoice reversal restores matching. Recheck unresolved differences before clearance. Of the 648 failed cancelled items, 645 fail counts or timing alone.
+After a GR cancellation, check whether a replacement receipt or corresponding invoice reversal restores matching. Recheck unresolved differences before clearance.
 
-Basic matching should still cover every applicable item: the invoice-before-GR-permitted category contains **4,163 failures without a GR cancellation**. Consignment's one failure should not be presented as broad evidence for that category.
+Basic matching should still cover every applicable item: the invoice-before-GR-permitted category contains **4,052 failures without a GR cancellation**. Consignment's one failure should not be presented as broad evidence for that category.
 
 - [h2_cases.csv](results/h2_cases.csv): all original cases, selection reasons, row ranges and matching results where included.
 - [h2_selection.csv](results/h2_selection.csv): selection counts and timing flags.

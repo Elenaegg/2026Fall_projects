@@ -74,8 +74,7 @@ def plot_graph(category: str, nodes: Counter, edges: Counter, cases: int, folder
     font = FontProperties(fname='/System/Library/Fonts/Supplemental/Arial Unicode.ttf')
     fig, ax = plt.subplots(figsize=(13, 8), facecolor='#f7f9fc')
     ax.set_facecolor('#f7f9fc')
-    # EN: Leave room outside the circular layout for loops and their counts.
-    # 中文：在圆形布局外留出空间，显示完整的自循环及其次数。
+    #  Leave room outside the circular layout for loops and their counts.
     ax.set_xlim(-1.65, 3.1)
     ax.set_ylim(-1.85, 1.85)
     fig.subplots_adjust(top=.83, bottom=.14, left=.03, right=.98)
@@ -87,8 +86,7 @@ def plot_graph(category: str, nodes: Counter, edges: Counter, cases: int, folder
     nx.draw_networkx_edge_labels(graph, pos, ax=ax, edge_labels={(a,b): f'{n:,}' for a,b,n in selected if a != b}, font_size=8, rotate=False, label_pos=.35)
     for a, b, n in selected:
         if a == b:
-            # EN: Draw a large outward loop in screen units so its arrowhead stays outside the node.
-            # 中文：按显示尺寸绘制向外展开的大自循环，让箭头头部露在节点外。
+            #  Draw a large outward loop in screen units so its arrowhead stays outside the node.
             x, y = pos[a]
             length = hypot(x, y)
             dx, dy = x / length, y / length

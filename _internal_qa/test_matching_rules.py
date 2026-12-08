@@ -23,6 +23,19 @@ def trace(steps: list[tuple[str, int]], category: str = BEFORE) -> list[dict[str
 
 
 class MatchingTests(unittest.TestCase):
+    def test_amount_values_do_not_change_count_and_timing_results(self) -> None:
+        """Check that matching uses receipt counts and timing independently of amounts."""
+        for steps in ([(PO, 1), (GR, 2), (IR, 3), (CLEAR, 4)],
+                      [(PO, 1), (GR, 2), (IR, 3), (CG, 4), (CLEAR, 5)]):
+            rows = trace(steps)
+            expected = score(rows)
+            for row, amount in zip(rows, ('1000', '20', '300', '0', '17')):
+                row['Cumulative net worth (EUR)'] = amount
+            self.assertEqual(score(rows), expected)
+            for row in rows:
+                row.pop('Cumulative net worth (EUR)')
+            self.assertEqual(score(rows), expected)
+
     def test_year_scope_requires_every_event_and_observable_closure(self) -> None:
         """Check whole-case year boundaries independently of closure and matching."""
         rows = trace([(PO, 1), (GR, 2), (IR, 3), (CLEAR, 4)])
@@ -45,7 +58,7 @@ class MatchingTests(unittest.TestCase):
         for activities in [(PO, GR, IR, CLEAR), (CLEAR, IR, GR, PO)]:
             result = score(trace([(activity, 1) for activity in activities], AFTER))
             self.assertEqual(result['selection'], 'included')
-            self.assertEqual(result['proxy_failure'], 0)
+            self.assertEqual(result['matching_failure'], 0)
 
     def test_later_clearance_does_not_erase_earlier_violation(self) -> None:
         """Check that a later clearance preserves an earlier timing failure.
@@ -53,14 +66,13 @@ class MatchingTests(unittest.TestCase):
         result = score(trace([(PO, 1), (IR, 2), (CLEAR, 3), (GR, 4), (CLEAR, 5)]))
         self.assertEqual(result['count_failure'], 0)
         self.assertEqual(result['timing_failed_rules'], 'T3_clear_before_gr')
-        self.assertEqual(result['proxy_failure'], 1)
-        self.assertEqual(result['guarded'], 'fail')
+        self.assertEqual(result['matching_failure'], 1)
 
     def test_early_invoice_depends_on_category(self) -> None:
         """Check that invoice-first behavior uses the category-specific rule.
         """
         steps = [(PO, 1), (IR, 2), (GR, 3), (CLEAR, 4)]
-        self.assertEqual(score(trace(steps, BEFORE))['proxy_failure'], 0)
+        self.assertEqual(score(trace(steps, BEFORE))['matching_failure'], 0)
         self.assertIn('T5_ir_before_gr', score(trace(steps, AFTER))['failed_rules'])
 
     def test_receipts_before_po_are_flagged(self) -> None:

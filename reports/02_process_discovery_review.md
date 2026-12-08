@@ -14,13 +14,13 @@ This report introduces the BPI and Fluxicon paths, then shows the four BPI categ
 
 The overview wording summarizes the observed paths. compare_processes.py computes the coverage table from the variants, using each log's own case denominator and activity labels.
 
-| Recorded activity                | BPI 251,734 cases | Fluxicon / 608 cases |
-|----------------------------------|------------------:|---:|
-| Create requisition               |   46,592 (18.51%) | 608 (100%) |
-| Create PO item or PO             |    251,734 (100%) | 413 (67.93%) |
-| Record GR or deliver             |  234,479 (93.15%) | 413 (67.93%) |
-|  Vendor creates or sends invoice |  209,946 (83.40%) | 413 (67.93%) |
-|  Clear or pay invoice |  183,677 (72.96%) | 413 (67.93%) |
+| Recorded activity              | BPI 251,734 cases | Fluxicon / 608 cases |
+|--------------------------------|------------------:|---:|
+| Create requisition             |   46,592 (18.51%) | 608 (100%) |
+| Create PO item or PO           |    251,734 (100%) | 413 (67.93%) |
+| Record GR or deliver           |  234,479 (93.15%) | 413 (67.93%) |
+| Vendor creates or sends invoice |  209,946 (83.40%) | 413 (67.93%) |
+| Clear or pay invoice |  183,677 (72.96%) | 413 (67.93%) |
 
 Coverage describes what is recorded [stage_coverage.csv](../results/reference/stage_coverage.csv). Here is [field descriptions](../results/reference/reference_profile.json), [activity rank](../results/reference/activity_profile.csv) and [variant summary](../results/reference/variant_summary.csv) for Fluxicon.
 
@@ -40,13 +40,10 @@ Coverage describes what is recorded [stage_coverage.csv](../results/reference/st
 A node is an activity. An arrow connects consecutive records within one item.   
 PO→GR→IR contributes PO→GR and GR→IR, and each arrow's number counts occurrences across the category.
 
-discover_processes.py counts original case sequences and adjacent events.   
-Each map displays up to eight frequent activities and twelve frequent links between them.   
-CSV outputs retain the complete counts. 
+[discover_processes.py](../src/discover_processes.py) counts original case sequences and adjacent events.   
+Each map displays up to eight frequent activities and twelve frequent links between them.
 
-
-Map coverage is displayed edge occurrences divided by all edge occurrences.   
-top1_case_share is the fraction of items following the leading complete sequence.   
+Map coverage is displayed edge occurrences divided by all edge occurrences.
 They describe different aspects of the process.
 
 **3-way match,Invoice after GR**
@@ -70,7 +67,7 @@ They describe different aspects of the process.
 
 
 The full log includes 12,423 price-change, 21,449 quantity-change and 3,096 GR-cancellation events.   
-These motivate H1 and H2. The shared matching rules define the outcome before the groups are compared.
+These motivate H1 and H2. 
 
 [matching rules](../hypotheses/matching_rules.md) · [BPI Category counts](../results/discovery/group_summary.csv) · [BPI Variants](../results/discovery/variant_summary.csv) · [BPI Edges](../results/discovery/dfg_edges.csv)
 

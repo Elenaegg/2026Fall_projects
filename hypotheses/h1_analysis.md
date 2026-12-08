@@ -1,6 +1,6 @@
 # H1: Order changes and matching
 
-**Conclusion: the category-weighted comparison supports H1, but the two purchasing categories have opposite directions.** Changed items fail more often in the invoice-before-GR-permitted category and less often in invoice-after-GR. The year restriction leaves this overall pattern unchanged.
+**Conclusion: the category-weighted comparison supports H1, but the two purchasing categories have opposite directions.** Changed items fail more often in the invoice-before-GR-permitted category and less often in invoice-after-GR.
 
 **1. Question and groups**
 
@@ -29,25 +29,24 @@ Counts reconcile to all **251,734** source cases. Reasons are assigned in catego
 
 | Item Category | Unchanged: failed / cases | Changed: failed / cases |
 |---|---:|---:|
-| Invoice before GR permitted | **2.29%** (3,525 / 154,061) | **6.51%** (1,162 / 17,848) |
-| Invoice after GR | **19.64%** (1,552 / 7,902) | **7.87%** (118 / 1,500) |
+| Invoice before GR permitted | **2.23%** (3,436 / 154,061) | **6.39%** (1,140 / 17,848) |
+| Invoice after GR | **17.91%** (1,415 / 7,902) | **7.47%** (112 / 1,500) |
 
 Item Category is the original business classification. The category permitting invoice-first behavior also contains items that actually received goods first.
 
 **4. How the comparison works**
 
-Apply the shared count, amount and timing checks to each included item. Any applicable failure counts the item once. Compare changed and unchanged items within category, then give both groups the same category proportions from the full included sample. The interval calculation groups items belonging to the same purchase order.
+Apply the shared effective-count and timing checks to each included item. Any applicable failure counts the item once. Compare changed and unchanged items within category, then give both groups the same category proportions from the full included sample. The interval calculation groups items belonging to the same purchase order.
 
-The weighted rates are **6.58% changed** and **3.19% unchanged**: a difference of **3.39 percentage points**, with a 95% interval of **2.76–4.03 points**. These weighted rates differ from simply pooling all failed items across categories.
+The weighted rates are **6.44% changed** and **3.04% unchanged**: a difference of **3.40 percentage points**, with a 95% interval of **2.77–4.03 points**. These weighted rates differ from simply pooling all failed items across categories.
 
 **5. Recalculations**
 
 | Method | Changed | Unchanged | Difference, percentage points |
 |---|---:|---:|---:|
-| All applicable rules | 6.58% | 3.19% | +3.39 |
-| Counts and timing | 6.44% | 3.04% | +3.40 |
-| Exact duplicate rows kept once | 6.15% | 3.09% | +3.06 |
-| Exclude excess reversals | 6.10% | 3.02% | +3.08 |
+| Main analysis | 6.44% | 3.04% | +3.40 |
+| Exact duplicate rows kept once | 5.98% | 2.79% | +3.19 |
+| Exclude excess reversals | 5.96% | 2.87% | +3.09 |
 
 All comparisons use the same whole-case year requirement. The main finding remains category-dependent: a blanket statement that all changed orders fail more often would miss the lower failure rate in invoice-after-GR.
 

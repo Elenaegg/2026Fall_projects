@@ -113,8 +113,8 @@ def main() -> None:
     Raises:
         ValueError: If the source signature differs from the CP1 manifest.
     Notes:
-        Reports all rules, counts/timing without amounts, exact deduplication
-        and the exclusion of negative effective counts.
+        Reports the shared count/timing rules, exact deduplication and the
+        exclusion of negative effective counts.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=DEFAULT_SOURCE)
@@ -131,17 +131,13 @@ def main() -> None:
     results = []
     for (category, changed), group in frame.groupby(['category', 'changed']):
         results.append(dict(category=category, changed=changed, cases=len(group),
-                            flagged=int(group.proxy_failure.sum()), rate=group.proxy_failure.mean(),
+                            flagged=int(group.matching_failure.sum()), rate=group.matching_failure.mean(),
                             count_fail=int(group.count_failure.sum()),
-                            timing_fail=int(group.timing_failure.sum()),
-                            non_monetary_fail=int(group.non_monetary_failure.sum()),
-                            amount_only_fail=int(((group.proxy_failure == 1) & (group.non_monetary_failure == 0)).sum()),
-                            guarded_unknown=int((group.guarded == 'unknown').sum())))
+                            timing_fail=int(group.timing_failure.sum())))
     nonnegative = frame[(frame.gr_effective >= 0) & (frame.ir_effective >= 0)]
-    estimates = dict(primary=estimate_h1(frame, 'proxy_failure'),
-                     without_amounts=estimate_h1(frame, 'non_monetary_failure'),
-                     exact_dedup=estimate_h1(dedup, 'proxy_failure'),
-                     nonnegative_counts=estimate_h1(nonnegative, 'proxy_failure'))
+    estimates = dict(primary=estimate_h1(frame, 'matching_failure'),
+                     exact_dedup=estimate_h1(dedup, 'matching_failure'),
+                     nonnegative_counts=estimate_h1(nonnegative, 'matching_failure'))
     args.out.mkdir(parents=True, exist_ok=True)
     frame['change_row'] = frame.change_row.astype('Int64')
     frame.to_csv(args.out / 'h1_cases.csv', index=False)
@@ -150,7 +146,8 @@ def main() -> None:
         args.out / 'h1_selection.csv', index=False)
     metadata = dict(spec_sha256=digest(HERE / 'h1_analysis.md'), source_sha256=signature,
                     analysis_years=list(ANALYSIS_YEARS), year_filter='all_original_events',
-                    closure_required=True, **totals, h1=estimates)
+                    closure_required=True, matching_checks=['effective_counts', 'timing'],
+                    **totals, h1=estimates)
     (args.out / 'h1_estimates.json').write_text(json.dumps(metadata, indent=2) + '\n')
     print(json.dumps(metadata, indent=2))
 

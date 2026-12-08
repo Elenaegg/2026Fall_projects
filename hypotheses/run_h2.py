@@ -24,9 +24,8 @@ def compare(data: pd.DataFrame, scenario: str) -> tuple[list[dict], list[dict]]:
             the shared outcome columns.
         scenario: Label identifying the raw or recalculated population.
     Returns:
-        Group-count records and estimate records. Rate differences and
-        intervals are fractions. Monetary-unknown assignments also give
-        lower/upper bounds on the observed difference.
+        Group-count records and weighted-rate estimates. Rate differences
+        and intervals are fractions.
     Raises:
         ValueError: If a category lacks one of the two cancellation groups.
     Notes:
@@ -34,42 +33,32 @@ def compare(data: pd.DataFrame, scenario: str) -> tuple[list[dict], list[dict]]:
         require at least two documents.
     """
     items = []
-    estimates = []
     weights = data.category.value_counts(normalize=True)
     for (category, cancelled), cell in data.groupby(['category', 'cancelled']):
         items.append(dict(scenario=scenario, category=category, cancelled=int(cancelled),
-                          cases=len(cell), count_fail=int(cell.count_failure.sum()),
-                          timing_fail=int(cell.timing_failure.sum()),
-                          non_monetary_fail=int(cell.non_monetary_failure.sum()),
-                          proxy_fail=int(cell.proxy_failure.sum()), guarded_fail=int((cell.guarded == 'fail').sum()),
-                          guarded_pass=int((cell.guarded == 'pass').sum()), unknown=int((cell.guarded == 'unknown').sum())))
-    for metric in ('non_monetary_failure', 'proxy_failure'):
-        influence = pd.Series(0., index=data.index)
-        rates = [0., 0.]
-        lower = [0., 0.]
-        upper = [0., 0.]
-        for category, weight in weights.items():
-            for cancelled in (0, 1):
-                cell = data[(data.category == category) & (data.cancelled == cancelled)]
-                if cell.empty:
-                    raise ValueError('No common support for category ' + category)
-                rate = cell[metric].mean()
-                rates[cancelled] += weight * rate
-                #  Bound each group's failure rate by assigning all unresolved items to pass or to fail.
-                # 分别把待定项目全部算通过或全部算失败，得到每组未通过率的上下界。
-                lower[cancelled] += weight * (cell.guarded == 'fail').mean()
-                upper[cancelled] += weight * (cell.guarded != 'pass').mean()
-                influence.loc[cell.index] = (2 * cancelled - 1) * weight * (cell[metric]-rate) / len(cell)
-        # form the interval for the rate difference by clustering items within the same purchase order.
-        # 按采购订单聚类，估计两个组未通过率之差的区间。
-        clusters = influence.groupby(data.document).sum()
-        n = len(clusters)
-        margin = t.ppf(.975, n-1) * np.sqrt(n / (n-1) * clusters.pow(2).sum())
-        diff = rates[1]-rates[0]
-        estimates.append(dict(scenario=scenario, metric=metric, cases=len(data), documents=n,
-                              no_cancel_rate=rates[0], cancel_rate=rates[1], difference=diff,
-                              ci_low=diff-margin, ci_high=diff+margin, guarded_difference_min=lower[1]-upper[0],
-                              guarded_difference_max=upper[1]-lower[0]))
+                          cases=len(cell), flagged=int(cell.matching_failure.sum()),
+                          rate=cell.matching_failure.mean(),
+                          count_fail=int(cell.count_failure.sum()),
+                          timing_fail=int(cell.timing_failure.sum())))
+    influence = pd.Series(0., index=data.index)
+    rates = [0., 0.]
+    for category, weight in weights.items():
+        for cancelled in (0, 1):
+            cell = data[(data.category == category) & (data.cancelled == cancelled)]
+            if cell.empty:
+                raise ValueError('No common support for category ' + category)
+            rate = cell.matching_failure.mean()
+            rates[cancelled] += weight * rate
+            influence.loc[cell.index] = (2 * cancelled - 1) * weight * (cell.matching_failure-rate) / len(cell)
+    # EN: Account for multiple items belonging to the same purchase order.
+    # 中文：区间计算考虑同一采购订单内多个行项目之间的关联。
+    clusters = influence.groupby(data.document).sum()
+    n = len(clusters)
+    margin = t.ppf(.975, n-1) * np.sqrt(n / (n-1) * clusters.pow(2).sum())
+    diff = rates[1]-rates[0]
+    estimates = [dict(scenario=scenario, cases=len(data), documents=n,
+                      no_cancel_rate=rates[0], cancel_rate=rates[1], difference=diff,
+                      ci_low=diff-margin, ci_high=diff+margin)]
     return items, estimates
 
 
@@ -154,7 +143,7 @@ def main() -> None:
     #  Write one traceable record per source item, plus inclusion counts, group results and adjusted differences.
     # 写出每个源项目的结果与行号，另存纳入排除数、分组结果和调整后率差。
     OUT.mkdir(exist_ok=True)
-    for col in ['cancelled','gr_effective','ir_effective','count_failure','timing_failure','non_monetary_failure','proxy_failure']:
+    for col in ['cancelled','gr_effective','ir_effective','count_failure','timing_failure','matching_failure']:
         frame[col] = frame[col].astype('Int64')
     assert {event['case_id'] for event in examples} == example_ids
     pd.DataFrame(examples).to_csv(OUT / 'h2_case_evidence.csv', index=False)
@@ -166,6 +155,7 @@ def main() -> None:
     (OUT / 'h2_run.json').write_text(json.dumps(dict(source_sha256=signature,
         spec_sha256=digest(HERE/'h2_analysis.md'), analysis_years=list(ANALYSIS_YEARS),
         year_filter='all_original_events', closure_required=True,
+        matching_checks=['effective_counts', 'timing'],
         events=start-2, cases=len(frame), included_cases=len(included)), indent=2))
 
 

@@ -1,8 +1,8 @@
 # Matching Rules: do the purchasing records agree?
 
-We check two things: **do the counts and amounts match, and did the activities happen in the required order?** H1 and H2 use these same checks.
+We check two things: **do the effective receipt counts match, and did the activities happen in the required order?** H1 and H2 use these same checks.
 
-**1. Count and amount checks**
+**1. Effective receipt count checks**
 
 PO is the purchase-order item, GR is a recorded goods receipt, and IR is an internally recorded invoice receipt. Clear Invoice is the accounting clearance activity.
 
@@ -13,8 +13,6 @@ Effective GR count = GR records − GR cancellations
 Effective IR count = IR records − IR cancellations
 ```
 
-One receipt followed by one cancellation leaves zero effective receipts. Recording a replacement restores the count to one. These are event counts, not numbers of physical units.
-
 For both three-way categories:
 
 | Check | Plain-language question | Calculation |
@@ -22,12 +20,12 @@ For both three-way categories:
 | Valid GR | Is a goods receipt still recorded after cancellations? | Effective GR > 0 |
 | Valid IR | Is an invoice receipt still recorded after cancellations? | Effective IR > 0 |
 | Count agreement | Do the remaining receipt counts agree? | Effective GR = effective IR |
-| PO–IR amount | Does the recorded invoice value match the study's order-value calculation? | PO creation value × effective IR = net IR value |
-| GR–IR amount | Do the net goods and invoice values agree? | Net GR value = net IR value |
 
-Net value means the sum of receipt-event values minus the sum of the corresponding cancellation values. PO value is taken from the single PO-creation event. The PO–IR comparison applies when effective IR is positive; zero or negative IR already fails the valid-IR check.
+Both effective counts must be positive: two zero counts do not pass simply because they are equal. These are counts of recorded events, not quantities of physical goods.
 
-For **consignment**, check positive effective GR and PO creation value × effective GR = net GR value. Invoice checks do not apply to its observed process.
+For **consignment**, require positive effective GR. Invoice checks do not apply to its observed process.
+
+**A note on the amount field.** Most cases repeat the same recorded amount across their events. This may reflect historical values being overwritten or a case-level value being reused, but the log does not confirm the mechanism. Since individual invoice amounts cannot be reliably established from these records, matching uses effective receipt counts and timing.
 
 **2. Timing checks**
 
@@ -58,6 +56,6 @@ Selection tables assign one reason per case, checking category, year, then closu
 
 One failed applicable check makes the case fail. A case failing several checks still counts **once**. Failed rule names are kept for review.
 
-Implemented in [matching_rules.py](matching_rules.py). Count and amount checks were adapted from §2.2 of *Analysis and prediction of purchasing compliance using process mining* by Meyer zu Wickern and colleagues.
+Implemented in [matching_rules.py](matching_rules.py). The count checks were adapted from §2.2 of *Analysis and prediction of purchasing compliance using process mining* by Meyer zu Wickern and colleagues.
 
 [H1: order changes](h1_analysis.md) · [H2: GR cancellation](h2_analysis.md)

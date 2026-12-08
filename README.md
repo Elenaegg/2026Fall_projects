@@ -39,25 +39,25 @@
 
 This section and the hypothesis summary below both use category-weighted overall rates. Rates are calculated within each purchasing category, then combined using the same category proportions for both groups. Category-specific rates are shown in the detailed reports.
 
-- **H1 — Order changes** Overall weighted rates are **6.58% with changes** and **3.19% without changes**. The category-specific directions differ. [H1 category results](hypotheses/h1_analysis.md)
-- **H2 — GR cancellation** Overall weighted rates are **53.85% with GR cancellation** and **2.96% without it**. Differences are mainly in the three-way categories. [H2 category results](hypotheses/h2_analysis.md)
+- **H1 — Order changes** Overall weighted rates are **6.44% with changes** and **3.04% without changes**. The category-specific directions differ. [H1 category results](hypotheses/h1_analysis.md)
+- **H2 — GR cancellation** Overall weighted rates are **53.75% with GR cancellation** and **2.83% without it**. Differences are mainly in the three-way categories. [H2 category results](hypotheses/h2_analysis.md)
 - **Business recommendation** Recheck after reversals, apply basic matching before clearance and investigate unresolved differences.
 
 
 A failure means at least one study matching rule was unmet.   
-Counts, amounts and timing are defined explicitly. Equal timestamps pass; strict precedence reversals fail.   
+Effective receipt counts and timing are defined explicitly. Equal timestamps pass; strict precedence reversals fail.
 Establishing actual payment errors or losses requires supporting documents. Both analyses are exploratory and were defined after prior inspection.
 
 **What the hypotheses check**
 
 Both hypotheses require two independent conditions: **every original event is in 2018 or 2019 UTC**, and **the case meets the closure rules**. A case may span both years. Any event outside the range excludes the whole case; individual events are not cut out. Closure is assessed before matching and does not mean the case passed. The data overview and four process maps still describe the full original log.
 
-The shared rules check effective receipts, counts, amounts and precedence. Effective counts subtract reversals from postings. A case fails once if any applicable rule is unmet. Closure uses last clearance for three-way items and last GR for consignment, with later-posting exclusions. Tied events count at closure, and later postings cannot erase an earlier timing failure.
+The shared rules check positive effective receipts, agreement between GR and IR counts, and activity order. Consignment uses its applicable GR checks. Effective counts subtract reversals from postings. A case fails once if any applicable rule is unmet. Closure uses last clearance for three-way items and last GR for consignment, with later-posting exclusions. Tied events count at closure, and later postings cannot erase an earlier timing failure.
 
 | Hypothesis | Question  | Sample  | Overall weighted finding  |
 |---|---|---|---|
-| H1 | Do changed items fail more often? | 181,311 three-way items |  6.58% vs 3.19% after category weighting, with opposite category directions |
-| H2 |  Do cancelled items fail more often? | 194,686 three-way and consignment items | 53.85% vs 2.96% after category weighting, mainly in three-way items |
+| H1 | Do changed items fail more often? | 181,311 three-way items |  6.44% vs 3.04% after category weighting, with opposite category directions |
+| H2 |  Do cancelled items fail more often? | 194,686 three-way and consignment items | 53.75% vs 2.83% after category weighting, mainly in three-way items |
 
 [ H1 results](hypotheses/h1_analysis.md) · [H2 analysis and cases](hypotheses/h2_analysis.md)
 
@@ -71,7 +71,7 @@ The shared rules check effective receipts, counts, amounts and precedence. Effec
 The first restored count matching; the second retained a count mismatch at clearance. The evidence file preserves both complete original traces and row numbers.
 
 
-Cancellation-only review would miss many discrepancies: 4,163 failures in the invoice-before-GR-permitted category had no GR cancellation. Basic matching should cover every applicable item, with reversal prompting an earlier review.
+Cancellation-only review would miss many discrepancies: 4,052 failures in the invoice-before-GR-permitted category had no GR cancellation. Basic matching should cover every applicable item, with reversal prompting an earlier review.
 
 **Run the project**
 
@@ -129,7 +129,7 @@ Run from the repository root, replacing the source directory in the first comman
 | [discover_processes.py](src/discover_processes.py) |  Discover BPI flows                                | results/discovery/, visualizations/process_models/                                                  |
 | [profile_reference.py](src/profile_reference.py) | Profile Fluxicon                                          | results/reference/  reference_profile.json, activity_profile.csv, variant_summary.csv               |
 | [compare_processes.py](src/compare_processes.py) | Activity coverage and overview                           | stage_coverage.csv, bpi_fluxicon_overview.png                                                       |
-| [matching_rules.py](hypotheses/matching_rules.py) |  Shared year, closure, count, amount and timing rules |  Called by H1/H2                                                                     |
+| [matching_rules.py](hypotheses/matching_rules.py) |  Shared year, closure, count and timing rules |  Called by H1/H2                                                                     |
 | [run_h1.py](hypotheses/run_h1.py) |  Test H1                                                    | h1_cases.csv, h1_results.csv, h1_selection.csv, h1_estimates.json                                      |
 | [run_h2.py](hypotheses/run_h2.py) | Test H2 and trace cases                           | h2_cases.csv, h2_results.csv, h2_selection.csv, h2_estimates.csv, h2_case_evidence.csv, h2_run.json |
 

@@ -1,5 +1,6 @@
 """Reconcile H2 denominators and independently inspect selected source traces."""
 import csv
+import math
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from itertools import groupby
@@ -17,20 +18,18 @@ cells = pd.read_csv(OUT / 'h2_results.csv').query("scenario == 'raw'")
 assert cases.case_id.is_unique and cases.first_row.iloc[0] == 2
 assert (cases.first_row.iloc[1:].to_numpy() == cases.last_row.iloc[:-1].to_numpy()+1).all()
 assert cases.last_row.iloc[-1] == 1595924
-#  Reconcile the eligible denominator and the mutually exclusive fail, pass and unknown counts.
+# Reconcile the eligible denominator and count/timing outcomes.
 
 selected = cases[cases.selection == 'included']
 assert len(selected) == cells.cases.sum()
-assert (cells.cases == cells.guarded_fail + cells.guarded_pass + cells.unknown).all()
-assert (selected.proxy_failure >= selected.non_monetary_failure).all()
-assert (selected.non_monetary_failure == ((selected.count_failure == 1) | (selected.timing_failure == 1)).astype(int)).all()
+assert (selected.matching_failure == ((selected.count_failure == 1) | (selected.timing_failure == 1)).astype(int)).all()
 # Compare each cancellation group's case count and failure count with the reported cell.
 
 for (category, flag), group in selected.groupby(['category', 'cancelled']):
     row = cells[(cells.category == category) & (cells.cancelled == flag)].iloc[0]
-    assert (len(group), group.proxy_failure.sum()) == (row.cases, row.proxy_fail)
-# Select up to two items per category, exposure and conservative outcome for source review.
-examples = selected.groupby(['category', 'cancelled', 'guarded', 'timing_failure']).head(2).set_index('case_id')
+    assert (len(group), group.matching_failure.sum()) == (row.cases, row.flagged)
+# Select up to two items per category, cancellation group and matching outcome for source review.
+examples = selected.groupby(['category', 'cancelled', 'matching_failure', 'timing_failure']).head(2).set_index('case_id')
 traces = defaultdict(list)
 indexed = cases.set_index('case_id')
 postings = {'Record Goods Receipt', 'Record Invoice Receipt', 'Cancel Goods Receipt',
@@ -83,4 +82,17 @@ for cid, row in examples.iterrows():
     timing = any(first[a] < first[b] for a, b in pairs if a in first and b in first)
     assert int(timing) == row.timing_failure
     assert (gr, ir, failed) == (row.gr_effective, row.ir_effective, row.count_failure)
+    assert row.matching_failure == int(failed or timing)
 print(f'Checked {len(cases)} unique items, {len(selected)} eligible, {len(examples)} original traces.')
+
+# Independently reproduce category-weighted rates from the saved case table.
+weights = selected.category.value_counts(normalize=True)
+rates = []
+for flag in (0, 1):
+    rates.append(sum(weight * selected[(selected.category == category) &
+                                      (selected.cancelled == flag)].matching_failure.mean()
+                     for category, weight in weights.items()))
+estimate = pd.read_csv(OUT / 'h2_estimates.csv').query("scenario == 'raw'").iloc[0]
+assert math.isclose(rates[0], estimate.no_cancel_rate, abs_tol=1e-12)
+assert math.isclose(rates[1], estimate.cancel_rate, abs_tol=1e-12)
+assert math.isclose(rates[1]-rates[0], estimate.difference, abs_tol=1e-12)

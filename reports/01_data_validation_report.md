@@ -21,17 +21,17 @@ For example, 2000000000_00001 identifies item 00001 in document 2000000000.
 The 21 fields totally to describe events, such as user, activity, time and amount, and item attributes, such as document, item, vendor, category and type.  
 For detailed info about each field, pls check this [data_dictionary.csv](../data/data_dictionary.csv)
 
-**2. Item Category  **
+**2. Item Category**
 
 
 **Item Category describes the matching flow, with four source categories.** Counts below refer to cases.
 
-| Item Category                                        | Case  |  Share |
-|------------------------------------------------------|---:|---:|
-| 3-way match, invoice before GR                       | 221,010 | 87.80% |
-| 3-way match, invoice after GR  | 15,182 | 6.03% |
-| Consignment                                   | 14,498 | 5.76% |
-| 2-way match                               | 1,044 | 0.41% |
+| Item Category                          | Case  |  Share |
+|----------------------------------------|---:|---:|
+| 3-way match, invoice receipt before GR | 221,010 | 87.80% |
+| 3-way match, invoice receipt after GR  | 15,182 | 6.03% |
+| Consignment                            | 14,498 | 5.76% |
+| 2-way match,  no GR                    | 1,044 | 0.41% |
 
 
 Three-way matching involves the purchase order (PO), goods receipt (GR) and invoice.  
