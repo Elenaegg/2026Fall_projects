@@ -59,6 +59,8 @@ The shared rules check positive effective receipts, agreement between GR and IR 
 | H1 | Do changed items fail more often? | 181,311 three-way items |  6.44% vs 3.04% after category weighting, with opposite category directions |
 | H2 |  Do cancelled items fail more often? | 194,686 three-way and consignment items | 53.75% vs 2.83% after category weighting, mainly in three-way items |
 
+The weighted differences are **3.40 percentage points for H1** and **50.93 percentage points for H2**.
+
 [ H1 results](hypotheses/h1_analysis.md) · [H2 analysis and cases](hypotheses/h2_analysis.md)
 
 **Two real case examples**

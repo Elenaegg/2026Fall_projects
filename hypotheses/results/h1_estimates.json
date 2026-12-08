@@ -1,5 +1,5 @@
 {
-  "spec_sha256": "d8b951828f499b2712b2ce0ed3f9e39d27816e1d87ecf1bb15d101fd2de366f9",
+  "spec_sha256": "ddfb1cca451b49e633509994c8e20411ea7493be1576244afd4ad964347ccba7",
   "source_sha256": "290a51f97d1e4405d9bb9eeb7f4c1013cee8f304d16b57ffb7420e9f4b6e69f8",
   "analysis_years": [
     2018,
@@ -20,29 +20,7 @@
       "documents": 52141,
       "unchanged_rate": 0.030432043420890592,
       "changed_rate": 0.06443243084944934,
-      "difference_pp": 3.400038742855875,
-      "low_pp": 2.7704511341013047,
-      "high_pp": 4.029626351610446
-    },
-    "exact_dedup": {
-      "outcome": "matching_failure",
-      "cases": 181311,
-      "documents": 52141,
-      "unchanged_rate": 0.027945353066953338,
-      "changed_rate": 0.05982925810769222,
-      "difference_pp": 3.188390504073888,
-      "low_pp": 2.59636343785517,
-      "high_pp": 3.780417570292606
-    },
-    "nonnegative_counts": {
-      "outcome": "matching_failure",
-      "cases": 180924,
-      "documents": 52067,
-      "unchanged_rate": 0.02870051448191055,
-      "changed_rate": 0.05960211400087579,
-      "difference_pp": 3.090159951896524,
-      "low_pp": 2.609315060589686,
-      "high_pp": 3.5710048432033616
+      "difference_pp": 3.400038742855875
     }
   }
 }

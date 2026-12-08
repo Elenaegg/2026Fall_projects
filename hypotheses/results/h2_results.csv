@@ -1,25 +1,7 @@
-scenario,category,cancelled,cases,flagged,rate,count_fail,timing_fail
-raw,"3-way match, invoice after GR",0,9242,1407,0.15223977494048907,1407,4
-raw,"3-way match, invoice after GR",1,160,120,0.75,120,0
-raw,"3-way match, invoice before GR",0,170985,4052,0.023697985203380414,3981,75
-raw,"3-way match, invoice before GR",1,924,524,0.5670995670995671,524,0
-raw,Consignment,0,13255,0,0.0,0,0
-raw,Consignment,1,120,1,0.008333333333333333,1,0
-exact_dedup,"3-way match, invoice after GR",0,9242,1198,0.1296256221597057,1197,4
-exact_dedup,"3-way match, invoice after GR",1,160,116,0.725,116,0
-exact_dedup,"3-way match, invoice before GR",0,170985,3784,0.02213059625113314,3713,75
-exact_dedup,"3-way match, invoice before GR",1,924,528,0.5714285714285714,528,0
-exact_dedup,Consignment,0,13255,0,0.0,0,0
-exact_dedup,Consignment,1,120,1,0.008333333333333333,1,0
-paper_count_filter,"3-way match, invoice after GR",0,8001,166,0.02074740657417823,166,0
-paper_count_filter,"3-way match, invoice after GR",1,44,4,0.09090909090909091,4,0
-paper_count_filter,"3-way match, invoice before GR",0,167081,148,0.000885797906404678,77,71
-paper_count_filter,"3-way match, invoice before GR",1,801,401,0.5006242197253433,401,0
-paper_count_filter,Consignment,0,13255,0,0.0,0,0
-paper_count_filter,Consignment,1,120,1,0.008333333333333333,1,0
-nonnegative_counts,"3-way match, invoice after GR",0,9242,1407,0.15223977494048907,1407,4
-nonnegative_counts,"3-way match, invoice after GR",1,159,119,0.7484276729559748,119,0
-nonnegative_counts,"3-way match, invoice before GR",0,170975,4042,0.0236408831700541,3971,75
-nonnegative_counts,"3-way match, invoice before GR",1,548,148,0.27007299270072993,148,0
-nonnegative_counts,Consignment,0,13255,0,0.0,0,0
-nonnegative_counts,Consignment,1,120,1,0.008333333333333333,1,0
+category,cancelled,cases,flagged,rate,count_fail,timing_fail
+"3-way match, invoice after GR",0,9242,1407,0.15223977494048907,1407,4
+"3-way match, invoice after GR",1,160,120,0.75,120,0
+"3-way match, invoice before GR",0,170985,4052,0.023697985203380414,3981,75
+"3-way match, invoice before GR",1,924,524,0.5670995670995671,524,0
+Consignment,0,13255,0,0.0,0,0
+Consignment,1,120,1,0.008333333333333333,1,0

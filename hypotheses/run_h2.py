@@ -1,13 +1,9 @@
 """Score final matching rules once per purchase item and compare cancellation groups."""
 import csv
 import json
-from datetime import datetime
 from itertools import groupby
-from pathlib import Path
 
-import numpy as np
 import pandas as pd
-from scipy.stats import t
 
 from matching_rules import ANALYSIS_YEARS, CG, CI, CLEAR, DEFAULT_SOURCE, GR, HERE, IR, score, digest
 
@@ -15,32 +11,26 @@ OUT = HERE / 'results'
 
 
 # Tabulate the two cancellation groups within each category, then give both the same category weights.
-# 先在每个类别内分别统计有无取消的项目，再用相同的类别构成比较两组。
-def compare(data: pd.DataFrame, scenario: str) -> tuple[list[dict], list[dict]]:
+def compare(data: pd.DataFrame) -> tuple[list[dict], dict]:
     """Summarize H2 groups and calculate category-weighted rate differences.
     
     Args:
         data: Included item rows with cancellation, category, document and
             the shared outcome columns.
-        scenario: Label identifying the raw or recalculated population.
     Returns:
-        Group-count records and weighted-rate estimates. Rate differences
-        and intervals are fractions.
+        Group-count records and weighted-rate estimates. Rates and rate
+        differences are fractions.
     Raises:
         ValueError: If a category lacks one of the two cancellation groups.
-    Notes:
-        Intervals group item contributions by purchase document. Estimates
-        require at least two documents.
     """
     items = []
     weights = data.category.value_counts(normalize=True)
     for (category, cancelled), cell in data.groupby(['category', 'cancelled']):
-        items.append(dict(scenario=scenario, category=category, cancelled=int(cancelled),
+        items.append(dict(category=category, cancelled=int(cancelled),
                           cases=len(cell), flagged=int(cell.matching_failure.sum()),
                           rate=cell.matching_failure.mean(),
                           count_fail=int(cell.count_failure.sum()),
                           timing_fail=int(cell.timing_failure.sum())))
-    influence = pd.Series(0., index=data.index)
     rates = [0., 0.]
     for category, weight in weights.items():
         for cancelled in (0, 1):
@@ -49,16 +39,9 @@ def compare(data: pd.DataFrame, scenario: str) -> tuple[list[dict], list[dict]]:
                 raise ValueError('No common support for category ' + category)
             rate = cell.matching_failure.mean()
             rates[cancelled] += weight * rate
-            influence.loc[cell.index] = (2 * cancelled - 1) * weight * (cell.matching_failure-rate) / len(cell)
-    # EN: Account for multiple items belonging to the same purchase order.
-    # 中文：区间计算考虑同一采购订单内多个行项目之间的关联。
-    clusters = influence.groupby(data.document).sum()
-    n = len(clusters)
-    margin = t.ppf(.975, n-1) * np.sqrt(n / (n-1) * clusters.pow(2).sum())
     diff = rates[1]-rates[0]
-    estimates = [dict(scenario=scenario, cases=len(data), documents=n,
-                      no_cancel_rate=rates[0], cancel_rate=rates[1], difference=diff,
-                      ci_low=diff-margin, ci_high=diff+margin)]
+    estimates = dict(cases=len(data), documents=int(data.document.nunique()),
+                     no_cancel_rate=rates[0], cancel_rate=rates[1], difference=diff)
     return items, estimates
 
 
@@ -76,7 +59,6 @@ def example_events(case_id: str, first_row: int, rows: list[dict[str, str]], res
         Asserts that final running counts equal the shared scoring result.
     """
     #  Follow the balance after every posting, including the cancellation and any replacement.
-    # 按原始行逐步计算有效收货和收票次数，保留冲销及之后的重新登记。
     gr = ir = 0
     events = []
     for number, row in enumerate(rows, first_row):
@@ -98,15 +80,13 @@ def main() -> None:
         h2_estimates.csv, h2_case_evidence.csv and h2_run.json.
     Notes:
         Requires all source events in the shared analysis years and observable
-        closure. Checks the source signature, evaluates shared rules, and repeats
-        the comparison with deduplication and two alternative case filters.
+        closure. Checks the source signature and compares cancellation groups
+        using the shared matching rules.
     """
-    #  Confirm the current log matches the source used in CP1.
-    # 核对当前日志与 CP1 核验过的源文件是否一致。
     signature = digest(DEFAULT_SOURCE)
     manifest = pd.read_csv(HERE.parent / 'data/source_manifest.csv').set_index('file')
     assert signature == manifest.loc[DEFAULT_SOURCE.name, 'sha256']
-    items, dedup = [], []
+    items = []
     example_ids = {"4507001475_00040", "4507024319_00140"}
     examples = []
     start = 2
@@ -119,29 +99,12 @@ def main() -> None:
             items.append({**base, **result})
             if cid in example_ids:
                 examples.extend(example_events(cid, start, rows, result))
-            #  Score an alternative trace after keeping just the first occurrence of each exact row in this item.
-            # 另取去重轨迹复算：同一项目内全字段相同的行仅保留首次出现。
-            seen = {}
-            for row in rows:
-                seen.setdefault(tuple(row.values()), row)
-            alt = result if len(seen) == len(rows) else score(list(seen.values()))
-            if alt['selection'] == 'included':
-                dedup.append({**base, **alt})
             start += len(rows)
     frame = pd.DataFrame(items)
     assert frame.case_id.is_unique and (len(frame), start-2) == (251734, 1595923)
     included = frame[frame.selection == 'included']
-    summary, intervals = [], []
-    #  Compare the raw result with exact deduplication, the paper's completion filter and exclusion of negative effective counts.
-    # 用全字段去重、论文结案条件、剔除负有效次数三种口径分别与原始结果对照。
-    for name, data in [('raw', included), ('exact_dedup', pd.DataFrame(dedup)),
-                       ('paper_count_filter', included[included.paper_complete == True]),
-                       ('nonnegative_counts', included[(included.gr_effective >= 0) & (included.ir_effective >= 0)])]:
-        cells, stats = compare(data, name)
-        summary.extend(cells)
-        intervals.extend(stats)
+    summary, estimates = compare(included)
     #  Write one traceable record per source item, plus inclusion counts, group results and adjusted differences.
-    # 写出每个源项目的结果与行号，另存纳入排除数、分组结果和调整后率差。
     OUT.mkdir(exist_ok=True)
     for col in ['cancelled','gr_effective','ir_effective','count_failure','timing_failure','matching_failure']:
         frame[col] = frame[col].astype('Int64')
@@ -151,7 +114,7 @@ def main() -> None:
     frame.groupby(['category','selection']).agg(cases=('case_id', 'size'),
         timing_fail=('timing_failure', 'sum')).to_csv(OUT / 'h2_selection.csv')
     pd.DataFrame(summary).to_csv(OUT / 'h2_results.csv', index=False)
-    pd.DataFrame(intervals).to_csv(OUT / 'h2_estimates.csv', index=False)
+    pd.DataFrame([estimates]).to_csv(OUT / 'h2_estimates.csv', index=False)
     (OUT / 'h2_run.json').write_text(json.dumps(dict(source_sha256=signature,
         spec_sha256=digest(HERE/'h2_analysis.md'), analysis_years=list(ANALYSIS_YEARS),
         year_filter='all_original_events', closure_required=True,

@@ -14,7 +14,7 @@ source = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining/BPI_2019.csv
 #  Check that one row per source item accounts for the entire CSV without gaps.
 
 cases = pd.read_csv(OUT / 'h2_cases.csv', low_memory=False)
-cells = pd.read_csv(OUT / 'h2_results.csv').query("scenario == 'raw'")
+cells = pd.read_csv(OUT / 'h2_results.csv')
 assert cases.case_id.is_unique and cases.first_row.iloc[0] == 2
 assert (cases.first_row.iloc[1:].to_numpy() == cases.last_row.iloc[:-1].to_numpy()+1).all()
 assert cases.last_row.iloc[-1] == 1595924
@@ -92,7 +92,7 @@ for flag in (0, 1):
     rates.append(sum(weight * selected[(selected.category == category) &
                                       (selected.cancelled == flag)].matching_failure.mean()
                      for category, weight in weights.items()))
-estimate = pd.read_csv(OUT / 'h2_estimates.csv').query("scenario == 'raw'").iloc[0]
+estimate = pd.read_csv(OUT / 'h2_estimates.csv').iloc[0]
 assert math.isclose(rates[0], estimate.no_cancel_rate, abs_tol=1e-12)
 assert math.isclose(rates[1], estimate.cancel_rate, abs_tol=1e-12)
 assert math.isclose(rates[1]-rates[0], estimate.difference, abs_tol=1e-12)

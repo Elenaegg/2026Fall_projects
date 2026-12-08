@@ -1,6 +1,6 @@
 # H1: Order changes and matching
 
-**Conclusion: the category-weighted comparison supports H1, but the two purchasing categories have opposite directions.** Changed items fail more often in the invoice-before-GR-permitted category and less often in invoice-after-GR.
+**Conclusion: the relationship between order changes and matching failures depends on the purchasing category.** Changed items fail more often in the invoice-before-GR-permitted category and less often in invoice-after-GR.
 
 **1. Question and groups**
 
@@ -15,14 +15,6 @@ An item belongs to the changed group if Change Price or Change Quantity occurs f
 
 Every original event must fall in 2018 or 2019 UTC, **and** the case must meet the [closure rules](matching_rules.md). Cases can span both years. Events are never individually removed to create an eligible case. H1 uses only the two three-way categories. Closure is checked before matching results are classified; matching failures remain in the comparison.
 
-| Selection result | Cases |
-|---|---:|
-| Outside the hypothesis categories | 15,542 |
-| At least one event outside 2018–2019 | 250 |
-| No required ending activity | 52,814 |
-| Related posting after the ending activity | 1,817 |
-| Included: both year and closure conditions met | 181,311 |
-
 Counts reconcile to all **251,734** source cases. Reasons are assigned in category, year, then closure order. The included sample contains **181,311 items from 52,141 purchase orders**, with **19,348 changed items (10.67%)** and **161,963 unchanged items**.
 
 **3. Results by purchasing category**
@@ -34,27 +26,17 @@ Counts reconcile to all **251,734** source cases. Reasons are assigned in catego
 
 Item Category is the original business classification. The category permitting invoice-first behavior also contains items that actually received goods first.
 
-**4. How the comparison works**
+**4. Conclusion**
 
-Apply the shared effective-count and timing checks to each included item. Any applicable failure counts the item once. Compare changed and unchanged items within category, then give both groups the same category proportions from the full included sample. The interval calculation groups items belonging to the same purchase order.
+**H1 is not consistently supported across purchasing categories.** Changed cases have a higher failure rate when invoices are permitted before GR (**6.39% vs 2.23%**), but a lower rate in the invoice-after-GR category (**7.47% vs 17.91%**).
 
-The weighted rates are **6.44% changed** and **3.04% unchanged**: a difference of **3.40 percentage points**, with a 95% interval of **2.77–4.03 points**. These weighted rates differ from simply pooling all failed items across categories.
+Businesses should review order changes according to the purchasing category and check whether receipt records still match before invoice clearance.  
 
-**5. Recalculations**
-
-| Method | Changed | Unchanged | Difference, percentage points |
-|---|---:|---:|---:|
-| Main analysis | 6.44% | 3.04% | +3.40 |
-| Exact duplicate rows kept once | 5.98% | 2.79% | +3.19 |
-| Exclude excess reversals | 5.96% | 2.87% | +3.09 |
-
-All comparisons use the same whole-case year requirement. The main finding remains category-dependent: a blanket statement that all changed orders fail more often would miss the lower failure rate in invoice-after-GR.
-
-**6. Files**
+**5. Files**
 
 - [h1_cases.csv](results/h1_cases.csv): one row per included item, with change flags, matching results and original row ranges.
 - [h1_results.csv](results/h1_results.csv): category and change-group totals.
 - [h1_selection.csv](results/h1_selection.csv): included and excluded case counts.
-- [h1_estimates.json](results/h1_estimates.json): weighted results, intervals and analysis-year settings.
+- [h1_estimates.json](results/h1_estimates.json): weighted rates, their difference and analysis-year settings.
 
 Generated from the original CSV by [run_h1.py](run_h1.py), using [matching_rules.py](matching_rules.py).
