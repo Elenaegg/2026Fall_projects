@@ -35,7 +35,7 @@ For detailed info about each field, pls check this [data_dictionary.csv](../data
 
 
 Three-way matching involves the purchase order (PO), goods receipt (GR) and invoice.  
-Two-way matching requires no GR, and consignment invoicing is outside the observed process.   
+Two-way matching requires no GR.   
 These categories define the four process maps and the applicable **matching rules**.
 
 

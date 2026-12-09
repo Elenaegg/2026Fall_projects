@@ -30,8 +30,8 @@
 |--------------------------|---:|---|
 | 3-way, invoice after GR  | 15,182 | [View](visualizations/process_models/after_gr_dfg.png) |
 | 3-way, invoice before GR | 221,010 | [View](visualizations/process_models/before_gr_dfg.png) |
-| 2-way      | 1,044 | [View](visualizations/process_models/two_way_dfg.png) |
-| Consignment        | 14,498 | [View](visualizations/process_models/consignment_dfg.png) |
+| 2-way, no GR             | 1,044 | [View](visualizations/process_models/two_way_dfg.png) |
+| Consignment              | 14,498 | [View](visualizations/process_models/consignment_dfg.png) |
 
 [Process report](reports/02_process_discovery_review.md) · [BPI Category counts](results/discovery/group_summary.csv) · [2 dataset activity coverage](results/reference/stage_coverage.csv)
 
