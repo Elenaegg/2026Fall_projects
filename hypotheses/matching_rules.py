@@ -1,7 +1,8 @@
-"""Shared closure and matching rules for the two procurement hypotheses."""
+"""Shared year selection, clearance checks and separate case observations."""
 import hashlib
 from collections import Counter
 from datetime import datetime, timezone
+from itertools import groupby
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -78,32 +79,71 @@ def timing_failures(events: list, category: str) -> list[str]:
             if later in first and prerequisite in first and first[later] < first[prerequisite]]
 
 
-#  Evaluate closure and the applicable matching rules once per purchase item.
-def score(rows: list[dict[str, str]]) -> dict:
-    """Determine observable closure and apply an item's matching rules.
-    
+# Evaluate every three-way clearance using the receipt state available then.
+def clearance_checks(events: list, category: str) -> list[dict]:
+    """Check the receipt state at every three-way clearance timestamp.
+
     Args:
-        rows: Complete source events for one item, with category, activity
-            and timestamp fields.
+        events: Activity/datetime pairs for one complete original case.
+        category: One of the two three-way purchasing categories.
     Returns:
-        A selection reason and any observed timing failures. Included items
-        also receive effective counts, count/timing failure flags,
-        failed rule names and the closure time.
-    Raises:
-        ValueError: If an included item lacks exactly one PO creation.
+        One record per Clear Invoice event, with effective counts and failures.
+        All events tied with a clearance are included, regardless of row order.
     Notes:
-        Every original event must fall in ANALYSIS_YEARS in UTC. An event
-        outside that range excludes the whole case without trimming events.
-        Closure is a separate inclusion requirement.
-        One reversal offsets one corresponding receipt event. A case fails
-        if any applicable effective-count or timing rule fails.
-    
+        Later receipts cannot repair an earlier failed checkpoint. Events after
+        the last clearance do not change the already observed clearance result.
+    """
+    checks = []
+    counts = Counter()
+    prefix = []
+    for when, batch in groupby(sorted(events, key=lambda event: event[1]),
+                               key=lambda event: event[1]):
+        simultaneous = list(batch)
+        prefix.extend(simultaneous)
+        counts.update(activity for activity, _ in simultaneous)
+        clearances = sum(activity == CLEAR for activity, _ in simultaneous)
+        if not clearances:
+            continue
+        gr = counts[GR] - counts[CG]
+        ir = counts[IR] - counts[CI]
+        tests = {'po_created': counts[PO] == 1,
+                 'gr_positive': gr > 0, 'ir_positive': ir > 0,
+                 'equal_counts': gr == ir}
+        count_reasons = [name for name, passed in tests.items() if not passed]
+        time_reasons = timing_failures(prefix, category)
+        for _ in range(clearances):
+            checks.append(dict(clearance_number=len(checks) + 1,
+                               clearance_utc=when.isoformat(),
+                               gr_effective=gr, ir_effective=ir,
+                               cancelled=int(counts[CG] > 0),
+                               count_failure=int(bool(count_reasons)),
+                               timing_failure=int(bool(time_reasons)),
+                               matching_failure=int(bool(count_reasons or time_reasons)),
+                               timing_failed_rules='|'.join(time_reasons),
+                               failed_rules='|'.join(count_reasons + time_reasons)))
+    return checks
+
+
+def score(rows: list[dict[str, str]]) -> dict:
+    """Select three-way clearance cases and retain separate observations.
+
+    Args:
+        rows: All original source events for one purchase-order item.
+    Returns:
+        Selection status, full-trace observations and, for cleared three-way
+        cases, per-clearance checks and a case-level failure summary.
+        Pending and consignment cases have no main matching-failure outcome.
+    Raises:
+        ValueError: If an in-year case lacks exactly one PO creation.
+    Notes:
+        Every original timestamp must fall in 2018 or 2019 UTC. Related
+        postings after clearance are retained and flagged, never excluded.
+        Consignment is an end-of-log observation, not evidence of closure.
+
     >>> steps = [(PO, 1), (GR, 2), (CG, 3), (GR, 4), (IR, 5), (CLEAR, 6)]
     >>> rows = [
-    ...     {'case:Item Category': BEFORE,
-    ...      'concept:name': activity,
-    ...      'time:timestamp': f'2018-01-{day:02d}T00:00:00+00:00',
-    ...      'Cumulative net worth (EUR)': '100'}
+    ...     {'case:Item Category': BEFORE, 'concept:name': activity,
+    ...      'time:timestamp': f'2018-01-{day:02d}T00:00:00+00:00'}
     ...     for activity, day in steps
     ... ]
     >>> result = score(rows)
@@ -111,41 +151,67 @@ def score(rows: list[dict[str, str]]) -> dict:
     ('included', 1, 1)
     >>> result['matching_failure'], result['count_failure']
     (0, 0)
-    >>> score([row for row in rows if row['time:timestamp'] != '2018-01-04T00:00:00+00:00'])['count_failure']
+    >>> score([row for row in rows if row['concept:name'] != CLEAR])['selection']
+    'pending_clearance'
+    >>> score(rows + [{**rows[0], 'concept:name': CG,
+    ...                 'time:timestamp': '2018-01-07T00:00:00+00:00'}])['post_clearance_gr_cancellations']
     1
     """
     category = rows[0]['case:Item Category']
     if category not in CATEGORIES:
         return dict(selection='out_of_scope')
-    # Use the last GR for consignment and the last clearance for three-way items as the candidate endpoint.
-    terminal = GR if category == CONSIGN else CLEAR
-    events = [(r['concept:name'], datetime.fromisoformat(r['time:timestamp']).astimezone(timezone.utc))
-              for r in rows]
-    time_reasons = timing_failures(events, category)
-    timing = dict(timing_failure=int(bool(time_reasons)), timing_failed_rules='|'.join(time_reasons))
-    # Check every source event, including activities after the candidate closure; never trim the case.
+    events = [(row['concept:name'],
+               datetime.fromisoformat(row['time:timestamp']).astimezone(timezone.utc))
+              for row in rows]
+    observed_reasons = timing_failures(events, category)
+    observed = dict(observed_timing_failure=int(bool(observed_reasons)),
+                    observed_timing_failed_rules='|'.join(observed_reasons))
     if any(when.year not in ANALYSIS_YEARS for _, when in events):
-        return dict(selection='outside_year_range', **timing)
-    end = max((when for act, when in events if act == terminal), default=None)
-    # Keep observed timing failures even when a trace cannot enter the closed-case comparison.
-    if end is None:
-        return dict(selection='missing_milestone', **timing)
-    if any(act in POSTINGS and when > end for act, when in events):
-        return dict(selection='posting_after_milestone', **timing)
-    # Subtract cancellations from their corresponding receipt counts before checking the category rules.
-    counts = Counter(act for act, when in events if when <= end)
-    gr = counts[GR] - counts[CG]
-    ir = counts[IR] - counts[CI]
-    tests = {'gr_positive': gr > 0}
-    if category != CONSIGN:
-        tests.update(ir_positive=ir > 0, cleared=counts[CLEAR] > 0, equal_counts=gr == ir)
-    count_failure = not all(tests.values())
+        return dict(selection='outside_year_range', **observed)
+    counts = Counter(activity for activity, _ in events)
     if counts[PO] != 1:
-        raise ValueError('Expected exactly one PO creation at or before closure')
-    # Keep all failed rule names for review but count each failed item only once.
-    reasons = [name for name, passed in tests.items() if not passed] + time_reasons
-    return dict(selection='included', close_utc=end.isoformat(), cancelled=int(counts[CG] > 0), **timing,
-                gr_effective=gr, ir_effective=ir, count_failure=int(count_failure),
-                matching_failure=int(bool(reasons)), failed_rules='|'.join(reasons))
+        raise ValueError('Expected exactly one PO creation in the original case')
+    observed.update(observation_end_utc=max(when for _, when in events).isoformat(),
+                    gr_records_at_end=counts[GR], ir_records_at_end=counts[IR],
+                    gr_effective_at_end=counts[GR] - counts[CG],
+                    ir_effective_at_end=counts[IR] - counts[CI],
+                    observed_cancelled=int(counts[CG] > 0))
+    if category == CONSIGN:
+        has_receipt = bool(counts[GR] or counts[CG])
+        gr_issue = counts[GR] - counts[CG] <= 0
+        status = ('no_receipt_posting' if not has_receipt else
+                  'nonpositive_effective_gr' if gr_issue else 'positive_effective_gr')
+        return dict(selection='consignment_observed', **observed,
+                    gr_observation_status=status,
+                    observed_gr_issue=int(gr_issue) if has_receipt else None,
+                    observed_issue=int(gr_issue or bool(observed_reasons)) if has_receipt else None)
+    checks = clearance_checks(events, category)
+    if not checks:
+        return dict(selection='pending_clearance', **observed)
+    last = checks[-1]
+    end = datetime.fromisoformat(last['clearance_utc'])
+    all_reasons = list(dict.fromkeys(reason for check in checks
+                                    for reason in check['failed_rules'].split('|') if reason))
+    time_reasons = list(dict.fromkeys(reason for check in checks
+                                     for reason in check['timing_failed_rules'].split('|') if reason))
+    failed_checks = [check for check in checks if check['matching_failure']]
+    return dict(selection='included', **observed,
+                last_clearance_utc=end.isoformat(), clearance_count=len(checks),
+                failed_clearances=len(failed_checks),
+                first_failed_clearance_utc=failed_checks[0]['clearance_utc'] if failed_checks else '',
+                cancelled=last['cancelled'],
+                gr_effective=last['gr_effective'], ir_effective=last['ir_effective'],
+                count_failure=int(any(check['count_failure'] for check in checks)),
+                timing_failure=int(any(check['timing_failure'] for check in checks)),
+                matching_failure=int(bool(failed_checks)),
+                last_clearance_failure=last['matching_failure'],
+                timing_failed_rules='|'.join(time_reasons), failed_rules='|'.join(all_reasons),
+                post_clearance_postings=sum(activity in POSTINGS and when > end
+                                            for activity, when in events),
+                post_clearance_gr_cancellations=sum(activity == CG and when > end
+                                                    for activity, when in events),
+                post_clearance_changes=sum(activity in (PRICE, QTY) and when > end
+                                           for activity, when in events),
+                clearance_checks=checks)
 
 

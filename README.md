@@ -18,7 +18,7 @@
 2. Group events by item, retaining counts, timestamps and source rows.
 3. Count complete paths and adjacent activities, then draw four BPI category maps.
 4. Describe Fluxicon's route and calculate activity coverage.
-5. Define matching rules and compare only closed cases whose complete original history falls in 2018–2019.
+5. Keep cases whose complete history falls in 2018-2019, check three-way cases at clearance, and report pending cases and consignment observations separately.
 6. Inspect two original cases to explain the proposed control.
 
 ![BPI & Fluxicon purchasing flows ](visualizations/process_models/bpi_fluxicon_overview.png)
@@ -37,43 +37,47 @@
 
 **Findings**
 
-This section and the hypothesis summary below both use category-weighted overall rates. Rates are calculated within each purchasing category, then combined using the same category proportions for both groups. Category-specific rates are shown in the detailed reports.
+Both main comparisons use the two three-way categories and the same **183,128 cases with an observed clearance**. Rates are calculated within category, then combined using the same category proportions for both groups.
 
-- **H1 — Order changes** Overall weighted rates are **6.44% with changes** and **3.04% without changes**. The category-specific directions differ. [H1 category results](hypotheses/h1_analysis.md)
-- **H2 — GR cancellation** Overall weighted rates are **53.75% with GR cancellation** and **2.83% without it**. Differences are mainly in the three-way categories. [H2 category results](hypotheses/h2_analysis.md)
-- **Business recommendation** Recheck after reversals, apply basic matching before clearance and investigate unresolved differences.
+- **H1 - Order changes:** weighted failure rates are **9.47% with changes** and **4.36% without changes**, a **5.11 percentage-point** difference. Directions still differ by category, so H1 is not consistently supported across both categories. [H1 analysis](hypotheses/h1_analysis.md)
+- **H2 - GR cancellation:** weighted failure rates are **60.42% with cancellation** and **4.53% without it**, a **55.88 percentage-point** difference. The cancellation group is higher in both three-way categories. [H2 analysis](hypotheses/h2_analysis.md)
+- **Separate consignment observations:** 68 of 206 cases with cancellation have a nonpositive effective GR at the end of the recorded trace. These are observed issues, not confirmed final failures. Another 1,032 consignment cases have no receipt posting to assess.
+- **Business recommendation:** review matching after changes and reversals, and retain earlier clearance discrepancies even when later records restore balance.
 
-
-A failure means at least one study matching rule was unmet.   
-Effective receipt counts and timing are defined explicitly. Equal timestamps pass; strict precedence reversals fail.
-Establishing actual payment errors or losses requires supporting documents. Both analyses are exploratory and were defined after prior inspection.
+A failure means at least one study count or timing check was unmet at a recorded clearance. Equal timestamps pass. Counts describe logged events; identifying actual payment errors requires supporting records.
 
 **What the hypotheses check**
 
-Both hypotheses require two independent conditions: **every original event is in 2018 or 2019 UTC**, and **the case meets the closure rules**. A case may span both years. Any event outside the range excludes the whole case; individual events are not cut out. Closure is assessed before matching and does not mean the case passed. The data overview and four process maps still describe the full original log.
+Every original event must be in **2018 or 2019 UTC**. A case may span both years. Any event outside the range excludes the whole case, including events after the last clearance. Individual events are never cut out. The data overview and four process maps still use the full original log.
 
-The shared rules check positive effective receipts, agreement between GR and IR counts, and activity order. Consignment uses its applicable GR checks. Effective counts subtract reversals from postings. A case fails once if any applicable rule is unmet. Closure uses last clearance for three-way items and last GR for consignment, with later-posting exclusions. Tied events count at closure, and later postings cannot erase an earlier timing failure.
+For the main comparisons, a three-way case needs at least one Clear Invoice. Related postings afterward **do not exclude it**. Evaluate the receipt state at every clearance, including tied records. One failed checkpoint makes one failed case. Later corrections do not erase earlier failures, and activities after the last clearance remain separate review flags.
 
-| Hypothesis | Question  | Sample  | Overall weighted finding  |
-|---|---|---|---|
-| H1 | Do changed items fail more often? | 181,311 three-way items |  6.44% vs 3.04% after category weighting, with opposite category directions |
-| H2 |  Do cancelled items fail more often? | 194,686 three-way and consignment items | 53.75% vs 2.83% after category weighting, mainly in three-way items |
+Cases without clearance remain **pending**, with no main pass/fail verdict. Consignment is observed separately through the last recorded event; the last GR is not treated as proof of closure. Neither population is silently treated as passed or pooled into the clearance failure rates.
 
-The weighted differences are **3.40 percentage points for H1** and **50.93 percentage points for H2**.
+| Analysis | Population | Cases | Main finding |
+|---|---|---:|---|
+| H1 | Three-way cases with clearance | 183,128 | 9.47% vs 4.36%; opposite category directions |
+| H2 | The same three-way clearance cases | 183,128 | 60.42% vs 4.53%; higher with cancellation in both categories |
+| Pending | Three-way cases with no recorded clearance | 52,814 | Separate observations; no main failure rate |
+| Consignment | Complete in-year original traces | 14,497 | Separate end-of-log receipt observations |
 
-[ H1 results](hypotheses/h1_analysis.md) · [H2 analysis and cases](hypotheses/h2_analysis.md)
+The [standalone pending analysis](pending_analysis/pending_analysis.md) separates the 52,814 never-cleared three-way cases into **25,302** with missing effective receipts, **643** with positive unequal receipt counts and **26,869** with positive equal receipt counts. It reports source-date coverage and observable case spans independently of H1/H2; no payment deadline is assumed.
+
+Retaining later-posting cases adds **1,817** cases to the three-way comparison. Checking each clearance identifies **2,162** additional failures among previously included cases whose final count state had recovered. The detailed reports explain the assessment-method comparison and its denominators.
+
+[Shared matching rules](hypotheses/matching_rules.md) | [H1 results](hypotheses/h1_analysis.md) | [H2 results and observations](hypotheses/h2_analysis.md)
 
 **Two real case examples**
 
 | Case |  After cancellation | Effective GR / IR at clearance |
 |---|---|---:|
-| 4507001475_00040 |  Replacement GR posted | **1 / 1** |
+| 4507001475_00040 |  Record Goods Receipt posted again | **1 / 1** |
 | 4507024319_00140 |  Delivery indicator changed; no replacement GR recorded | **0 / 1** |
 
 The first restored count matching; the second retained a count mismatch at clearance. The evidence file preserves both complete original traces and row numbers.
 
 
-Cancellation-only review would miss many discrepancies: 4,052 failures in the invoice-before-GR-permitted category had no GR cancellation. Basic matching should cover every applicable item, with reversal prompting an earlier review.
+Cancellation-only review would miss many discrepancies: 6,431 failures in the invoice-before-GR-permitted category had no GR cancellation. Basic matching should cover every applicable item, with reversal prompting an earlier review.
 
 **Run the project**
 
@@ -106,6 +110,7 @@ Run from the repository root, replacing the source directory in the first comman
 .venv/bin/python src/compare_processes.py
 .venv/bin/python hypotheses/run_h1.py
 .venv/bin/python hypotheses/run_h2.py
+.venv/bin/python pending_analysis/run_pending.py
 ~~~
 
 **Project layout**
@@ -118,6 +123,7 @@ Run from the repository root, replacing the source directory in the first comman
 | `results/reference/` | Fluxicon statistics and the two-log coverage table |
 | `hypotheses/` | Shared matching rules, H1/H2 scripts and their explanations |
 | `hypotheses/results/` | H1/H2 case tables, group results and calculation records |
+| `pending_analysis/` | Independent pending-case script, English report and results in its own results/ folder |
 | `reports/` | Data overview and process-map explanations |
 | `visualizations/process_models/` | Generated PNG and SVG figures |
 | `_internal_qa/` | Unit tests and independent result checks |
@@ -131,9 +137,10 @@ Run from the repository root, replacing the source directory in the first comman
 | [discover_processes.py](src/discover_processes.py) |  Discover BPI flows                                | results/discovery/, visualizations/process_models/                                                  |
 | [profile_reference.py](src/profile_reference.py) | Profile Fluxicon                                          | results/reference/  reference_profile.json, activity_profile.csv, variant_summary.csv               |
 | [compare_processes.py](src/compare_processes.py) | Activity coverage and overview                           | stage_coverage.csv, bpi_fluxicon_overview.png                                                       |
-| [matching_rules.py](hypotheses/matching_rules.py) |  Shared year, closure, count and timing rules |  Called by H1/H2                                                                     |
-| [run_h1.py](hypotheses/run_h1.py) |  Test H1                                                    | h1_cases.csv, h1_results.csv, h1_selection.csv, h1_estimates.json                                      |
-| [run_h2.py](hypotheses/run_h2.py) | Test H2 and trace cases                           | h2_cases.csv, h2_results.csv, h2_selection.csv, h2_estimates.csv, h2_case_evidence.csv, h2_run.json |
+| [matching_rules.py](hypotheses/matching_rules.py) |  Shared year selection, clearance checks and receipt observations |  Called by H1/H2                                                                     |
+| [run_h1.py](hypotheses/run_h1.py) |  Test H1                                                    | h1_cases.csv, h1_pending_cases.csv, h1_results.csv, h1_selection.csv, h1_estimates.json                                      |
+| [run_h2.py](hypotheses/run_h2.py) | Test H2 and trace cases                           | h2_cases.csv, h2_results.csv, h2_estimates.csv, h2_clearance_checks.csv, h2_pending_results.csv, h2_consignment_results.csv, h2_selection.csv, h2_case_evidence.csv, h2_run.json |
+| [run_pending.py](pending_analysis/run_pending.py) | Describe three pending receipt states and observable time spans | pending_analysis/results/: three case CSVs, group summaries, source-month counts and pending_run.json |
 
 
 data/ holds source profiles and checks, results/ holds process counts, hypotheses/results/ holds hypothesis outputs, the Markdown reports explain the analysis, and visualizations/ holds figures.
@@ -145,8 +152,10 @@ PYTHONPATH=src:hypotheses .venv/bin/python -m doctest -v src/*.py hypotheses/*.p
 .venv/bin/python -m unittest discover -s _internal_qa -p 'test_*.py'
 .venv/bin/python _internal_qa/check_h1.py
 .venv/bin/python _internal_qa/check_h2.py
+.venv/bin/python -m doctest pending_analysis/run_pending.py
+.venv/bin/python _internal_qa/check_pending.py
 ~~~
 
 Function docstrings describe inputs, outputs and relevant assumptions. Examples beginning with >>> are executable doctests for amount comparisons, timestamp ties, receipt replacement and other behavior. 
 
-Unit tests check timestamps, amounts, identifiers, adjacency counts and precedence cases, including ties and repeated clearances. The other scripts reconcile saved outputs and inspect source traces.
+Unit tests check timestamps, amounts, identifiers, adjacency counts and precedence cases, including ties, repeated clearances, later reversals, pending cases and consignment observations. The other scripts reconcile saved outputs and inspect source traces.

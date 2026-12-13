@@ -1,14 +1,10 @@
-category,selection,cases,timing_fail
+category,selection,cases,observed_timing_issues
 2-way match,out_of_scope,1044,0
-"3-way match, invoice after GR",included,9402,4
-"3-way match, invoice after GR",missing_milestone,5506,0
+"3-way match, invoice after GR",included,9624,7
 "3-way match, invoice after GR",outside_year_range,52,0
-"3-way match, invoice after GR",posting_after_milestone,222,3
-"3-way match, invoice before GR",included,171909,75
-"3-way match, invoice before GR",missing_milestone,47308,0
+"3-way match, invoice after GR",pending_clearance,5506,0
+"3-way match, invoice before GR",included,173504,104
 "3-way match, invoice before GR",outside_year_range,198,2
-"3-way match, invoice before GR",posting_after_milestone,1595,29
-Consignment,included,13375,0
-Consignment,missing_milestone,1032,0
+"3-way match, invoice before GR",pending_clearance,47308,0
+Consignment,consignment_observed,14497,0
 Consignment,outside_year_range,1,0
-Consignment,posting_after_milestone,90,0

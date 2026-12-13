@@ -80,7 +80,7 @@ A closer look at the unusually early dates:
 
 These dates are inconsistent with the surrounding purchasing histories. The log does not identify whether they came from data entry, extraction or another processing step. All these cases are excluded from H1/H2 by the whole-case year condition.
 
-For H1 and H2, a case must satisfy **both** the whole-case year condition and the closure condition. Every original event must be in 2018 or 2019 UTC; cases with any event outside those years are excluded in full. The remaining cases must also meet the [closure rules](../hypotheses/matching_rules.md). H1 includes **181,311** cases and H2 **194,686**. The four process maps continue to use the complete original log.
+For H1 and H2, every original event must be in **2018 or 2019 UTC**; any event outside those years excludes the whole case. Both main comparisons use **183,128 three-way cases with at least one Clear Invoice**, checking the state at every clearance. Related postings afterward do not exclude the case. The **52,814** three-way cases without clearance remain pending, without a main pass/fail label. The **14,497** in-year consignment cases are separate end-of-log observations, not inferred closed cases. See the [assessment rules](../hypotheses/matching_rules.md). The four process maps continue to use the complete original log.
 
 The monetary attribute is Cumulative net worth (EUR). **247,102 cases (about 98.16%)** carry one distinct amount across their events, while **4,632** carry multiple values. There are **40,270 zero-amount events** and no negative-amount events. One amount can accompany multiple records, and price-change events have no separate old/new prices.
 

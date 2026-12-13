@@ -1,7 +1,5 @@
 category,cancelled,cases,flagged,rate,count_fail,timing_fail
-"3-way match, invoice after GR",0,9242,1407,0.15223977494048907,1407,4
-"3-way match, invoice after GR",1,160,120,0.75,120,0
-"3-way match, invoice before GR",0,170985,4052,0.023697985203380414,3981,75
-"3-way match, invoice before GR",1,924,524,0.5670995670995671,524,0
-Consignment,0,13255,0,0.0,0,0
-Consignment,1,120,1,0.008333333333333333,1,0
+"3-way match, invoice after GR",0,9429,1794,0.19026407890550429,1794,5
+"3-way match, invoice after GR",1,195,159,0.8153846153846154,159,0
+"3-way match, invoice before GR",0,172525,6431,0.03727575713664686,6431,76
+"3-way match, invoice before GR",1,979,580,0.59244126659857,580,0

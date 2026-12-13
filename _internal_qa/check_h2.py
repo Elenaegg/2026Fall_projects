@@ -1,4 +1,4 @@
-"""Reconcile H2 denominators and independently inspect selected source traces."""
+"""Independently reconcile H2 clearance results, selection and observations."""
 import csv
 import math
 from collections import Counter, defaultdict
@@ -10,89 +10,127 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'hypotheses/results'
-source = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining/BPI_2019.csv')
-#  Check that one row per source item accounts for the entire CSV without gaps.
-
+SOURCE = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining/BPI_2019.csv')
 cases = pd.read_csv(OUT / 'h2_cases.csv', low_memory=False)
 cells = pd.read_csv(OUT / 'h2_results.csv')
-assert cases.case_id.is_unique and cases.first_row.iloc[0] == 2
-assert (cases.first_row.iloc[1:].to_numpy() == cases.last_row.iloc[:-1].to_numpy()+1).all()
-assert cases.last_row.iloc[-1] == 1595924
-# Reconcile the eligible denominator and count/timing outcomes.
-
+checkpoints = pd.read_csv(OUT / 'h2_clearance_checks.csv')
 selected = cases[cases.selection == 'included']
+pending = cases[cases.selection == 'pending_clearance']
+consignment = cases[cases.selection == 'consignment_observed']
+assert cases.case_id.is_unique and len(cases) == 251734
+assert cases.first_row.iloc[0] == 2 and cases.last_row.iloc[-1] == 1595924
+assert (cases.first_row.iloc[1:].to_numpy() == cases.last_row.iloc[:-1].to_numpy() + 1).all()
 assert len(selected) == cells.cases.sum()
-assert (selected.matching_failure == ((selected.count_failure == 1) | (selected.timing_failure == 1)).astype(int)).all()
-# Compare each cancellation group's case count and failure count with the reported cell.
-
+assert set(selected.category) == {'3-way match, invoice before GR', '3-way match, invoice after GR'}
+assert pending.matching_failure.isna().all() and consignment.matching_failure.isna().all()
+assert selected.matching_failure.eq(((selected.count_failure == 1) | (selected.timing_failure == 1)).astype(int)).all()
 for (category, flag), group in selected.groupby(['category', 'cancelled']):
-    row = cells[(cells.category == category) & (cells.cancelled == flag)].iloc[0]
-    assert (len(group), group.matching_failure.sum()) == (row.cases, row.flagged)
-# Select up to two items per category, cancellation group and matching outcome for source review.
-examples = selected.groupby(['category', 'cancelled', 'matching_failure', 'timing_failure']).head(2).set_index('case_id')
+    cell = cells[(cells.category == category) & (cells.cancelled == flag)].iloc[0]
+    assert (len(group), group.matching_failure.sum()) == (cell.cases, cell.flagged)
+assert not checkpoints.duplicated(['case_id', 'clearance_number']).any()
+assert set(checkpoints.case_id) == set(selected.case_id)
+assert len(checkpoints) == selected.clearance_count.sum()
+for column in ('matching_failure', 'count_failure', 'timing_failure'):
+    expected = checkpoints.groupby('case_id')[column].max()
+    actual = selected.set_index('case_id').loc[expected.index, column]
+    assert actual.eq(expected).all(), column
+failed_counts = checkpoints.groupby('case_id').matching_failure.sum()
+assert selected.set_index('case_id').loc[failed_counts.index, 'failed_clearances'].eq(failed_counts).all()
+last = checkpoints.groupby('case_id').tail(1).set_index('case_id')
+for column in ('gr_effective', 'ir_effective'):
+    assert selected.set_index('case_id').loc[last.index, column].eq(last[column]).all()
+
+examples = pd.concat([
+    selected.groupby(['category', 'cancelled', 'matching_failure', 'timing_failure']).head(2),
+    selected[(selected.matching_failure == 1) & (selected.last_clearance_failure == 0)].head(3),
+    selected[selected.post_clearance_postings > 0].head(3),
+    pending.groupby(['category', 'observed_cancelled']).head(1),
+    consignment.groupby(['observed_cancelled', 'gr_observation_status']).head(1),
+]).drop_duplicates('case_id').set_index('case_id')
+example_ids = set(examples.index)
+saved = cases.set_index('case_id')[['category', 'selection', 'first_row', 'last_row']].to_dict('index')
 traces = defaultdict(list)
-indexed = cases.set_index('case_id')
-postings = {'Record Goods Receipt', 'Record Invoice Receipt', 'Cancel Goods Receipt',
-            'Cancel Invoice Receipt', 'Record Subsequent Invoice', 'Cancel Subsequent Invoice',
-            'Delete Purchase Order Item', 'Reactivate Purchase Order Item'}
-with source.open(newline='', encoding='utf-8') as stream:
+expected_checkpoints = 0
+with SOURCE.open(newline='', encoding='utf-8') as stream:
     for cid, group in groupby(enumerate(csv.DictReader(stream), 2),
                               key=lambda pair: pair[1]['case:concept:name']):
         records = list(group)
-        trace = [(number, record['concept:name'],
-                  datetime.fromisoformat(record['time:timestamp']).astimezone(timezone.utc))
-                 for number, record in records]
-        saved = indexed.loc[cid]
-        assert (trace[0][0], trace[-1][0]) == (saved.first_row, saved.last_row)
-        # Independently check both inclusion conditions against every original case.
-        if saved.category == '2-way match':
+        trace = [(number, row['concept:name'],
+                  datetime.fromisoformat(row['time:timestamp']).astimezone(timezone.utc))
+                 for number, row in records]
+        row = saved[cid]
+        assert (trace[0][0], trace[-1][0]) == (row['first_row'], row['last_row'])
+        if row['category'] == '2-way match':
             expected = 'out_of_scope'
         elif any(time.year not in (2018, 2019) for _, _, time in trace):
             expected = 'outside_year_range'
+        elif row['category'] == 'Consignment':
+            expected = 'consignment_observed'
         else:
-            terminal = 'Record Goods Receipt' if saved.category == 'Consignment' else 'Clear Invoice'
-            end = max((time for _, act, time in trace if act == terminal), default=None)
-            expected = ('missing_milestone' if end is None else
-                        'posting_after_milestone' if any(act in postings and time > end
-                                                         for _, act, time in trace) else 'included')
-        assert saved.selection == expected, cid
-        if cid in examples.index:
+            clearances = sum(act == 'Clear Invoice' for _, act, _ in trace)
+            expected = 'included' if clearances else 'pending_clearance'
+            expected_checkpoints += clearances
+        assert row['selection'] == expected, cid
+        if cid in example_ids:
             traces[cid] = trace
-# Reconstruct closure time, prior cancellation and net receipt counts from those original events.
+assert expected_checkpoints == len(checkpoints)
 for cid, row in examples.iterrows():
     trace = traces[cid]
-    terminal = 'Record Goods Receipt' if row.category == 'Consignment' else 'Clear Invoice'
-    end = max(time for _, act, time in trace if act == terminal)
-    counts = Counter(act for _, act, time in trace if time <= end)
-    gr = counts['Record Goods Receipt'] - counts['Cancel Goods Receipt']
-    ir = counts['Record Invoice Receipt'] - counts['Cancel Invoice Receipt']
-    failed = gr <= 0 or (row.category != 'Consignment' and (ir <= 0 or ir != gr))
-    assert (trace[0][0], trace[-1][0], end.isoformat()) == (row.first_row, row.last_row, row.close_utc)
-    assert row.cancelled == any(act == 'Cancel Goods Receipt' and time <= end for _, act, time in trace)
-    first = {}
-    for _, activity, time in trace:
-        first[activity] = min(first.get(activity, time), time)
-    pairs = [('Record Goods Receipt', 'Create Purchase Order Item')]
-    if row.category != 'Consignment':
-        pairs.extend([('Record Invoice Receipt', 'Create Purchase Order Item'),
-                      ('Clear Invoice', 'Record Goods Receipt'),
-                      ('Clear Invoice', 'Record Invoice Receipt')])
-        if row.category == '3-way match, invoice after GR':
-            pairs.append(('Record Invoice Receipt', 'Record Goods Receipt'))
-    timing = any(first[a] < first[b] for a, b in pairs if a in first and b in first)
-    assert int(timing) == row.timing_failure
-    assert (gr, ir, failed) == (row.gr_effective, row.ir_effective, row.count_failure)
-    assert row.matching_failure == int(failed or timing)
-print(f'Checked {len(cases)} unique items, {len(selected)} eligible, {len(examples)} original traces.')
+    counts_at_end = Counter(act for _, act, _ in trace)
+    gr_end = counts_at_end['Record Goods Receipt'] - counts_at_end['Cancel Goods Receipt']
+    ir_end = counts_at_end['Record Invoice Receipt'] - counts_at_end['Cancel Invoice Receipt']
+    assert (gr_end, ir_end) == (row.gr_effective_at_end, row.ir_effective_at_end)
+    if row.selection == 'included':
+        source_times = sorted(time for _, act, time in trace if act == 'Clear Invoice')
+        stored = checkpoints[checkpoints.case_id == cid].sort_values('clearance_number')
+        assert len(source_times) == len(stored)
+        for clear, (_, check) in zip(source_times, stored.iterrows()):
+            counts = Counter(act for _, act, time in trace if time <= clear)
+            gr = counts['Record Goods Receipt'] - counts['Cancel Goods Receipt']
+            ir = counts['Record Invoice Receipt'] - counts['Cancel Invoice Receipt']
+            failed = counts['Create Purchase Order Item'] != 1 or gr <= 0 or ir <= 0 or gr != ir
+            first = {}
+            for _, act, time in trace:
+                if time <= clear:
+                    first[act] = min(first.get(act, time), time)
+            pairs = [('Record Goods Receipt', 'Create Purchase Order Item'),
+                     ('Record Invoice Receipt', 'Create Purchase Order Item'),
+                     ('Clear Invoice', 'Record Goods Receipt'),
+                     ('Clear Invoice', 'Record Invoice Receipt')]
+            if row.category == '3-way match, invoice after GR':
+                pairs.append(('Record Invoice Receipt', 'Record Goods Receipt'))
+            timing = any(first[a] < first[b] for a, b in pairs if a in first and b in first)
+            assert (clear.isoformat(), gr, ir, failed, timing, failed or timing) == (
+                check.clearance_utc, check.gr_effective, check.ir_effective,
+                check.count_failure, check.timing_failure, check.matching_failure)
+        end = source_times[-1]
+        assert row.cancelled == any(act == 'Cancel Goods Receipt' and time <= end
+                                    for _, act, time in trace)
+        assert row.post_clearance_gr_cancellations == sum(act == 'Cancel Goods Receipt' and time > end
+                                                         for _, act, time in trace)
+    elif row.selection == 'consignment_observed':
+        has_posting = bool(counts_at_end['Record Goods Receipt'] or counts_at_end['Cancel Goods Receipt'])
+        assert row.observed_cancelled == (counts_at_end['Cancel Goods Receipt'] > 0)
+        if has_posting:
+            assert row.observed_gr_issue == (gr_end <= 0)
+        else:
+            assert row.gr_observation_status == 'no_receipt_posting' and pd.isna(row.observed_issue)
 
-# Independently reproduce category-weighted rates from the saved case table.
+observations = pd.read_csv(OUT / 'h2_consignment_results.csv')
+for cancelled, group in consignment.groupby('observed_cancelled'):
+    cell = observations[observations.cancelled == cancelled].iloc[0]
+    screened = group[group.gr_observation_status != 'no_receipt_posting']
+    assert (cell.cases, cell.screened_cases, cell.observed_issues) == (
+        len(group), len(screened), screened.observed_issue.sum())
+    assert math.isclose(cell.observed_issue_rate, screened.observed_issue.mean(), abs_tol=1e-12)
 weights = selected.category.value_counts(normalize=True)
-rates = []
-for flag in (0, 1):
-    rates.append(sum(weight * selected[(selected.category == category) &
-                                      (selected.cancelled == flag)].matching_failure.mean()
-                     for category, weight in weights.items()))
+rates = [sum(weight * selected[(selected.category == category) &
+                              (selected.cancelled == flag)].matching_failure.mean()
+             for category, weight in weights.items()) for flag in (0, 1)]
 estimate = pd.read_csv(OUT / 'h2_estimates.csv').iloc[0]
 assert math.isclose(rates[0], estimate.no_cancel_rate, abs_tol=1e-12)
 assert math.isclose(rates[1], estimate.cancel_rate, abs_tol=1e-12)
-assert math.isclose(rates[1]-rates[0], estimate.difference, abs_tol=1e-12)
+assert math.isclose(rates[1] - rates[0], estimate.difference, abs_tol=1e-12)
+print(f'H2 checked: {len(cases)} source cases, {len(selected)} cleared, '
+      f'{len(checkpoints)} clearances, {len(pending)} pending, '
+      f'{len(consignment)} consignment observations, {len(examples)} source traces.')

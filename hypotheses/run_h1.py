@@ -1,4 +1,4 @@
-"""Test whether order changes are associated with final matching-rule failure."""
+"""Compare order-change groups using matching checks at every clearance."""
 import argparse
 import csv
 import json
@@ -12,21 +12,21 @@ import pandas as pd
 from matching_rules import AFTER, BEFORE, ANALYSIS_YEARS, DEFAULT_SOURCE, HERE, ROOT, PO, PRICE, QTY, score, digest
 
 
-#  Changes from PO creation through observed closure define the exposure, including ties.
-def extract(source: Path) -> tuple[pd.DataFrame, Counter, dict]:
-    """Build the included H1 cohort from source traces.
+# Changes from PO creation through the last clearance define exposure.
+def extract(source: Path) -> tuple[pd.DataFrame, pd.DataFrame, Counter, dict]:
+    """Build the cleared H1 cohort and retain cases without clearance.
     
     Args:
         source: XES-aligned BPI CSV in validated source order.
     Returns:
-        Included cases, selection counts by category and reason, and source
-        totals.
+        Included cases, pending cases, selection counts and source totals.
     Notes:
-        Requires all source events in the shared analysis years and observable
-        closure. Price/quantity changes from PO creation
-        through closure define exposure; tied changes are included.
+        Every original event must be in the analysis years. Main cases need
+        a Clear Invoice, with no exclusion for later postings. Pending-case
+        change fields describe the observed trace and are not main exposures.
     """
     records = []
+    pending = []
     selection = Counter()
     totals = Counter()
     with source.open(newline='', encoding='utf-8') as stream:
@@ -41,23 +41,30 @@ def extract(source: Path) -> tuple[pd.DataFrame, Counter, dict]:
                 selection[category, 'out_of_scope'] += 1
                 continue
             result = score(rows)
-            if result['selection'] != 'included':
-                selection[category, result['selection']] += 1
+            result.pop('clearance_checks', None)
+            selection[category, result['selection']] += 1
+            if result['selection'] not in ('included', 'pending_clearance'):
                 continue
-            close = datetime.fromisoformat(result['close_utc'])
             po = min(datetime.fromisoformat(row['time:timestamp'])
                      for row in rows if row['concept:name'] == PO)
             changes = [(datetime.fromisoformat(row['time:timestamp']), number, row['concept:name'])
                        for number, row in numbered if row['concept:name'] in (PRICE, QTY)]
-            prior = sorted(change for change in changes if po <= change[0] <= close)
-            selection[category, 'included'] += 1
+            end = datetime.fromisoformat(result.get('last_clearance_utc', result['observation_end_utc']))
+            prior = sorted(change for change in changes if po <= change[0] <= end)
             base = dict(case_id=cid, document=rows[0]['case:Purchasing Document'], category=category,
-                        source_first=numbered[0][0], source_last=numbered[-1][0],
+                        source_first=numbered[0][0], source_last=numbered[-1][0])
+            if result['selection'] == 'pending_clearance':
+                pending.append({**base, **result,
+                                'observed_changed': int(bool(prior)),
+                                'observed_price_changed': int(any(c[2] == PRICE for c in prior)),
+                                'observed_quantity_changed': int(any(c[2] == QTY for c in prior))})
+                continue
+            base.update(
                         changed=int(bool(prior)), price_changed=int(any(c[2] == PRICE for c in prior)),
                         quantity_changed=int(any(c[2] == QTY for c in prior)),
                         change_row=prior[0][1] if prior else None)
             records.append({**base, **result})
-    return pd.DataFrame(records), selection, dict(totals)
+    return pd.DataFrame(records), pd.DataFrame(pending), selection, dict(totals)
 
 
 # Give both groups the same category weights.
@@ -88,7 +95,7 @@ def main() -> None:
     
     Returns:
         None. Writes h1_cases.csv, h1_results.csv, h1_selection.csv and
-        h1_estimates.json to the requested output directory.
+        h1_pending_cases.csv and h1_estimates.json to the output directory.
     Raises:
         ValueError: If the source signature differs from the CP1 manifest.
     Notes:
@@ -102,10 +109,9 @@ def main() -> None:
     manifest = pd.read_csv(ROOT / 'data/source_manifest.csv').set_index('file')
     if signature != manifest.loc['BPI_2019.csv', 'sha256']:
         raise ValueError('Source checksum differs from CP1')
-    frame, selection, totals = extract(args.source)
+    frame, pending, selection, totals = extract(args.source)
     assert frame.case_id.is_unique and sum(selection.values()) == totals['source_cases']
-    # One case counts once even if several rules failed. Keep count-only failures visible.
-    # 一个项目失败多条也只计一次，并单列仅凭次数即可确定的未通过数。
+    # A case counts once if any clearance failed, regardless of later corrections.
     results = []
     for (category, changed), group in frame.groupby(['category', 'changed']):
         results.append(dict(category=category, changed=changed, cases=len(group),
@@ -116,12 +122,15 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     frame['change_row'] = frame.change_row.astype('Int64')
     frame.to_csv(args.out / 'h1_cases.csv', index=False)
+    pending.to_csv(args.out / 'h1_pending_cases.csv', index=False)
     pd.DataFrame(results).to_csv(args.out / 'h1_results.csv', index=False)
     pd.DataFrame([dict(category=c, selection=s, cases=n) for (c, s), n in selection.items()]).to_csv(
         args.out / 'h1_selection.csv', index=False)
     metadata = dict(spec_sha256=digest(HERE / 'h1_analysis.md'), source_sha256=signature,
                     analysis_years=list(ANALYSIS_YEARS), year_filter='all_original_events',
-                    closure_required=True, matching_checks=['effective_counts', 'timing'],
+                    clearance_required=True, later_postings_excluded=False,
+                    assessment='each_clearance', pending_cases=len(pending),
+                    matching_checks=['effective_counts', 'timing'],
                     **totals, h1=estimates)
     (args.out / 'h1_estimates.json').write_text(json.dumps(metadata, indent=2) + '\n')
     print(json.dumps(metadata, indent=2))

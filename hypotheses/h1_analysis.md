@@ -1,42 +1,64 @@
-# H1: Order changes and matching
+# H1: Order changes and matching at clearance
 
-**Conclusion: the relationship between order changes and matching failures depends on the purchasing category.** Changed items fail more often in the invoice-before-GR-permitted category and less often in invoice-after-GR.
+**Conclusion: the relationship depends on the purchasing category.** Changed cases fail more often in invoice-before-GR-permitted and slightly less often in invoice-after-GR. H1 is not consistently supported across both categories.
 
 **1. Question and groups**
 
-Among closed three-way items whose complete event history falls in 2018–2019, is the final matching failure rate higher for items with a price or quantity change?
+Among three-way cases with an observed clearance and all original events in 2018-2019, do cases with a price or quantity change fail the matching checks more often?
 
-- **H0:** the category-weighted changed-minus-unchanged failure-rate difference is ≤ 0.
-- **HA:** that difference is > 0.
+- **H0:** Changed cases do not have a higher category-weighted failure rate.
+- **HA:** Changed cases have a higher category-weighted failure rate.
 
-An item belongs to the changed group if Change Price or Change Quantity occurs from PO creation through closure, including equal timestamps. Both activities in the same item still count as one changed item. Later changes are outside this exposure period, but their timestamps still count when checking the whole-case year condition.
+Change Price or Change Quantity from PO creation through the last Clear Invoice defines the changed group, including ties. Both activities in one case still count as one changed case. Changes may occur after an earlier failed clearance. Changes after the last clearance are retained separately and still count when checking the whole-case year condition.
 
 **2. Scope and selection**
 
-Every original event must fall in 2018 or 2019 UTC, **and** the case must meet the [closure rules](matching_rules.md). Cases can span both years. Events are never individually removed to create an eligible case. H1 uses only the two three-way categories. Closure is checked before matching results are classified; matching failures remain in the comparison.
+Every original event must be in 2018 or 2019 UTC. Include a three-way case if it contains at least one Clear Invoice; do not exclude it for later related postings. Cases without clearance are retained separately with no main matching verdict. See the shared [matching rules](matching_rules.md).
 
-Counts reconcile to all **251,734** source cases. Reasons are assigned in category, year, then closure order. The included sample contains **181,311 items from 52,141 purchase orders**, with **19,348 changed items (10.67%)** and **161,963 unchanged items**.
+| Selection result | Cases |
+|---|---:|
+| Outside the two three-way categories | 15,542 |
+| At least one original event outside 2018-2019 | 250 |
+| No observed Clear Invoice; retained as pending | 52,814 |
+| Included in the clearance comparison | 183,128 |
+
+The main sample contains **183,128 cases from 52,906 purchase documents**, including **19,844 changed cases** and **163,284 unchanged cases**. These are observed clearance cases, not cases proven to be fully closed. The rates do not describe all purchase items.
 
 **3. Results by purchasing category**
 
 | Item Category | Unchanged: failed / cases | Changed: failed / cases |
 |---|---:|---:|
-| Invoice before GR permitted | **2.23%** (3,436 / 154,061) | **6.39%** (1,140 / 17,848) |
-| Invoice after GR | **17.91%** (1,415 / 7,902) | **7.47%** (112 / 1,500) |
+| Invoice before GR permitted | **3.46%** (5,376 / 155,231) | **8.95%** (1,635 / 18,273) |
+| Invoice after GR | **20.56%** (1,656 / 8,053) | **18.91%** (297 / 1,571) |
 
-Item Category is the original business classification. The category permitting invoice-first behavior also contains items that actually received goods first.
+Item Category is the original business classification. The category permitting invoice-first behavior also contains cases that actually received goods first.
 
-**4. Conclusion**
+**4. How the comparison works**
 
-**H1 is not consistently supported across purchasing categories.** Changed cases have a higher failure rate when invoices are permitted before GR (**6.39% vs 2.23%**), but a lower rate in the invoice-after-GR category (**7.47% vs 17.91%**).
+Check effective counts and timing at every clearance, using only events at or before that timestamp. Equal timestamps pass. One or more failed checkpoints make one failed case, even if later records restore matching. Across the main sample, **8,964 cases** fail at least one checkpoint.
 
-Businesses should review order changes according to the purchasing category and check whether receipt records still match before invoice clearance.  
+Compare changed and unchanged cases within each category, then combine the rates using the same category proportions for both groups. The weighted rates are **9.47% changed** and **4.36% unchanged**, a difference of **5.11 percentage points**.
 
-**5. Files**
+**5. Effect of the assessment method**
 
-- [h1_cases.csv](results/h1_cases.csv): one row per included item, with change flags, matching results and original row ranges.
+| Method | Cases | Changed | Unchanged | Difference, percentage points |
+|---|---:|---:|---:|---:|
+| Strict endpoint restriction; counts at last clearance | 181,311 | 6.44% | 3.04% | +3.40 |
+| Retain later postings; check every clearance | 183,128 | 9.47% | 4.36% | +5.11 |
+
+Retaining later-posting cases adds **1,817 cases**, of which **699** fail a clearance check. Checking every clearance also identifies **2,162** failures among cases already in the endpoint-restricted sample: their last-clearance count state had recovered, but an earlier clearance failed. These two changes explain the increase; it is not solely an effect of adding cases.
+
+**6. Business conclusion**
+
+Review order changes according to the purchasing category. Check the receipt state when clearing an invoice, and retain earlier discrepancies for review even if later records restore balance. The opposite category directions remain, so a general statement that all changed orders fail more often is not supported.
+
+**7. Files**
+
+- [h1_cases.csv](results/h1_cases.csv): one row per main case, with change flags, checkpoint summaries and later-activity flags.
+- [h1_pending_cases.csv](results/h1_pending_cases.csv): in-year three-way cases without clearance, with observations and no main pass/fail outcome.
 - [h1_results.csv](results/h1_results.csv): category and change-group totals.
-- [h1_selection.csv](results/h1_selection.csv): included and excluded case counts.
-- [h1_estimates.json](results/h1_estimates.json): weighted rates, their difference and analysis-year settings.
+- [h1_selection.csv](results/h1_selection.csv): counts for every source category and selection result.
+- [h1_estimates.json](results/h1_estimates.json): weighted results and year/assessment settings.
+- [h2_clearance_checks.csv](results/h2_clearance_checks.csv): the shared per-clearance evidence for the same main cohort.
 
-Generated from the original CSV by [run_h1.py](run_h1.py), using [matching_rules.py](matching_rules.py).
+Generated by [run_h1.py](run_h1.py), using [matching_rules.py](matching_rules.py).

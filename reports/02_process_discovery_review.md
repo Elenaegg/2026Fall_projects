@@ -2,7 +2,7 @@
 
 
 Grouping each case's activity sequence shows which routes are common.   
-This report introduces the BPI and Fluxicon paths, then shows the four BPI category maps. These maps use the full original log. The whole-case 2018–2019 and closure restrictions apply to H1/H2 only.
+This report introduces the BPI and Fluxicon paths, then shows the four BPI category maps. These maps use the full original log. The whole-case 2018-2019 restriction and clearance-based main comparison apply to H1/H2 only. Pending cases and consignment are reported separately; related postings after clearance do not remove cases.
 
 **1. The two dataset observed flows**
 
