@@ -12,18 +12,11 @@ import pandas as pd
 from matching_rules import AFTER, BEFORE, ANALYSIS_YEARS, DEFAULT_SOURCE, HERE, ROOT, PO, PRICE, QTY, score, digest
 
 
-# Changes from PO creation through the last clearance define exposure.
 def extract(source: Path) -> tuple[pd.DataFrame, pd.DataFrame, Counter, dict]:
-    """Build the cleared H1 cohort and retain cases without clearance.
-    
-    Args:
-        source: XES-aligned BPI CSV in validated source order.
-    Returns:
-        Included cases, pending cases, selection counts and source totals.
-    Notes:
-        Every original event must be in the analysis years. Main cases need
-        a Clear Invoice, with no exclusion for later postings. Pending-case
-        change fields describe the observed trace and are not main exposures.
+    """Read source and return cleared cases, pending cases, selection counts and totals.
+
+    Measure changes from PO creation through the last clearance, or through the
+    last event for pending cases. Keep all original events for the year condition.
     """
     records = []
     pending = []
@@ -67,18 +60,10 @@ def extract(source: Path) -> tuple[pd.DataFrame, pd.DataFrame, Counter, dict]:
     return pd.DataFrame(records), pd.DataFrame(pending), selection, dict(totals)
 
 
-# Give both groups the same category weights.
 def estimate_h1(frame: pd.DataFrame, outcome: str) -> dict:
-    """Compare change groups using identical purchasing-category weights.
-    
-    Args:
-        frame: Included cases with category, changed, document and outcome.
-        outcome: Binary failure column to compare.
-    Returns:
-        Group rates, case/order totals and a changed-minus-unchanged difference.
-        Differences use percentage points; rates use fractions.
-    Notes:
-        Both change groups must be present in each category.
+    """Return outcome rates using the same category weights for both change groups.
+
+    Require both groups in every category; report the difference in percentage points.
     """
     groups = frame.groupby(['category', 'changed'])[outcome].mean()
     weights = frame.category.value_counts(normalize=True)
@@ -91,15 +76,9 @@ def estimate_h1(frame: pd.DataFrame, outcome: str) -> dict:
 
 
 def main() -> None:
-    """Run H1 from command-line source/output paths and save its results.
-    
-    Returns:
-        None. Writes h1_cases.csv, h1_results.csv, h1_selection.csv and
-        h1_pending_cases.csv and h1_estimates.json to the output directory.
-    Raises:
-        ValueError: If the source signature differs from the CP1 manifest.
-    Notes:
-        Reports the shared count/timing rules on the included source traces.
+    """Read the configured source and write H1 case tables, groups and metadata.
+
+    Reject a source checksum that differs from data/source_manifest.csv.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=DEFAULT_SOURCE)
@@ -111,7 +90,6 @@ def main() -> None:
         raise ValueError('Source checksum differs from CP1')
     frame, pending, selection, totals = extract(args.source)
     assert frame.case_id.is_unique and sum(selection.values()) == totals['source_cases']
-    # A case counts once if any clearance failed, regardless of later corrections.
     results = []
     for (category, changed), group in frame.groupby(['category', 'changed']):
         results.append(dict(category=category, changed=changed, cases=len(group),

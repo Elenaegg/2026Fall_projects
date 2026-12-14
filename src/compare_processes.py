@@ -3,6 +3,7 @@ import csv
 import json
 from collections import Counter
 from pathlib import Path
+from validate_data import write_csv
 
 import matplotlib
 matplotlib.use("Agg")
@@ -30,16 +31,7 @@ STAGES = {
 
 
 def read_variants(dataset: str) -> Counter:
-    """Load a dataset's complete sequences and their case frequencies.
-    
-    Args:
-        dataset: BPI or FLUX, as defined by this module.
-    Returns:
-        A counter mapping activity tuples to their total case frequencies.
-    Notes:
-        Reads the existing variant table; matching BPI sequences from
-        different purchasing categories are combined for this overview.
-    """
+    """Return activity-sequence counts for BPI or FLUX, combining matching BPI variants."""
     path = ROOT / "results/discovery/variant_summary.csv" if dataset == BPI else OUT / "variant_summary.csv"
     counts = Counter()
     with path.open(newline="") as stream:
@@ -49,14 +41,7 @@ def read_variants(dataset: str) -> Counter:
 
 
 def draw() -> None:
-    """Save the side-by-side purchasing overview.
-    
-    Returns:
-        None. Writes bpi_fluxicon_overview.png under visualizations/process_models.
-    Notes:
-        Labels are authored summaries of leading observed traces.
-        Optional events are listed separately from the displayed route.
-    """
+    """Save the two-log overview PNG using the authored milestone labels."""
     # Show the order of selected milestones on the leading traces; footnotes describe other observed paths.
     panels = [
         ("BPI 2019", "Leading trace in both three-way categories", "#145979",
@@ -90,15 +75,9 @@ def draw() -> None:
 
 
 def main() -> None:
-    """Calculate mapped activity coverage and draw the two-log overview.
-    
-    Returns:
-        None. Writes stage_coverage.csv and the overview image.
-    Raises:
-        ValueError: If a mapped activity is absent from its source vocabulary.
-    Notes:
-        Each case counts once per mapped stage. Each dataset uses its own
-        denominator, and an unmapped stage is left blank.
+    """Write case coverage for each mapped stage and draw the two-log overview.
+
+    Count each case once per stage; reject activity names absent from the source.
     """
     rows = []
     for i, dataset in enumerate((BPI, FLUX)):
@@ -114,10 +93,7 @@ def main() -> None:
             rows.append(dict(dataset=dataset, stage=stage, source_activities=" | ".join(mapping[i]),
                              all_cases=total, cases_with_event=covered if activities else None,
                              fraction=covered/total if activities else None))
-    with (OUT / "stage_coverage.csv").open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
-        writer.writeheader()
-        writer.writerows(rows)
+    write_csv(OUT / "stage_coverage.csv", rows)
     draw()
 
 

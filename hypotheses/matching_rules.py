@@ -20,15 +20,8 @@ CI = 'Cancel Invoice Receipt'
 PRICE = 'Change Price'
 QTY = 'Change Quantity'
 
-#  Both hypotheses use the same source signature and the same item-level rule evaluation.
 def digest(path: Path) -> str:
-    """Calculate a file's SHA-256 signature without loading the whole file.
-    
-    Args:
-        path: Existing readable file.
-    Returns:
-        A hexadecimal signature identifying the file contents.
-    """
+    """Return the SHA-256 of path, reading the file in blocks."""
     result = hashlib.sha256()
     with path.open('rb') as stream:
         for block in iter(lambda: stream.read(2**20), b''):
@@ -43,18 +36,11 @@ POSTINGS = {GR, IR, CG, CI} | SUB | REOPEN
 
 # Only strict reversals fail. A simultaneous prerequisite counts as already recorded.
 def timing_failures(events: list, category: str) -> list[str]:
-    """Identify strict project-level reversals of the required activity order.
-    
-    Args:
-        events: Tuples of activity name and parsed datetime.
-        category: Purchasing category determining applicable precedence rules.
-    Returns:
-        Failed T1-T5 rule names, in rule order. Missing activities are left
-        to count checks. Equal timestamps pass.
-    Notes:
-        First occurrences establish prerequisite presence for every clearance.
-        Later corrections cannot erase an earlier observed timing failure.
-    
+    """Return failed timing-rule names for activity/datetime pairs in events.
+
+    Apply the category-specific rules to first occurrences. Ties pass; missing
+    receipts are handled by the count checks.
+
     >>> early = datetime.fromisoformat('2018-01-01T00:00:00+00:00')
     >>> later = datetime.fromisoformat('2018-01-02T00:00:00+00:00')
     >>> timing_failures([(PO, early), (GR, early), (IR, early), (CLEAR, early)], AFTER)
@@ -79,27 +65,20 @@ def timing_failures(events: list, category: str) -> list[str]:
             if later in first and prerequisite in first and first[later] < first[prerequisite]]
 
 
-# Evaluate every three-way clearance using the receipt state available then.
 def clearance_checks(events: list, category: str) -> list[dict]:
-    """Check the receipt state at every three-way clearance timestamp.
+    """Return count and timing checks for every clearance in events.
 
-    Args:
-        events: Activity/datetime pairs for one complete original case.
-        category: One of the two three-way purchasing categories.
-    Returns:
-        One record per Clear Invoice event, with effective counts and failures.
-        All events tied with a clearance are included, regardless of row order.
-    Notes:
-        Later receipts cannot repair an earlier failed checkpoint. Events after
-        the last clearance do not change the already observed clearance result.
+    Use all records at the same timestamp before checking. Later receipts cannot
+    repair an earlier failed checkpoint.
     """
     checks = []
     counts = Counter()
-    prefix = []
+    first = {}
     for when, batch in groupby(sorted(events, key=lambda event: event[1]),
                                key=lambda event: event[1]):
         simultaneous = list(batch)
-        prefix.extend(simultaneous)
+        for activity, timestamp in simultaneous:
+            first.setdefault(activity, timestamp)
         counts.update(activity for activity, _ in simultaneous)
         clearances = sum(activity == CLEAR for activity, _ in simultaneous)
         if not clearances:
@@ -110,7 +89,7 @@ def clearance_checks(events: list, category: str) -> list[dict]:
                  'gr_positive': gr > 0, 'ir_positive': ir > 0,
                  'equal_counts': gr == ir}
         count_reasons = [name for name, passed in tests.items() if not passed]
-        time_reasons = timing_failures(prefix, category)
+        time_reasons = timing_failures(list(first.items()), category)
         for _ in range(clearances):
             checks.append(dict(clearance_number=len(checks) + 1,
                                clearance_utc=when.isoformat(),
@@ -125,20 +104,10 @@ def clearance_checks(events: list, category: str) -> list[dict]:
 
 
 def score(rows: list[dict[str, str]]) -> dict:
-    """Select three-way clearance cases and retain separate observations.
+    """Return selection, receipt observations and clearance results for one original case.
 
-    Args:
-        rows: All original source events for one purchase-order item.
-    Returns:
-        Selection status, full-trace observations and, for cleared three-way
-        cases, per-clearance checks and a case-level failure summary.
-        Pending and consignment cases have no main matching-failure outcome.
-    Raises:
-        ValueError: If an in-year case lacks exactly one PO creation.
-    Notes:
-        Every original timestamp must fall in 2018 or 2019 UTC. Related
-        postings after clearance are retained and flagged, never excluded.
-        Consignment is an end-of-log observation, not evidence of closure.
+    Require all events in 2018-2019 UTC and exactly one PO creation in selected
+    cases. Keep later postings. Pending and consignment cases have no main verdict.
 
     >>> steps = [(PO, 1), (GR, 2), (CG, 3), (GR, 4), (IR, 5), (CLEAR, 6)]
     >>> rows = [

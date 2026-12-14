@@ -145,6 +145,8 @@ Run from the repository root, replacing the source directory in the first comman
 
 data/ holds source profiles and checks, results/ holds process counts, hypotheses/results/ holds hypothesis outputs, the Markdown reports explain the analysis, and visualizations/ holds figures.
 
+The pending script fills [report_template.md](pending_analysis/report_template.md) to generate its report. Edit that template to change the wording without changing the calculations. Scripts retain short English docstrings and executable examples.
+
 **Check the calculations**
 
 ~~~sh

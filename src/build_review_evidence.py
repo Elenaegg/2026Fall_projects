@@ -10,15 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining')
 
 def run() -> None:
-    """Extract targeted source examples and whole-log quality counts.
-    
-    Returns:
-        None. Writes review_event_evidence.csv and review_diagnostics.json
-        under data, using case_summary.csv and the configured source CSV.
-    Notes:
-        Keeps one distinct complete case for each of four review reasons,
-        without limiting event rows. This selection
-        is for inspection and does not estimate population failure rates.
+    """Write four complete review traces and whole-log quality counts to data/.
+
+    Use case_summary.csv to select examples; retain every event in each case.
     """
     # Select separate complete cases for the two amount patterns and early dates.
     selected = {}
@@ -55,7 +49,6 @@ def run() -> None:
             if reason:
                 evidence.extend({'csv_row': number, 'review_reason': reason, **row}
                                 for number, row in numbered)
-    # Save the original row number and review reason alongside the source fields.
 
     write_csv(ROOT / 'data/review_event_evidence.csv', evidence)
     result = {'counts': dict(counts), 'event_years': dict(years), 'cases_missing_spend_area': len(missing_cases), 'selected_case_reasons': selected, 'evidence_rows': len(evidence), 'evidence_rows_by_reason': dict(Counter(row['review_reason'] for row in evidence))}

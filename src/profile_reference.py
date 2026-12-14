@@ -1,8 +1,5 @@
-"""Profile for Fluxicon purchasing reference log.
-    deliverable:reference_profile.json; activity_profile.csv; variant_summary.csv
-"""
+"""Count activities and complete sequences in the Fluxicon purchasing example."""
 import csv
-import hashlib
 import io
 import json
 import zipfile
@@ -14,17 +11,10 @@ from validate_data import write_csv
 ROOT = Path(__file__).resolve().parents[1]
 
 def run() -> None:
-    """Profile the Fluxicon purchasing archive and count observed sequences.
-    
-    Returns:
-        None. Writes reference_profile.json, activity_profile.csv and
-        variant_summary.csv under results/reference.
-    Notes:
-        Reads PurchasingExample.csv.zip from _internal_qa/papers.
-        Activities are sorted by completion time, using source rows for ties.
-        Also checks blank fields and completion times preceding start times.
+    """Profile PurchasingExample.csv.zip and write activity and variant counts.
+
+    Order events by completion time, with source rows breaking ties.
     """
-    # Read the Fluxicon purchasing example.
     archive = ROOT / '_internal_qa/papers/PurchasingExample.csv.zip'
     with zipfile.ZipFile(archive) as handle:
         content = handle.read('PurchasingExample.csv')
@@ -39,14 +29,12 @@ def run() -> None:
         cases[row['Case ID']].append((end, number, row['Activity']))
         activities[row['Activity']] += 1
         missing.update({k:int(v=='') for k,v in row.items()})
-    #  Sort each case by completion time, breaking ties by source row, and count identical activity sequences.
     variants = Counter(tuple(e[2] for e in sorted(events)) for events in cases.values())
     out = ROOT / 'results/reference'
     out.mkdir(parents=True, exist_ok=True)
 
     result = {'source_url':'https://fluxicon.com/academic/material/files/PurchasingExample.csv.zip','publisher':'Fluxicon','events':len(rows),'cases':len(cases),'activities':len(activities),'fields':list(rows[0]),'blank_counts':dict(missing),'end_before_start_events':invalid_order,'variants_by_completion_order':len(variants),'top1_case_share':variants.most_common(1)[0][1]/len(cases),'timestamp_timezone':'not supplied','amount_field_available':False,'po_item_identifier_available':False}
     (out/'reference_profile.json').write_text(json.dumps(result,indent=2))
-    # Count activity frequencies and rank complete sequences by the number of cases following them.
     write_csv(out/'activity_profile.csv',[{'activity':a,'events':n} for a,n in activities.most_common()])
     write_csv(out/'variant_summary.csv',[{'rank':i,'cases':n,'sequence_json':json.dumps(seq)} for i,(seq,n) in enumerate(variants.most_common(),1)])
     print(json.dumps(result,indent=2))

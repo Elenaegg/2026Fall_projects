@@ -25,15 +25,9 @@ from validate_data import write_csv
 CATEGORIES = {'3-way match, invoice after GR': 'after_gr', '3-way match, invoice before GR': 'before_gr', '2-way match': 'two_way', 'Consignment': 'consignment'}
 SOURCE = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining/BPI_2019.csv')
 
-# Weight each sequence by its case count. Each consecutive activity pair contributes one directed edge occurrence.
 def graph_counts(variants: Counter) -> tuple[Counter, Counter, Counter, Counter]:
-    """Count activities, adjacent pairs and endpoints from weighted sequences.
-    
-    Args:
-        variants: Nonempty activity tuples mapped to their case frequencies.
-    Returns:
-        Four counters for activities, directed adjacent pairs, starts and ends.
-    
+    """Return activity, adjacent-pair, start and end counts weighted by variant frequency.
+
     >>> nodes, edges, starts, ends = graph_counts(Counter({('A', 'B', 'A'): 2, ('A',): 3}))
     >>> nodes['A'], nodes['B']
     (7, 2)
@@ -51,20 +45,10 @@ def graph_counts(variants: Counter) -> tuple[Counter, Counter, Counter, Counter]
     return nodes, edges, starts, ends
 
 def plot_graph(category: str, nodes: Counter, edges: Counter, cases: int, folder: Path) -> None:
-    """Draw a category's frequent activities and their frequent adjacent links.
-    
-    Args:
-        category: Source Item Category, present in CATEGORIES.
-        nodes: Activity occurrence counts.
-        edges: Adjacent-pair occurrence counts with a positive total.
-        cases: Number of items represented by the complete graph.
-        folder: Existing directory for the PNG and SVG files.
-    Returns:
-        None. Saves a map showing up to eight activities and twelve links.
-    Notes:
-        The coverage label refers to edge occurrences, not complete cases.
+    """Save a category map with up to eight activities and twelve links.
+
+    Use nodes and edges as occurrence counts; coverage measures edges, not cases.
     """
-    #Display frequent activities and  frequent links between them to keep the map readable.
     labels = [a for a, _ in nodes.most_common(8)]
     selected = [(a, b, n) for (a, b), n in edges.most_common() if a in labels and b in labels][:12]
     graph = nx.DiGraph()
@@ -121,14 +105,9 @@ def plot_graph(category: str, nodes: Counter, edges: Counter, cases: int, folder
     plt.close(fig)
 
 def run() -> None:
-    """Discover original BPI activity sequences and draw four category maps.
-    
-    Returns:
-        None. Writes category, variant and edge tables, four PNG/SVG maps,
-        run metadata and internal count checks.
-    Notes:
-        SOURCE must group each item's rows together in validated time order.
-        Timestamp ties retain source order. PM4Py independently checks counts.
+    """Read original case sequences and write category counts, variants, links and maps.
+
+    Keep source order for ties and compare adjacency counts against PM4Py.
     """
     out, figs = ROOT/'results/discovery', ROOT/'visualizations/process_models'
     out.mkdir(parents=True,exist_ok=True)

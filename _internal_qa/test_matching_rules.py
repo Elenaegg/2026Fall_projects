@@ -8,14 +8,7 @@ from matching_rules import AFTER, BEFORE, CONSIGN, PO, GR, IR, CLEAR, CG, score
 
 
 def trace(steps: list[tuple[str, int]], category: str = BEFORE) -> list[dict[str, str]]:
-    """Create a small event trace for the matching-rule unit tests.
-    
-    Args:
-        steps: Activity/day-number pairs in the desired source row order.
-        category: Purchasing category applied to every generated row.
-    Returns:
-        Source-shaped events in January 2018 with identical amounts of 100.
-    """
+    """Return source-shaped event rows from activity/day pairs and category."""
     return [{'case:Item Category': category, 'concept:name': activity,
              'time:timestamp': f'2018-01-{day:02d}T00:00:00+00:00',
              'Cumulative net worth (EUR)': '100'}

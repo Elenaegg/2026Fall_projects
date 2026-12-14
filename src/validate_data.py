@@ -1,4 +1,4 @@
-
+"""Compare the original XES and CSV and summarize the BPI event log."""
 import argparse
 import csv
 import hashlib
@@ -12,17 +12,9 @@ from typing import Iterable, Mapping, Optional, Sequence
 import xml.etree.ElementTree as ET
 
 CORE = ['Create Purchase Order Item', 'Record Goods Receipt', 'Record Invoice Receipt', 'Clear Invoice']
-# Convert timestamps to UTC so the same instant compares equal across time zones.
 def stamp(value: str) -> datetime:
-    """Convert an ISO timestamp to a timezone-aware UTC datetime.
-    
-    Args:
-        value: Timestamp containing a UTC offset or a trailing Z.
-    Returns:
-        The same instant expressed in UTC.
-    Raises:
-        ValueError: If the text is invalid or has no timezone.
-    
+    """Return an offset-aware timestamp in UTC; reject missing timezones.
+
     >>> stamp('2018-01-01T00:00:00Z').isoformat()
     '2018-01-01T00:00:00+00:00'
     >>> stamp('2017-12-31T18:00:00-06:00') == stamp('2018-01-01T00:00:00Z')
@@ -37,18 +29,9 @@ def stamp(value: str) -> datetime:
         raise ValueError('Timestamp lacks timezone')
     return result.astimezone(timezone.utc)
 
-# Compare amounts as decimals and flags as booleans while keeping identifiers exact.
 def equivalent(key: str, left: str, right: str) -> bool:
-    """Compare two source values using the field's data type.
-    
-    Args:
-        key: Original XES/CSV field name.
-        left: Value from one source.
-        right: Value from the other source.
-    Returns:
-        Whether the values agree after field-specific normalization.
-        Identifiers and other text are compared exactly.
-    
+    """Compare source values by field type; keep identifiers exact.
+
     >>> equivalent('Cumulative net worth (EUR)', '100', '100.0')
     True
     >>> equivalent('Cumulative net worth (EUR)', '100', '101')
@@ -68,18 +51,9 @@ def equivalent(key: str, left: str, right: str) -> bool:
         return left.lower() == right.lower()
     return left == right
 
-# Write a header once, using the supplied columns or the first record's keys.
 
 def write_csv(path: Path, records: Iterable[Mapping[str, object]], fields: Optional[Sequence[str]] = None) -> None:
-    """Write records to a UTF-8 CSV, including a header.
-    
-    Args:
-        path: Destination file in an existing directory.
-        records: Records to write; the input may be an iterator.
-        fields: Column order. If omitted, use the first record's keys.
-    Returns:
-        None. Creates or replaces the destination file.
-    """
+    """Write records to path as UTF-8 CSV. Use fields or the first row for columns."""
     records = iter(records)
     first = next(records, None)
     with path.open('w', newline='', encoding='utf-8') as handle:
@@ -90,15 +64,9 @@ def write_csv(path: Path, records: Iterable[Mapping[str, object]], fields: Optio
         writer.writerows(records)
 
 def run(source: Path, output: Path) -> None:
-    """Reconcile XES events with CSV rows and summarize each purchase item.
-    
-    Args:
-        source: Directory containing BPI_2019.csv and BPI_Challenge_2019.xes.
-        output: Directory for source signatures, fields, cases and metrics.
-    Returns:
-        None. Writes CSV/JSON outputs and prints reconciliation counts.
-    Notes:
-        Reads both sources in their existing event order and retains all events.
+    """Compare the source XES and CSV, then write case summaries and field metrics to output.
+
+    Read all events in source order and retain their original row references.
     """
     output.mkdir(parents=True, exist_ok=True)
     #  Hash both source files so later analyses can identify the exact inputs.
@@ -112,7 +80,7 @@ def run(source: Path, output: Path) -> None:
             inventory.append({'file': path.name, 'bytes': path.stat().st_size, 'sha256': digest.hexdigest()})
     write_csv(output / 'source_manifest.csv', inventory)
     metrics = Counter()
-    activities, categories, itemtypes, missing, uniques = Counter(), Counter(), Counter(), Counter(), {}
+    activities, categories, itemtypes, missing = Counter(), Counter(), Counter(), Counter()
     seen_cases, documents = set(), set()
     examples, rows = [], []
     earliest = latest = None
@@ -166,9 +134,10 @@ def run(source: Path, output: Path) -> None:
                 first[act] = min(when, first.get(act, when))
                 counts[act] += 1
                 activities[act] += 1
-                values.add(Decimal(record['Cumulative net worth (EUR)']))
-                metrics['negative_amount_events'] += Decimal(record['Cumulative net worth (EUR)']) < 0
-                metrics['zero_amount_events'] += Decimal(record['Cumulative net worth (EUR)']) == 0
+                amount = Decimal(record['Cumulative net worth (EUR)'])
+                values.add(amount)
+                metrics['negative_amount_events'] += amount < 0
+                metrics['zero_amount_events'] += amount == 0
                 case_bad_time += when.year < 2018
                 metrics['decreasing_adjacent_timestamps'] += prev is not None and when < prev
                 prev = when

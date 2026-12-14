@@ -5,23 +5,15 @@ from itertools import groupby
 
 import pandas as pd
 
-from matching_rules import ANALYSIS_YEARS, CG, CI, CLEAR, DEFAULT_SOURCE, GR, HERE, IR, score, digest
+from matching_rules import ANALYSIS_YEARS, CG, CI, DEFAULT_SOURCE, GR, HERE, IR, score, digest
 
 OUT = HERE / 'results'
 
 
-# Tabulate the two cancellation groups within each category, then give both the same category weights.
 def compare(data: pd.DataFrame) -> tuple[list[dict], dict]:
-    """Summarize H2 groups and calculate category-weighted rate differences.
-    
-    Args:
-        data: Included item rows with cancellation, category, document and
-            the shared outcome columns.
-    Returns:
-        Group-count records and weighted-rate estimates. Rates and rate
-        differences are fractions.
-    Raises:
-        ValueError: If a category lacks one of the two cancellation groups.
+    """Return cancellation-group counts and rates using identical category weights.
+
+    Require both groups in every category; return rates and differences as fractions.
     """
     items = []
     weights = data.category.value_counts(normalize=True)
@@ -46,19 +38,10 @@ def compare(data: pd.DataFrame) -> tuple[list[dict], dict]:
 
 
 def example_events(case_id: str, first_row: int, rows: list[dict[str, str]], result: dict) -> list[dict]:
-    """Attach source row numbers and running effective counts to a selected trace.
-    
-    Args:
-        case_id: Identifier of the selected purchase item.
-        first_row: First CSV row number, counting the header as row one.
-        rows: All source event rows in their existing order.
-        result: Shared matching outcome for that included item.
-    Returns:
-        Event records with timestamps, amounts and counts after each event.
-    Notes:
-        Asserts that final running counts equal the shared scoring result.
+    """Return original event rows with source numbers and running GR/IR counts.
+
+    Check the final counts against result for the selected case_id.
     """
-    #  Follow the balance after every posting, including the cancellation and any replacement.
     gr = ir = 0
     events = []
     for number, row in enumerate(rows, first_row):
@@ -73,13 +56,9 @@ def example_events(case_id: str, first_row: int, rows: list[dict[str, str]], res
 
 
 def consignment_summary(data: pd.DataFrame) -> list[dict]:
-    """Describe end-of-log GR issues without claiming consignment closure.
+    """Return end-of-log observations by cancellation group.
 
-    Args:
-        data: In-year consignment cases with observed receipt-state fields.
-    Returns:
-        Counts by observed cancellation group. Issue rates use only cases with
-        at least one GR or GR-cancellation posting; no-receipt cases stay separate.
+    Use receipt-posting cases as the rate denominator; keep no-receipt cases separate.
     """
     results = []
     for cancelled, group in data.groupby('observed_cancelled'):
@@ -95,16 +74,9 @@ def consignment_summary(data: pd.DataFrame) -> list[dict]:
 
 
 def main() -> None:
-    """Run H2 against the configured CSV and save groups, cases and examples.
-    
-    Returns:
-        None. Writes h2_cases.csv, h2_selection.csv, h2_results.csv,
-        h2_estimates.csv, h2_case_evidence.csv, h2_clearance_checks.csv,
-        h2_consignment_results.csv, h2_pending_results.csv and h2_run.json.
-    Notes:
-        Main results use three-way cases with clearance. Pending cases and
-        consignment observations are reported separately. All retain the
-        whole-case year restriction; later postings never exclude a case.
+    """Write H2 case tables, clearance checks, group rates and supporting observations.
+
+    Report pending cases and consignment separately from clearance failure rates.
     """
     signature = digest(DEFAULT_SOURCE)
     manifest = pd.read_csv(HERE.parent / 'data/source_manifest.csv').set_index('file')
@@ -130,7 +102,6 @@ def main() -> None:
     assert frame.case_id.is_unique and (len(frame), start-2) == (251734, 1595923)
     included = frame[frame.selection == 'included']
     summary, estimates = compare(included)
-    #  Write one traceable record per source item, plus inclusion counts, group results and adjusted differences.
     OUT.mkdir(exist_ok=True)
     for col in ['cancelled', 'observed_cancelled', 'gr_effective', 'ir_effective',
                 'count_failure', 'timing_failure', 'matching_failure',
@@ -167,7 +138,7 @@ def main() -> None:
         matching_checks=['effective_counts', 'timing'],
         events=start-2, cases=len(frame), included_cases=len(included),
         clearance_events=len(checkpoints), pending_cases=len(pending),
-        consignment_cases=len(consignment)), indent=2))
+        consignment_cases=len(consignment)), indent=2) + '\n')
 
 
 if __name__ == '__main__':
