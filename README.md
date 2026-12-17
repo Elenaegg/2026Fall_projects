@@ -161,3 +161,7 @@ PYTHONPATH=src:hypotheses .venv/bin/python -m doctest -v src/*.py hypotheses/*.p
 Function docstrings describe inputs, outputs and relevant assumptions. Examples beginning with >>> are executable doctests for amount comparisons, timestamp ties, receipt replacement and other behavior. 
 
 Unit tests check timestamps, amounts, identifiers, adjacency counts and precedence cases, including ties, repeated clearances, later reversals, pending cases and consignment observations. The other scripts reconcile saved outputs and inspect source traces.
+
+**AI use statement**
+
+I used ChatGPT and Codex to assist with developing, debugging and testing. AI also helped explain purchasing-process concepts, discuss analysis methods, and draft English documentation and presentation materials. I directed the business questions and challenged the proposed assumptions, including the amount checks, case-selection conditions, and treatment of cases without invoice clearance. These discussions led to revisions to the analysis.
