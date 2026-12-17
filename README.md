@@ -139,4 +139,4 @@ Unit tests check timestamps, amounts, identifiers, adjacency counts and preceden
 
 **AI use statement**
 
-I used ChatGPT and Codex to assist with developing, debugging and testing. AI also helped explain purchasing-process concepts, discuss analysis methods, and draft English documentation and presentation materials. I directed the business questions and challenged the proposed assumptions, including the amount checks, case-selection conditions, and treatment of cases without invoice clearance. These discussions led to revisions to the analysis.
+I used ChatGPT and Codex to assist with developing, debugging and testing. AI also helped explain purchasing-process concepts, discuss analysis methods, and draft documentation and presentation materials. I directed the business questions and challenged the proposed assumptions, including the amount checks, case-selection conditions, and treatment of cases without invoice clearance. These discussions led to revisions to the analysis.
