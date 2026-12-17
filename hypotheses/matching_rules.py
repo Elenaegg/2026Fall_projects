@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-DEFAULT_SOURCE = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining/BPI_2019.csv')
+DEFAULT_SOURCE = ROOT / 'data/raw/BPI_2019.csv'
 ANALYSIS_YEARS = (2018, 2019)
 AFTER = '3-way match, invoice after GR'
 BEFORE = '3-way match, invoice before GR'

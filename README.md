@@ -41,7 +41,7 @@ Both main comparisons use the two three-way categories and the same **183,128 ca
 
 - **H1 - Order changes:** weighted failure rates are **9.47% with changes** and **4.36% without changes**, a **5.11 percentage-point** difference. Directions still differ by category, so H1 is not consistently supported across both categories. [H1 analysis](hypotheses/h1_analysis.md)
 - **H2 - GR cancellation:** weighted failure rates are **60.42% with cancellation** and **4.53% without it**, a **55.88 percentage-point** difference. The cancellation group is higher in both three-way categories. [H2 analysis](hypotheses/h2_analysis.md)
-- **Separate consignment observations:** 68 of 206 cases with cancellation have a nonpositive effective GR at the end of the recorded trace. These are observed issues, not confirmed final failures. Another 1,032 consignment cases have no receipt posting to assess.
+- **Separate consignment observations:** 68 of 206 cases with cancellation have a nonpositive effective GR at the end of the recorded trace. These are observed issues, not confirmed final failures. Another 1,032 consignment cases have no receipt posting to assess.  [pending analysis](pending_analysis/pending_analysis.md)
 - **Business recommendation:** review matching after changes and reversals, and retain earlier clearance discrepancies even when later records restore balance.
 
 A failure means at least one study count or timing check was unmet at a recorded clearance. Equal timestamps pass. Counts describe logged events; identifying actual payment errors requires supporting records.
@@ -67,43 +67,32 @@ Retaining later-posting cases adds **1,817** cases to the three-way comparison. 
 
 [Shared matching rules](hypotheses/matching_rules.md) | [H1 results](hypotheses/h1_analysis.md) | [H2 results and observations](hypotheses/h2_analysis.md)
 
-**Two real case examples**
-
-| Case |  After cancellation | Effective GR / IR at clearance |
-|---|---|---:|
-| 4507001475_00040 |  Record Goods Receipt posted again | **1 / 1** |
-| 4507024319_00140 |  Delivery indicator changed; no replacement GR recorded | **0 / 1** |
-
-The first restored count matching; the second retained a count mismatch at clearance. The evidence file preserves both complete original traces and row numbers.
-
-
-Cancellation-only review would miss many discrepancies: 6,431 failures in the invoice-before-GR-permitted category had no GR cancellation. Basic matching should cover every applicable item, with reversal prompting an earlier review.
 
 **Run the project**
 
-The code runs locally, using the dependencies pinned in requirements.txt.
+Run these commands from the repository root. Install the dependencies first:
 
 ~~~sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ~~~
 
-Prepare BPI_2019.csv and BPI_Challenge_2019.xes separately. The CSV must use the project's XES-aligned schema. The Fluxicon archive is expected at _internal_qa/papers/PurchasingExample.csv.zip.
+On Windows, create the environment with `py -m venv .venv` and use `.venv\Scripts\python.exe` instead of `.venv/bin/python`, including dependency installation.
 
-**Configure the source paths on another computer.** These scripts currently contain local BPI paths:
-
-| File  | Setting                        |
-|---|--------------------------------|
-| src/build_review_evidence.py | SOURCE, BPI Source directory   |
-| src/discover_processes.py | SOURCE, BPI Source CSV         |
-| hypotheses/matching_rules.py | DEFAULT_SOURCE, BPI Source CSV |
-
-H1 accepts a CSV via --source; validation accepts a source directory. Other analysis scripts use the settings above. Discovery also uses a macOS Arial Unicode font path; configure an available font in plot_graph() on another system.
-
-Run from the repository root, replacing the source directory in the first command.
+Prepare the BPI data:
 
 ~~~sh
-.venv/bin/python src/validate_data.py --source /path/to/BPI_source --output data
+.venv/bin/python src/prepare_data.py
+~~~
+
+This downloads `BPI_Challenge_2019.xes` and converts it to `BPI_2019.csv` in `data/raw/`. Existing files are reused. All BPI scripts read from this project directory, and raw data files are ignored by Git.
+
+You can also download the [original XES file](https://data.4tu.nl/file/35ed7122-966a-484e-a0e1-749b64e3366d/864493d1-3a58-47f6-ad6f-27f95f995828) yourself, save it as `data/raw/BPI_Challenge_2019.xes`, and run the same command to create the CSV. The Fluxicon comparison uses `_internal_qa/papers/PurchasingExample.csv.zip`.
+
+Then run the analysis in this order:
+
+~~~sh
+.venv/bin/python src/validate_data.py
 .venv/bin/python src/build_review_evidence.py
 .venv/bin/python src/discover_processes.py
 .venv/bin/python src/profile_reference.py
@@ -113,25 +102,11 @@ Run from the repository root, replacing the source directory in the first comman
 .venv/bin/python pending_analysis/run_pending.py
 ~~~
 
-**Project layout**
-
-| Folder | Contents |
-|---|---|
-| `src/` | Python scripts for data preparation, process discovery and the two-log overview |
-| `data/` | BPI data profiles, field descriptions and selected review records |
-| `results/discovery/` | BPI process and path statistics |
-| `results/reference/` | Fluxicon statistics and the two-log coverage table |
-| `hypotheses/` | Shared matching rules, H1/H2 scripts and their explanations |
-| `hypotheses/results/` | H1/H2 case tables, group results and calculation records |
-| `pending_analysis/` | Independent pending-case script, English report and results in its own results/ folder |
-| `reports/` | Data overview and process-map explanations |
-| `visualizations/process_models/` | Generated PNG and SVG figures |
-| `_internal_qa/` | Unit tests and independent result checks |
-
 **Code and outputs**
 
 | Script  | Purpose                                                                   | Main outputs                                                                                        |
 |---|---------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| [prepare_data.py](src/prepare_data.py) | Download BPI XES and convert it to CSV | data/raw/BPI_Challenge_2019.xes, BPI_2019.csv |
 | [validate_data.py](src/validate_data.py) |  Validate and summarize                           | data/case_summary.csv, field_profile.csv, validation_metrics.json, source_manifest.csv              |
 | [build_review_evidence.py](src/build_review_evidence.py) |  Extract review examples                                | data/review_event_evidence.csv, review_diagnostics.json                                             |
 | [discover_processes.py](src/discover_processes.py) |  Discover BPI flows                                | results/discovery/, visualizations/process_models/                                                  |

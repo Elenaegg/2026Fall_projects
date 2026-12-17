@@ -9,7 +9,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'hypotheses/results'
-SOURCE = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining/BPI_2019.csv')
+SOURCE = ROOT / 'data/raw/BPI_2019.csv'
 cases = pd.read_csv(OUT / 'h1_cases.csv', low_memory=False)
 pending = pd.read_csv(OUT / 'h1_pending_cases.csv', low_memory=False)
 groups = pd.read_csv(OUT / 'h1_results.csv')

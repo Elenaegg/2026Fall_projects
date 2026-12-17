@@ -7,7 +7,7 @@ from pathlib import Path
 from validate_data import stamp, write_csv
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining')
+SOURCE = ROOT / 'data/raw'
 
 def run() -> None:
     """Write four complete review traces and whole-log quality counts to data/.

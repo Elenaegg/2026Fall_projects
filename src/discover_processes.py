@@ -23,7 +23,7 @@ from pm4py.objects.log.obj import Event, Trace, EventLog
 from validate_data import write_csv
 
 CATEGORIES = {'3-way match, invoice after GR': 'after_gr', '3-way match, invoice before GR': 'before_gr', '2-way match': 'two_way', 'Consignment': 'consignment'}
-SOURCE = Path('/Users/yidanhuang/PycharmProjects/ERP_Process_Mining/BPI_2019.csv')
+SOURCE = ROOT / 'data/raw/BPI_2019.csv'
 
 def graph_counts(variants: Counter) -> tuple[Counter, Counter, Counter, Counter]:
     """Return activity, adjacent-pair, start and end counts weighted by variant frequency.
@@ -55,7 +55,7 @@ def plot_graph(category: str, nodes: Counter, edges: Counter, cases: int, folder
     graph.add_nodes_from(labels)
     graph.add_weighted_edges_from(selected)
     pos = nx.circular_layout(graph)
-    font = FontProperties(fname='/System/Library/Fonts/Supplemental/Arial Unicode.ttf')
+    font = FontProperties(family=['Arial Unicode MS', 'DejaVu Sans'])
     fig, ax = plt.subplots(figsize=(13, 8), facecolor='#f7f9fc')
     ax.set_facecolor('#f7f9fc')
     #  Leave room outside the circular layout for loops and their counts.

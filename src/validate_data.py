@@ -12,6 +12,7 @@ from typing import Iterable, Mapping, Optional, Sequence
 import xml.etree.ElementTree as ET
 
 CORE = ['Create Purchase Order Item', 'Record Goods Receipt', 'Record Invoice Receipt', 'Clear Invoice']
+ROOT = Path(__file__).resolve().parents[1]
 def stamp(value: str) -> datetime:
     """Return an offset-aware timestamp in UTC; reject missing timezones.
 
@@ -172,8 +173,11 @@ def run(source: Path, output: Path) -> None:
     print(json.dumps(result, indent=2))
 
 if __name__ == '__main__':
+    from prepare_data import prepare
+
     parser = argparse.ArgumentParser()
-    parser.add_argument('--source', type=Path, required=True)
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--source', type=Path, default=ROOT / 'data/raw')
+    parser.add_argument('--output', type=Path, default=ROOT / 'data')
     args = parser.parse_args()
+    prepare(args.source)
     run(args.source, args.output)
